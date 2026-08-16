@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-19",
+  "lessonId": "lesson-19",
+  "title": "Files, Streams, and JSON",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why use Path.Combine instead of gluing path segments with slashes yourself?",
+      "options": [
+        { "id": "a", "text": "It encrypts the path" },
+        { "id": "b", "text": "It joins segments with the correct separator for the current OS, so paths work everywhere" },
+        { "id": "c", "text": "It makes files load faster" },
+        { "id": "d", "text": "It is required to read JSON" }
+      ],
+      "answer": "b",
+      "explanation": "Windows uses \\ and Unix uses /; Path.Combine picks the right one, so your paths are portable across Windows, Linux, and macOS."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "When should you use a stream instead of File.ReadAllText?",
+      "options": [
+        { "id": "a", "text": "Always — ReadAllText is deprecated" },
+        { "id": "b", "text": "For large files or continuous data, so you don't load everything into memory at once" },
+        { "id": "c", "text": "Only for JSON" },
+        { "id": "d", "text": "Never — streams can't read text" }
+      ],
+      "answer": "b",
+      "explanation": "Streams process data incrementally, which suits large files or data that arrives over time. Whole-file helpers are fine for small files."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "System.Text.Json is the built-in JSON serializer in modern .NET" },
+        { "id": "b", "text": "Prefer async file APIs (like ReadAllTextAsync) in apps and servers" },
+        { "id": "c", "text": "JsonSerializer.Deserialize<T> can return null, so you should handle that" },
+        { "id": "d", "text": "You must always add the Newtonsoft.Json package to work with JSON" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. System.Text.Json is built in, so Newtonsoft.Json is not required, making d false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The built-in class used to serialize and deserialize JSON is ______ (in System.Text.Json).",
+      "answer": ["JsonSerializer", "jsonserializer"],
+      "explanation": "JsonSerializer.Serialize(obj) produces JSON text and JsonSerializer.Deserialize<T>(json) parses it back into an object."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each API to what it does.",
+      "pairs": [
+        { "left": "File.ReadAllText", "right": "Read an entire text file into a string" },
+        { "left": "File.WriteAllText", "right": "Write a string to a file" },
+        { "left": "JsonSerializer.Serialize", "right": "Turn an object into JSON text" },
+        { "left": "Path.Combine", "right": "Build a portable file path" }
+      ],
+      "explanation": "These cover reading/writing whole files, serializing to JSON, and building OS-correct paths."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "What's wrong with writing a path like \"data\\\\reports\\\\x.txt\" in code?",
+      "options": [
+        { "id": "a", "text": "Nothing — it always works" },
+        { "id": "b", "text": "Hardcoded backslashes break on Linux/macOS, which use forward slashes; use Path.Combine" },
+        { "id": "c", "text": "Paths can't contain folders" },
+        { "id": "d", "text": "It only works with JSON files" }
+      ],
+      "answer": "b",
+      "explanation": "Path separators differ by OS. Path.Combine(\"data\", \"reports\", \"x.txt\") produces the correct separator on each platform."
+    }
+  ]
+}

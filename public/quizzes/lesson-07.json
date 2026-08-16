@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-07",
+  "lessonId": "lesson-07",
+  "title": "Arrays and Collections",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the key difference between an array and a List<T>?",
+      "options": [
+        { "id": "a", "text": "Arrays can only hold numbers" },
+        { "id": "b", "text": "An array has a fixed size; a List<T> can grow and shrink" },
+        { "id": "c", "text": "A List<T> cannot be indexed" },
+        { "id": "d", "text": "There is no difference" }
+      ],
+      "answer": "b",
+      "explanation": "An array's length is fixed at creation; List<T> supports Add/Remove and resizes automatically. Use List<T> when the count changes."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What happens if you read a missing key with the dictionary indexer, e.g. ages[\"nobody\"]?",
+      "options": [
+        { "id": "a", "text": "It returns null" },
+        { "id": "b", "text": "It returns 0" },
+        { "id": "c", "text": "It throws KeyNotFoundException" },
+        { "id": "d", "text": "It adds the key automatically" }
+      ],
+      "answer": "c",
+      "explanation": "Reading a missing key via the indexer throws KeyNotFoundException. Use TryGetValue or ContainsKey to look up safely."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about the collections are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "HashSet<T> stores each value at most once" },
+        { "id": "b", "text": "Dictionary<TKey,TValue> maps unique keys to values for fast lookup" },
+        { "id": "c", "text": "Arrays use Length; List<T> and dictionaries use Count" },
+        { "id": "d", "text": "You can safely add/remove items from a List<T> while iterating it with foreach" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Modifying a collection during a foreach over it throws InvalidOperationException, so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To store a collection of unique values with fast membership checks, use ______<T>.",
+      "answer": ["HashSet", "hashset"],
+      "explanation": "HashSet<T> keeps each value at most once and offers fast Contains checks, plus set operations like UnionWith and IntersectWith."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each collection to the job it fits best.",
+      "pairs": [
+        { "left": "array (T[])", "right": "Fixed number of items" },
+        { "left": "List<T>", "right": "A growable, ordered sequence" },
+        { "left": "Dictionary<K,V>", "right": "Fast lookup by a key" },
+        { "left": "HashSet<T>", "right": "Uniqueness and membership tests" }
+      ],
+      "explanation": "Arrays are fixed-size, List<T> grows, Dictionary looks up by key, and HashSet tracks unique values."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why might you see 'InvalidOperationException: collection was modified' during a foreach?",
+      "options": [
+        { "id": "a", "text": "The collection is empty" },
+        { "id": "b", "text": "You changed the collection (e.g., removed an item) while iterating it" },
+        { "id": "c", "text": "foreach doesn't work on List<T>" },
+        { "id": "d", "text": "You forgot to call ToList()" }
+      ],
+      "answer": "b",
+      "explanation": "Modifying the collection during iteration invalidates the enumerator. Iterate a copy, use a reverse for loop, or collect items to remove first."
+    }
+  ]
+}

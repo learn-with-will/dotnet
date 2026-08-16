@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-21",
+  "lessonId": "lesson-21",
+  "title": "Build a Web API with ASP.NET Core",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In app.MapGet(\"/todos/{id}\", (int id) => ...), where does the id parameter come from?",
+      "options": [
+        { "id": "a", "text": "It's a random number" },
+        { "id": "b", "text": "It's bound from the {id} segment of the route by model binding" },
+        { "id": "c", "text": "It must be read from a file" },
+        { "id": "d", "text": "It comes from a database automatically" }
+      ],
+      "answer": "b",
+      "explanation": "Model binding fills the handler parameter from the matching route segment {id} (simple types also bind from the query string)."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Why return Results.NotFound() instead of null when a resource doesn't exist?",
+      "options": [
+        { "id": "a", "text": "null is illegal in C#" },
+        { "id": "b", "text": "So the client receives a 404 status code; a null/empty 200 falsely signals success" },
+        { "id": "c", "text": "NotFound is faster" },
+        { "id": "d", "text": "It deletes the resource" }
+      ],
+      "answer": "b",
+      "explanation": "HTTP clients rely on status codes. Returning 404 makes 'not found' unambiguous; returning null with a 200 misleads the caller."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about ASP.NET Core minimal APIs are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A complex parameter (like a Todo) is bound from the JSON request body" },
+        { "id": "b", "text": "Registered services can be injected into handlers by adding them as parameters" },
+        { "id": "c", "text": "Minimal APIs and MVC controllers are both valid ASP.NET Core styles" },
+        { "id": "d", "text": "Returning a value from a handler cannot produce JSON" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Returning an object serializes it to JSON automatically, so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To return a 404 response from a minimal API handler, return Results.______().",
+      "answer": ["NotFound", "notfound"],
+      "explanation": "Results.NotFound() produces a 404. Other helpers include Results.Ok (200), Results.Created (201), and Results.NoContent (204)."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each Results helper to its HTTP status.",
+      "pairs": [
+        { "left": "Results.Ok", "right": "200 OK" },
+        { "left": "Results.Created", "right": "201 Created" },
+        { "left": "Results.NoContent", "right": "204 No Content" },
+        { "left": "Results.NotFound", "right": "404 Not Found" }
+      ],
+      "explanation": "These helpers return responses with the correct HTTP status codes, keeping the API aligned with HTTP conventions."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "What is OpenAPI used for?",
+      "options": [
+        { "id": "a", "text": "Encrypting the database" },
+        { "id": "b", "text": "Producing a standard, machine-readable description of your API for docs (e.g., Swagger UI) and client generation" },
+        { "id": "c", "text": "Compiling C# to IL" },
+        { "id": "d", "text": "Running unit tests" }
+      ],
+      "answer": "b",
+      "explanation": "OpenAPI describes your endpoints in a standard format, powering interactive docs and auto-generated clients. Enable it with AddOpenApi()/MapOpenApi()."
+    }
+  ]
+}

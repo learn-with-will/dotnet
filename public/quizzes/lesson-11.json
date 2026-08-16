@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-11",
+  "lessonId": "lesson-11",
+  "title": "Structs and Records",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "How does a struct differ from a class?",
+      "options": [
+        { "id": "a", "text": "A struct is a value type copied by value; a class is a reference type" },
+        { "id": "b", "text": "A struct can only hold strings" },
+        { "id": "c", "text": "A class is copied by value; a struct by reference" },
+        { "id": "d", "text": "There is no difference" }
+      ],
+      "answer": "a",
+      "explanation": "A struct is a value type — each variable holds an independent copy. A class is a reference type — variables share one object."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What is the standout feature of a record compared with a class?",
+      "options": [
+        { "id": "a", "text": "Records can't have properties" },
+        { "id": "b", "text": "Records provide value-based equality (equal contents means equal)" },
+        { "id": "c", "text": "Records are always faster" },
+        { "id": "d", "text": "Records cannot be printed" }
+      ],
+      "answer": "b",
+      "explanation": "Records generate value-based equality (plus ToString and with-expressions). Two records with equal contents are equal; two classes with equal fields are not, by default."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A with expression creates a modified copy of a record, leaving the original unchanged" },
+        { "id": "b", "text": "record struct (C# 10) is a value type with record features" },
+        { "id": "c", "text": "Structs are copied by value on assignment" },
+        { "id": "d", "text": "Two class instances with identical fields are equal by default" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. By default, classes use reference equality, so two class objects with equal fields are NOT equal — d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The expression used to create a copy of a record with some properties changed is the ______ expression.",
+      "answer": ["with", "WITH"],
+      "explanation": "var older = person with { Age = 37 }; produces a new record with Age changed and everything else copied — the original is untouched."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each type kind to its semantics.",
+      "pairs": [
+        { "left": "class", "right": "Reference type, reference equality by default" },
+        { "left": "struct", "right": "Value type, copied by value" },
+        { "left": "record (class)", "right": "Reference type with value equality" },
+        { "left": "record struct", "right": "Value type with record features" }
+      ],
+      "explanation": "class = reference/reference-equality; struct = value; record = reference with value equality; record struct = value type with record conveniences."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "What is the difference between reference equality and value equality?",
+      "options": [
+        { "id": "a", "text": "Reference equality checks whether contents match; value equality checks identity" },
+        { "id": "b", "text": "Reference equality checks whether two variables point to the same object; value equality checks whether contents match" },
+        { "id": "c", "text": "They are the same" },
+        { "id": "d", "text": "Only structs support reference equality" }
+      ],
+      "answer": "b",
+      "explanation": "Reference equality asks 'same object?'; value equality asks 'same contents?'. Records and value types use value equality; classes use reference equality by default."
+    }
+  ]
+}

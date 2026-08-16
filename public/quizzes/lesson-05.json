@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-05",
+  "lessonId": "lesson-05",
+  "title": "Methods",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the difference between a parameter and an argument?",
+      "options": [
+        { "id": "a", "text": "They are two words for the same thing" },
+        { "id": "b", "text": "A parameter is the placeholder in the method definition; an argument is the value passed at the call" },
+        { "id": "c", "text": "A parameter is the return value; an argument is the input" },
+        { "id": "d", "text": "An argument only exists for static methods" }
+      ],
+      "answer": "b",
+      "explanation": "Parameters are the named placeholders in the method's definition; arguments are the actual values supplied when you call it."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "By default, how are arguments passed to a C# method?",
+      "options": [
+        { "id": "a", "text": "By reference — the method can reseat the caller's variable" },
+        { "id": "b", "text": "By value — the method receives a copy" },
+        { "id": "c", "text": "Randomly, depending on the type" },
+        { "id": "d", "text": "They are always passed as strings" }
+      ],
+      "answer": "b",
+      "explanation": "Arguments are passed by value (a copy) unless you use ref/out/in. For reference types the copy is of the reference, so the method can mutate the shared object but not reseat the caller's variable."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about methods are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "params lets a caller pass a variable number of arguments" },
+        { "id": "b", "text": "Overloading means several methods share a name but differ in parameters" },
+        { "id": "c", "text": "An out parameter must be assigned before the method returns" },
+        { "id": "d", "text": "A void method must always return a value" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. A void method returns no value, so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The keyword that lets a method accept a variable number of arguments is ______.",
+      "answer": ["params", "PARAMS"],
+      "explanation": "params int[] numbers lets callers pass any number of int arguments (or an array), received as an array inside the method."
+    },
+    {
+      "id": "q5",
+      "type": "ordering",
+      "prompt": "Order the parts of a typical method definition as they appear left to right.",
+      "items": [
+        { "id": "a", "text": "Return type (e.g., int)" },
+        { "id": "b", "text": "Method name (e.g., Add)" },
+        { "id": "c", "text": "Parameter list (e.g., (int a, int b))" },
+        { "id": "d", "text": "Body (e.g., { return a + b; })" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "A method is written as: return type, name, parameter list, then body."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each parameter modifier to its meaning.",
+      "pairs": [
+        { "left": "ref", "right": "Pass by reference (read and write the caller's variable)" },
+        { "left": "out", "right": "Return an extra value; must be assigned before returning" },
+        { "left": "in", "right": "Pass by reference, read-only" },
+        { "left": "params", "right": "Accept a variable number of arguments" }
+      ],
+      "explanation": "ref reads/writes the caller's variable, out returns an extra value, in is read-only by reference, and params accepts many arguments."
+    }
+  ]
+}

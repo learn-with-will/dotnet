@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-13",
+  "lessonId": "lesson-13",
+  "title": "Generics",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What problem do generics solve compared with using object?",
+      "options": [
+        { "id": "a", "text": "They make code run without compiling" },
+        { "id": "b", "text": "They provide reuse with compile-time type safety and avoid boxing" },
+        { "id": "c", "text": "They allow only one type per program" },
+        { "id": "d", "text": "They remove the need for methods" }
+      ],
+      "answer": "b",
+      "explanation": "Generics let you write reusable code that stays fully type-checked (no casts) and avoids boxing value types — unlike object-based containers."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "In Box<int>, which is the type parameter and which is the type argument?",
+      "options": [
+        { "id": "a", "text": "T is the type argument; int is the type parameter" },
+        { "id": "b", "text": "T (in the definition) is the type parameter; int is the type argument" },
+        { "id": "c", "text": "Both are type parameters" },
+        { "id": "d", "text": "Neither term applies" }
+      ],
+      "answer": "b",
+      "explanation": "T in Box<T> is the placeholder (type parameter); int supplied at use (Box<int>) is the type argument."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about generics are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A constraint like where T : IComparable<T> lets you call CompareTo on T" },
+        { "id": "b", "text": "The compiler can often infer the type argument of a generic method" },
+        { "id": "c", "text": "List<int> stores ints without boxing" },
+        { "id": "d", "text": "Generic code can call any method on T even without constraints" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Without a constraint, T could be anything, so you can only use members guaranteed by constraints — d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The keyword that adds constraints to a type parameter is ______.",
+      "answer": ["where", "WHERE"],
+      "explanation": "e.g., where T : IComparable<T> requires T to implement IComparable<T>, unlocking CompareTo inside the generic code."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each generic constraint to its requirement.",
+      "pairs": [
+        { "left": "where T : class", "right": "T must be a reference type" },
+        { "left": "where T : struct", "right": "T must be a value type" },
+        { "left": "where T : new()", "right": "T must have a parameterless constructor" },
+        { "left": "where T : IShape", "right": "T must implement/derive from IShape" }
+      ],
+      "explanation": "Constraints require a reference type, a value type, a parameterless constructor, or a specific base/interface, respectively."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "What is boxing?",
+      "options": [
+        { "id": "a", "text": "Wrapping a value type in an object on the heap" },
+        { "id": "b", "text": "Converting a string to uppercase" },
+        { "id": "c", "text": "Compiling C# to IL" },
+        { "id": "d", "text": "Sorting a list" }
+      ],
+      "answer": "a",
+      "explanation": "Boxing wraps a value type (like int) in a heap object, which is slow. Generic collections (List<int>) store value types directly, avoiding boxing."
+    }
+  ]
+}

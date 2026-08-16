@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-12",
+  "lessonId": "lesson-12",
+  "title": "Enums and Pattern Matching",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the default value of an enum?",
+      "options": [
+        { "id": "a", "text": "null" },
+        { "id": "b", "text": "The member whose underlying value is 0" },
+        { "id": "c", "text": "The last member" },
+        { "id": "d", "text": "-1" }
+      ],
+      "answer": "b",
+      "explanation": "Enum members are integers starting at 0, and the default is the member with value 0. Choose that member deliberately (e.g., None/Unknown)."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "When is a switch expression a better fit than a switch statement?",
+      "options": [
+        { "id": "a", "text": "When each branch just produces a value" },
+        { "id": "b", "text": "When you need to perform many side effects" },
+        { "id": "c", "text": "Only for strings" },
+        { "id": "d", "text": "Never — they are identical" }
+      ],
+      "answer": "a",
+      "explanation": "A switch expression returns a value using concise => arms. Use a switch statement when the cases perform actions/side effects."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A [Flags] enum should give each member a distinct power of two" },
+        { "id": "b", "text": "The is operator can test a type and bind a variable" },
+        { "id": "c", "text": "Relational patterns like > 100 and <= 1000 can appear in a switch expression" },
+        { "id": "d", "text": "Casting any int to an enum is always safe" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Enums are integers underneath, so casting an arbitrary int (e.g., (Status)99) can yield an undefined value — validate with Enum.IsDefined. d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The attribute you put on an enum whose values can be combined bitwise is [______].",
+      "answer": ["Flags", "flags", "FlagsAttribute"],
+      "explanation": "[Flags] marks an enum whose members (powers of two) can be combined with | and tested with HasFlag."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each pattern kind to an example.",
+      "pairs": [
+        { "left": "Type pattern", "right": "obj is string s" },
+        { "left": "Property pattern", "right": "person is { Age: >= 18 }" },
+        { "left": "Relational pattern", "right": "n switch { < 0 => ... }" },
+        { "left": "Logical pattern", "right": "> 100 and <= 1000" }
+      ],
+      "explanation": "Type patterns test/bind a type, property patterns match members, relational patterns compare, and logical patterns combine with and/or/not."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why can casting an arbitrary int to an enum be dangerous?",
+      "options": [
+        { "id": "a", "text": "Enums cannot be cast at all" },
+        { "id": "b", "text": "Because enums are integers underneath, (Status)99 may produce a value matching no named member" },
+        { "id": "c", "text": "It always throws an exception" },
+        { "id": "d", "text": "It converts the enum to a string" }
+      ],
+      "answer": "b",
+      "explanation": "The cast succeeds even for values with no matching member, so later code assuming valid members can misbehave. Validate external input with Enum.IsDefined/TryParse."
+    }
+  ]
+}

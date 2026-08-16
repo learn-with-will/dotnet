@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-23",
+  "lessonId": "lesson-23",
+  "title": "Testing with xUnit",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the difference between [Fact] and [Theory] in xUnit?",
+      "options": [
+        { "id": "a", "text": "[Fact] is a single test; [Theory] runs the same logic with multiple inputs" },
+        { "id": "b", "text": "[Fact] runs many times; [Theory] runs once" },
+        { "id": "c", "text": "They are identical" },
+        { "id": "d", "text": "[Theory] is only for integration tests" }
+      ],
+      "answer": "a",
+      "explanation": "[Fact] is a single, parameterless test. [Theory] with [InlineData] runs the same test body across multiple input sets."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What are the three phases of a well-structured test?",
+      "options": [
+        { "id": "a", "text": "Compile, Run, Deploy" },
+        { "id": "b", "text": "Arrange, Act, Assert" },
+        { "id": "c", "text": "Setup, Sleep, Stop" },
+        { "id": "d", "text": "Read, Write, Delete" }
+      ],
+      "answer": "b",
+      "explanation": "Arrange (set up inputs/objects), Act (call the code under test), Assert (verify the outcome) — the AAA pattern keeps tests clear and focused."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about testing are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Assert.Throws<T> verifies that code throws the expected exception" },
+        { "id": "b", "text": "Injecting a fake dependency (via an interface) makes a test deterministic" },
+        { "id": "c", "text": "dotnet test builds and runs the tests" },
+        { "id": "d", "text": "A test with no assertion is a strong, reliable test" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. A test with no assertion verifies nothing (it can only fail by throwing), so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The CLI command that builds and runs your tests is: dotnet ______.",
+      "answer": ["test", "TEST"],
+      "explanation": "dotnet test builds the test project(s) and runs all tests, reporting pass/fail counts and failure details."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each xUnit element to its purpose.",
+      "pairs": [
+        { "left": "[Fact]", "right": "A single, parameterless test" },
+        { "left": "[Theory]", "right": "A data-driven test run with multiple inputs" },
+        { "left": "[InlineData]", "right": "Supplies one set of inputs to a Theory" },
+        { "left": "Assert.Equal", "right": "Checks an actual value equals the expected" }
+      ],
+      "explanation": "[Fact] is a single case, [Theory] + [InlineData] provide data-driven cases, and Assert.Equal verifies a result."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why is a test with no assertion a problem?",
+      "options": [
+        { "id": "a", "text": "It runs too slowly" },
+        { "id": "b", "text": "It verifies nothing and (barring an exception) always passes, giving false confidence" },
+        { "id": "c", "text": "It cannot compile" },
+        { "id": "d", "text": "It deletes the code under test" }
+      ],
+      "answer": "b",
+      "explanation": "Without an assertion, the test can only fail by throwing, so it proves nothing about correctness. Every test should assert a specific expected outcome."
+    }
+  ]
+}

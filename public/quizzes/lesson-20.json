@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-20",
+  "lessonId": "lesson-20",
+  "title": "Dependency Injection and Configuration",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is dependency injection?",
+      "options": [
+        { "id": "a", "text": "A way to write SQL queries" },
+        { "id": "b", "text": "Supplying a class's dependencies from outside (e.g., via the constructor) instead of creating them internally" },
+        { "id": "c", "text": "A kind of exception handling" },
+        { "id": "d", "text": "A way to make all classes static" }
+      ],
+      "answer": "b",
+      "explanation": "With DI, a class declares what it needs (usually as constructor parameters) and a container provides it — enabling loose coupling and testability."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What does a scoped service lifetime mean in a web app?",
+      "options": [
+        { "id": "a", "text": "One instance for the entire application" },
+        { "id": "b", "text": "A new instance every time it's requested" },
+        { "id": "c", "text": "One instance per scope — typically one HTTP request" },
+        { "id": "d", "text": "The service is never created" }
+      ],
+      "answer": "c",
+      "explanation": "Scoped means one instance per scope; in ASP.NET Core a scope is an HTTP request, so all code handling that request shares the instance (e.g., a DbContext)."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Constructor injection receives dependencies as constructor parameters" },
+        { "id": "b", "text": "Transient services get a new instance on every request" },
+        { "id": "c", "text": "Injecting a scoped service into a singleton (a captive dependency) is a bug to avoid" },
+        { "id": "d", "text": "The options pattern requires reading loose config[\"key\"] strings everywhere" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. The options pattern binds a config section to a typed class (avoiding loose keys), so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "Binding a configuration section to a strongly-typed class injected via IOptions<T> is called the ______ pattern.",
+      "answer": ["options", "Options"],
+      "explanation": "The options pattern maps a config section (e.g., \"Greeting\") to a typed class and injects it via IOptions<T>."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each service lifetime (or term) to its meaning.",
+      "pairs": [
+        { "left": "Transient", "right": "A new instance every time it's requested" },
+        { "left": "Scoped", "right": "One instance per scope/HTTP request" },
+        { "left": "Singleton", "right": "One instance for the whole application" },
+        { "left": "Captive dependency", "right": "A longer-lived service holding a shorter-lived one (a bug)" }
+      ],
+      "explanation": "Transient = new each time, Scoped = per request, Singleton = one per app; a captive dependency wrongly extends a short-lived service's lifetime."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why is a captive dependency a problem?",
+      "options": [
+        { "id": "a", "text": "It makes the app start faster" },
+        { "id": "b", "text": "A singleton holding a scoped/transient service keeps it alive beyond its intended lifetime, causing stale state or concurrency bugs" },
+        { "id": "c", "text": "It prevents the app from compiling" },
+        { "id": "d", "text": "It disables configuration" }
+      ],
+      "answer": "b",
+      "explanation": "The long-lived singleton 'captures' the short-lived instance, so it's shared far longer than intended — a common source of subtle bugs. Match lifetimes carefully."
+    }
+  ]
+}

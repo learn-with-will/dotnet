@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-15",
+  "lessonId": "lesson-15",
+  "title": "LINQ",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is deferred execution in LINQ?",
+      "options": [
+        { "id": "a", "text": "The query runs immediately when defined" },
+        { "id": "b", "text": "The query runs when you enumerate it (foreach, ToList, Count, First), and re-runs each time" },
+        { "id": "c", "text": "The query never runs" },
+        { "id": "d", "text": "The query runs on a background thread automatically" }
+      ],
+      "answer": "b",
+      "explanation": "Most LINQ operators are lazy: building the query does nothing; enumerating it executes it — and re-executes on each enumeration."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What is the difference between First and FirstOrDefault on an empty sequence?",
+      "options": [
+        { "id": "a", "text": "Both return null" },
+        { "id": "b", "text": "First throws; FirstOrDefault returns the type's default (e.g., null or 0)" },
+        { "id": "c", "text": "Both throw" },
+        { "id": "d", "text": "First returns 0; FirstOrDefault throws" }
+      ],
+      "answer": "b",
+      "explanation": "First throws when there are no matches; FirstOrDefault returns default(T). Use FirstOrDefault when 'no match' is possible and handle it."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about LINQ are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Where filters elements by a predicate" },
+        { "id": "b", "text": "Select projects/transforms each element" },
+        { "id": "c", "text": "GroupBy buckets elements by a key" },
+        { "id": "d", "text": "All LINQ operators execute immediately when written" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Most operators are deferred (they run on enumeration), so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To execute a LINQ query once and cache the results in a list, call ______() on it.",
+      "answer": ["ToList", "tolist"],
+      "explanation": "ToList() (or ToArray()) materializes the query — running it once and storing the results — which also avoids repeated (multiple) enumeration."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each LINQ operator to its purpose.",
+      "pairs": [
+        { "left": "Where", "right": "Keep elements matching a predicate" },
+        { "left": "Select", "right": "Transform each element into a new shape" },
+        { "left": "OrderBy", "right": "Sort the sequence" },
+        { "left": "GroupBy", "right": "Group elements into buckets by a key" }
+      ],
+      "explanation": "Where filters, Select projects, OrderBy sorts, and GroupBy groups by key."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "What is the multiple-enumeration pitfall?",
+      "options": [
+        { "id": "a", "text": "Enumerating a deferred query more than once re-executes it (e.g., Any() then foreach), doing the work twice" },
+        { "id": "b", "text": "LINQ can only be used once per program" },
+        { "id": "c", "text": "You cannot use foreach on a LINQ result" },
+        { "id": "d", "text": "Select removes duplicates" }
+      ],
+      "answer": "a",
+      "explanation": "Each enumeration of a deferred query runs it again. If the work is expensive, materialize once with ToList()/ToArray() and reuse the result."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-03",
+  "lessonId": "lesson-03",
+  "title": "Variables and Types",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "You write int[] y = x; where x is an existing array, then y[0] = 99;. What happens to x[0]?",
+      "options": [
+        { "id": "a", "text": "x[0] is unchanged, because arrays are copied by value" },
+        { "id": "b", "text": "x[0] also becomes 99, because both variables reference the same array" },
+        { "id": "c", "text": "It throws an exception" },
+        { "id": "d", "text": "x becomes null" }
+      ],
+      "answer": "b",
+      "explanation": "Arrays are reference types. Assigning y = x copies the reference, so both point to the same array; changing y[0] changes x[0]."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Which type should you use to store money exactly?",
+      "options": [
+        { "id": "a", "text": "double" },
+        { "id": "b", "text": "float" },
+        { "id": "c", "text": "decimal" },
+        { "id": "d", "text": "int" }
+      ],
+      "answer": "c",
+      "explanation": "decimal is a base-10 type with high precision, so it represents currency exactly. double/float are binary floating point and can round decimals inexactly."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about C# types are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Value types are copied by value; reference types copy the reference" },
+        { "id": "b", "text": "string is an immutable reference type" },
+        { "id": "c", "text": "var makes a variable dynamically typed at run time" },
+        { "id": "d", "text": "Casting a double to int with (int) truncates the fractional part" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "a, b, and d are correct. var is still statically typed — the compiler infers the type at compile time; it is not dynamic."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To convert user text to an int without throwing on bad input, use int.______(input, out value). (one word)",
+      "answer": ["TryParse", "tryparse"],
+      "explanation": "int.TryParse returns false (instead of throwing) when the text isn't a valid number, and provides the value via an out parameter on success."
+    },
+    {
+      "id": "q5",
+      "type": "ordering",
+      "prompt": "Order the steps to safely read a whole number from the user and use it.",
+      "items": [
+        { "id": "a", "text": "Read the input line as text" },
+        { "id": "b", "text": "Call int.TryParse on the text" },
+        { "id": "c", "text": "If it succeeded, use the parsed value" },
+        { "id": "d", "text": "Otherwise, show an error message" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "Read text, try to parse it, use the value on success, and handle the failure path — the safe pattern for untrusted input."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each built-in type to its typical use.",
+      "pairs": [
+        { "left": "int", "right": "Counting whole numbers" },
+        { "left": "decimal", "right": "Money and exact decimals" },
+        { "left": "bool", "right": "A true/false flag" },
+        { "left": "char", "right": "A single character" }
+      ],
+      "explanation": "int for counts, decimal for money, bool for flags, char for a single character."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-08",
+  "lessonId": "lesson-08",
+  "title": "Classes and Objects",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the relationship between a class and an object?",
+      "options": [
+        { "id": "a", "text": "They are the same thing" },
+        { "id": "b", "text": "A class is a blueprint; an object is an instance created from it with new" },
+        { "id": "c", "text": "An object is a blueprint; a class is an instance" },
+        { "id": "d", "text": "A class can only create one object" }
+      ],
+      "answer": "b",
+      "explanation": "A class defines the type (blueprint); an object is a concrete instance created with new. One class can produce many objects."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Why prefer a property over a public field?",
+      "options": [
+        { "id": "a", "text": "Properties are faster than fields in all cases" },
+        { "id": "b", "text": "A property can validate or compute on get/set and can evolve without breaking callers" },
+        { "id": "c", "text": "Fields cannot store data" },
+        { "id": "d", "text": "Properties don't need a type" }
+      ],
+      "answer": "b",
+      "explanation": "Properties add a gatekeeper: you can validate, compute, or restrict access (e.g., private set), and change the implementation later without breaking callers."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Encapsulation means keeping fields private and exposing controlled behavior" },
+        { "id": "b", "text": "An init-only property can be set during construction but not afterward" },
+        { "id": "c", "text": "A static member belongs to the type and is shared by all instances" },
+        { "id": "d", "text": "Every class member is public by default" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Class members are private by default, so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "Hiding an object's internal state behind a controlled public surface is called ______.",
+      "answer": ["encapsulation", "Encapsulation"],
+      "explanation": "Encapsulation keeps fields private and funnels changes through validated properties/methods, so objects stay in a valid state."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each keyword/modifier to its meaning.",
+      "pairs": [
+        { "left": "public", "right": "Accessible from anywhere" },
+        { "left": "private", "right": "Accessible only within the same class" },
+        { "left": "static", "right": "Belongs to the type, shared by all instances" },
+        { "left": "init", "right": "Settable only during object construction" }
+      ],
+      "explanation": "public is open, private is class-only, static is type-level, and init makes a property write-once at construction."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "What does the static keyword mean on a member?",
+      "options": [
+        { "id": "a", "text": "The member never changes value" },
+        { "id": "b", "text": "The member belongs to each object separately" },
+        { "id": "c", "text": "The member belongs to the type itself and is shared across all instances" },
+        { "id": "d", "text": "The member is automatically thread-safe" }
+      ],
+      "answer": "c",
+      "explanation": "A static member is associated with the type, not any instance; it is shared and accessed via the type name (e.g., Counter.Total)."
+    }
+  ]
+}

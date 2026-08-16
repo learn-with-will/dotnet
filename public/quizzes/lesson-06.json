@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-06",
+  "lessonId": "lesson-06",
+  "title": "Strings",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "You write s.ToUpper(); on its own line but s stays lowercase afterward. Why?",
+      "options": [
+        { "id": "a", "text": "ToUpper only works on ASCII text" },
+        { "id": "b", "text": "Strings are immutable, so ToUpper returns a new string that you discarded" },
+        { "id": "c", "text": "You must call s.ToUpper(true)" },
+        { "id": "d", "text": "It's a bug in .NET" }
+      ],
+      "answer": "b",
+      "explanation": "Strings are immutable; ToUpper returns a new string and leaves the original unchanged. Assign it back: s = s.ToUpper();"
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What is the best way to compare two strings ignoring case?",
+      "options": [
+        { "id": "a", "text": "a == b" },
+        { "id": "b", "text": "a.Length == b.Length" },
+        { "id": "c", "text": "string.Equals(a, b, StringComparison.OrdinalIgnoreCase)" },
+        { "id": "d", "text": "a.Contains(b)" }
+      ],
+      "answer": "c",
+      "explanation": "string.Equals with StringComparison.OrdinalIgnoreCase compares the characters without regard to case, which is ideal for keywords and identifiers."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements about C# strings are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "string is an immutable reference type" },
+        { "id": "b", "text": "String interpolation is written $\"...{expr}...\"" },
+        { "id": "c", "text": "StringBuilder is more efficient for many repeated appends" },
+        { "id": "d", "text": "Raw string literals require you to escape every quote and backslash" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. Raw string literals (\"\"\" ... \"\"\") need NO escaping, which is their whole point, so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "For building a large string in a loop efficiently, use the ______ class (in System.Text).",
+      "answer": ["StringBuilder", "stringbuilder"],
+      "explanation": "StringBuilder uses one growable buffer, avoiding the many throwaway strings that repeated += concatenation creates."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each format specifier or literal to what it does.",
+      "pairs": [
+        { "left": ":C", "right": "Formats a number as currency" },
+        { "left": ":N2", "right": "Formats a number with 2 decimal places" },
+        { "left": ":P", "right": "Formats a number as a percentage" },
+        { "left": "@\"...\"", "right": "A verbatim string (no escape sequences)" }
+      ],
+      "explanation": ":C is currency, :N2 is a number with two decimals, :P is percent, and @\"...\" is a verbatim string where backslashes are literal."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why is building a big string with repeated += concatenation in a large loop slow?",
+      "options": [
+        { "id": "a", "text": "The compiler forbids += on strings" },
+        { "id": "b", "text": "Because strings are immutable, each += allocates a brand-new string" },
+        { "id": "c", "text": "Strings can't exceed 100 characters" },
+        { "id": "d", "text": "It only works with numbers" }
+      ],
+      "answer": "b",
+      "explanation": "Each concatenation creates a new immutable string, so a large loop produces many throwaway allocations. StringBuilder avoids that with one buffer."
+    }
+  ]
+}

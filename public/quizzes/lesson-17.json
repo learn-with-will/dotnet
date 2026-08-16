@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-17",
+  "lessonId": "lesson-17",
+  "title": "Nullable Reference Types",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Are nullable reference types (NRT) enforced at run time?",
+      "options": [
+        { "id": "a", "text": "Yes — they add runtime null checks" },
+        { "id": "b", "text": "No — they are compile-time annotations and warnings, erased at run time" },
+        { "id": "c", "text": "Only in Release builds" },
+        { "id": "d", "text": "Only for value types" }
+      ],
+      "answer": "b",
+      "explanation": "NRT are compile-time analysis. string and string? are the same runtime type; a null can still slip in and throw. Guard external inputs at run time."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What does the ?? (null-coalescing) operator do?",
+      "options": [
+        { "id": "a", "text": "Throws if the left side is null" },
+        { "id": "b", "text": "Returns the left operand if non-null, otherwise the right operand" },
+        { "id": "c", "text": "Compares two values for equality" },
+        { "id": "d", "text": "Converts a string to a number" }
+      ],
+      "answer": "b",
+      "explanation": "a ?? b evaluates to a when a is non-null, otherwise to b — a concise fallback for possibly-null values."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which statements are true? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "<Nullable>enable</Nullable> turns on nullable analysis" },
+        { "id": "b", "text": "?. calls a member only if the target is non-null" },
+        { "id": "c", "text": "The ! operator suppresses a nullability warning" },
+        { "id": "d", "text": "string? is a different runtime type from string" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "a, b, c are correct. string and string? are the SAME runtime type; the ? is only a compile-time annotation, so d is false."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "A concise runtime guard that throws if an argument is null is ArgumentNullException.______(arg).",
+      "answer": ["ThrowIfNull", "throwifnull"],
+      "explanation": "ArgumentNullException.ThrowIfNull(arg) throws when arg is null — a runtime check to protect boundaries, since NRT don't enforce at run time."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each operator to its meaning.",
+      "pairs": [
+        { "left": "?.", "right": "Access a member only if not null" },
+        { "left": "??", "right": "Provide a fallback when null" },
+        { "left": "??=", "right": "Assign only if currently null" },
+        { "left": "!", "right": "Suppress a nullability warning (trust me, not null)" }
+      ],
+      "explanation": "?. is null-conditional access, ?? is null-coalescing, ??= is null-coalescing assignment, and ! is the null-forgiving operator."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "How do nullable reference types differ from nullable value types like int??",
+      "options": [
+        { "id": "a", "text": "They are the same feature" },
+        { "id": "b", "text": "int? is System.Nullable<int>, a real runtime type; string? is only a compile-time annotation" },
+        { "id": "c", "text": "int? is compile-time only; string? is a runtime type" },
+        { "id": "d", "text": "Neither can ever be null" }
+      ],
+      "answer": "b",
+      "explanation": "int? is a genuine runtime type (Nullable<int>) with HasValue/Value. Reference nullability (string?) has no runtime representation — it's pure compile-time annotation."
+    }
+  ]
+}

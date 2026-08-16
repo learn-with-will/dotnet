@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-01",
+  "lessonId": "lesson-01",
+  "title": "What Is .NET and C#?",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "When you build a C# program, what does the compiler produce?",
+      "options": [
+        { "id": "a", "text": "Native machine code for your exact CPU" },
+        { "id": "b", "text": "Intermediate Language (IL) packaged in an assembly" },
+        { "id": "c", "text": "A Python script" },
+        { "id": "d", "text": "HTML and JavaScript" }
+      ],
+      "answer": "b",
+      "explanation": "The C# compiler emits IL into an assembly (.dll/.exe). At run time the CLR's JIT compiler turns that IL into native code for the current machine."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Which statement best describes modern .NET compared with .NET Framework?",
+      "options": [
+        { "id": "a", "text": "Modern .NET is Windows-only; .NET Framework is cross-platform" },
+        { "id": "b", "text": "They are the same product with different names" },
+        { "id": "c", "text": "Modern .NET (.NET 5+) is cross-platform and open source; .NET Framework 4.x is the legacy, Windows-only product" },
+        { "id": "d", "text": "Modern .NET can only build web apps" }
+      ],
+      "answer": "c",
+      "explanation": "Modern .NET (unified at .NET 5, formerly .NET Core) is cross-platform and open source. .NET Framework (4.8.1) is the legacy, Windows-only product in maintenance."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these are true about modern .NET? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "It is cross-platform (Windows, Linux, macOS) and open source" },
+        { "id": "b", "text": "Even-numbered releases are LTS (3 years of support)" },
+        { "id": "c", "text": "The modern line skipped '.NET 4', going from .NET Core 3.1 to .NET 5" },
+        { "id": "d", "text": "A new major version ships roughly every November" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "All are correct: cross-platform and open source; even releases are LTS; it jumped 3.1 → 5 to avoid confusion with Framework 4.x; and it ships yearly each November."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The runtime that loads and executes .NET programs (and JIT-compiles IL) is called the ______. (three-letter abbreviation)",
+      "answer": ["CLR", "clr"],
+      "explanation": "The Common Language Runtime (CLR) loads assemblies and JIT-compiles their IL to native code, and manages memory via the garbage collector."
+    },
+    {
+      "id": "q5",
+      "type": "ordering",
+      "prompt": "Put the steps of running a C# program in the correct order.",
+      "items": [
+        { "id": "a", "text": "You write C# source code" },
+        { "id": "b", "text": "The compiler produces IL in an assembly" },
+        { "id": "c", "text": "The CLR's JIT compiles IL to native code" },
+        { "id": "d", "text": "The native code runs on your CPU" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "Source → IL/assembly (compile) → native code (JIT at run time) → execution. IL is the portable middle format that makes .NET cross-platform."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each .NET term to its meaning.",
+      "pairs": [
+        { "left": "CLR", "right": "The runtime that executes .NET code" },
+        { "left": "IL", "right": "CPU-independent instructions the compiler emits" },
+        { "left": "BCL", "right": "The built-in library of core .NET types" },
+        { "left": "NuGet", "right": "The package manager for third-party libraries" }
+      ],
+      "explanation": "The CLR runs code; IL is the intermediate format; the BCL is the standard library; NuGet distributes packages."
+    }
+  ]
+}
