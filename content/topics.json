@@ -1,0 +1,74 @@
+[
+  {
+    "id": "runtime-and-cli",
+    "title": "Runtime and Tooling",
+    "blurb": "The .NET architecture, CLR runtime, JIT compilation, dotnet CLI commands, SDK-style projects, and NuGet packages.",
+    "order": 1
+  },
+  {
+    "id": "syntax-and-types",
+    "title": "Types and Control Flow",
+    "blurb": "Value types versus reference types, type conversions, operators, conditional branching, switch expressions, and loops.",
+    "order": 2
+  },
+  {
+    "id": "methods-and-strings",
+    "title": "Methods and Strings",
+    "blurb": "Method parameters, ref/out modifiers, overloading, string immutability, interpolation, and StringBuilder efficiency.",
+    "order": 3
+  },
+  {
+    "id": "collections-and-classes",
+    "title": "Collections and Object-Oriented Basics",
+    "blurb": "Arrays, generic lists and dictionaries, collection expressions, class members, constructors, and encapsulation.",
+    "order": 4
+  },
+  {
+    "id": "inheritance-and-interfaces",
+    "title": "Inheritance and Interfaces",
+    "blurb": "Base classes, virtual and override methods, abstract classes, interface contracts, and polymorphism.",
+    "order": 5
+  },
+  {
+    "id": "structs-records-patterns",
+    "title": "Structs, Records, and Pattern Matching",
+    "blurb": "Value type structs, immutable records with value equality, enum flags, and expressive C# pattern matching.",
+    "order": 6
+  },
+  {
+    "id": "generics-and-delegates",
+    "title": "Generics, Lambdas, and Events",
+    "blurb": "Generic type parameters and constraints, delegates, Action/Func types, lambda expressions, closures, and events.",
+    "order": 7
+  },
+  {
+    "id": "linq-and-exceptions",
+    "title": "LINQ and Resource Management",
+    "blurb": "Declarative LINQ queries, deferred execution, try/catch/finally exception handling, and deterministic IDisposable cleanup.",
+    "order": 8
+  },
+  {
+    "id": "nullability-and-async",
+    "title": "Null Safety and Asynchronous Code",
+    "blurb": "Compile-time nullable reference types, null-forgiving operator, async/await mechanics, Task concurrency, and cancellation.",
+    "order": 9
+  },
+  {
+    "id": "files-and-di",
+    "title": "Files, Serialization, and Dependency Injection",
+    "blurb": "Stream I/O, System.Text.Json serialization, Microsoft.Extensions dependency injection lifetimes, and configuration options.",
+    "order": 10
+  },
+  {
+    "id": "web-api-and-efcore",
+    "title": "ASP.NET Core and Entity Framework Core",
+    "blurb": "ASP.NET Core minimal APIs, route handling, model binding, EF Core DbContext, migrations, and database querying.",
+    "order": 11
+  },
+  {
+    "id": "testing-and-deployment",
+    "title": "Testing and Publishing",
+    "blurb": "Unit testing with xUnit, FluentAssertions, dotnet publish modes, self-contained binaries, Native AOT, and containers.",
+    "order": 12
+  }
+]

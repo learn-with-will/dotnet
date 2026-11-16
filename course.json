@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/learn-with-will/course-shell/main/course.schema.json",
+  "id": "dotnet",
+  "name": ".NET Learn",
+  "subject": ".NET 10 & C# 14",
+  "description": "Learn modern .NET 10 and C# 14 in five-minute bites: syntax, object-oriented design, LINQ, async/await, ASP.NET Core minimal APIs, EF Core, and testing.",
+  "brand": {
+    "color": "#4826bb",
+    "scale": {
+      "50": "#f3f1fd",
+      "100": "#e6e0fb",
+      "200": "#cfc3f7",
+      "300": "#ab97f0",
+      "400": "#8462e5",
+      "500": "#512bd4",
+      "600": "#4826bb",
+      "700": "#3d2099",
+      "800": "#331c7b",
+      "900": "#2c1a64",
+      "950": "#1b0f3f"
+    },
+    "gradient": [
+      "#8462e5",
+      "#512bd4",
+      "#9333ea"
+    ]
+  },
+  "home": {
+    "headline": [
+      "Master .NET and C# in ",
+      "five-minute bites",
+      "."
+    ],
+    "searchExamples": [
+      "linq",
+      "minimal api",
+      "records"
+    ],
+    "featuredLesson": "dotnet-platform-and-csharp",
+    "featuredCode": {
+      "lang": "csharp",
+      "code": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\n\napp.MapGet(\"/\", () => \"Hello from modern .NET!\");\n\napp.Run();"
+    },
+    "quizPreview": {
+      "topic": "Runtime and Tooling",
+      "prompt": "When you compile a C# program, what does the compiler produce?",
+      "options": [
+        "Native CPU machine code directly",
+        "Intermediate Language (IL) packaged in an assembly",
+        "A JavaScript bundle executed by Node.js"
+      ],
+      "selected": 1
+    }
+  },
+  "codeLanguages": [
+    "csharp",
+    "bash",
+    "json",
+    "xml",
+    "docker",
+    "markup",
+    "text"
+  ]
+}
