@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "term": "C#",
+    "aliases": [],
+    "definition": "A modern, object-oriented, type-safe programming language created for .NET.",
+    "definedIn": "dotnet-platform-and-csharp"
+  },
+  {
+    "term": ".NET",
+    "aliases": [],
+    "definition": "An open-source, cross-platform development platform containing a runtime, standard libraries, and build tools.",
+    "definedIn": "dotnet-platform-and-csharp"
+  },
+  {
+    "term": "Intermediate Language",
+    "aliases": [
+      "IL"
+    ],
+    "definition": "Compact, CPU-independent instructions produced by the C# compiler.",
+    "definedIn": "dotnet-platform-and-csharp"
+  },
+  {
+    "term": "Common Language Runtime",
+    "aliases": [
+      "CLR"
+    ],
+    "definition": "The .NET execution engine that loads assemblies, compiles IL, and manages memory.",
+    "definedIn": "dotnet-platform-and-csharp"
+  },
+  {
+    "term": "garbage collector",
+    "aliases": [
+      "GC"
+    ],
+    "definition": "The CLR component that automatically reclaims memory used by unreachable objects.",
+    "definedIn": "dotnet-platform-and-csharp"
+  },
+  {
+    "term": "parameter",
+    "aliases": [
+      "parameters"
+    ],
+    "definition": "A variable declared in a method's signature that receives an input value.",
+    "definedIn": "method-parameters"
+  },
+  {
+    "term": "argument",
+    "aliases": [
+      "arguments"
+    ],
+    "definition": "The actual value passed into a method when you call it.",
+    "definedIn": "method-parameters"
+  }
+]

@@ -87,7 +87,7 @@
     "featuredLesson": "dotnet-platform-and-csharp",
     "featuredCode": {
       "lang": "csharp",
-      "code": "var menu = new Dictionary<string, decimal> { [\"Espresso\"] = 3.00m, [\"Latte\"] = 4.50m };\nstring[] order = [\"Espresso\", \"Latte\", \"Latte\"];\ndecimal total = order.Sum(item => menu[item]);\nConsole.WriteLine($\"Total: {total:C}\");"
+      "code": "var menu = new Dictionary<string, decimal> { [\"Espresso\"] = 3.00m, [\"Latte\"] = 4.50m };\nstring[] order = [\"Espresso\", \"Latte\", \"Latte\"];\ndecimal total = order.Sum(item => menu[item]);\nConsole.WriteLine($\"Total: ${total:F2}\");"
     },
     "quizPreview": {
       "topic": ".NET and your setup",

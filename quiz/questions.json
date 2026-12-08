@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "id": "getting-started-01",
+    "topic": "getting-started",
+    "lesson": "dotnet-platform-and-csharp",
+    "type": "single-choice",
+    "prompt": "When you compile a C# program with default settings, what does the C# compiler produce?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Intermediate Language (IL) packaged inside an assembly"
+      },
+      {
+        "id": "b",
+        "text": "Raw x86 machine code for a single CPU model"
+      },
+      {
+        "id": "c",
+        "text": "A JavaScript bundle for web browsers"
+      },
+      {
+        "id": "d",
+        "text": "Python bytecode cached in __pycache__"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The C# compiler emits CPU-independent Intermediate Language (IL) into a .dll assembly, which the CLR JIT-compiles to native machine code at run time."
+  },
+  {
+    "id": "getting-started-02",
+    "topic": "getting-started",
+    "lesson": "dotnet-platform-and-csharp",
+    "type": "single-choice",
+    "prompt": "Which statement accurately describes modern .NET compared to .NET Framework?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Modern .NET only runs on Windows servers"
+      },
+      {
+        "id": "b",
+        "text": "Modern .NET (.NET 5+) is open source and cross-platform on Windows, macOS, and Linux"
+      },
+      {
+        "id": "c",
+        "text": ".NET Framework 4.8.1 receives all new C# 14 features"
+      },
+      {
+        "id": "d",
+        "text": ".NET 4 was the first unified cross-platform release"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Microsoft unified .NET Core and other runtimes at .NET 5 in 2020 (skipping 4 to avoid confusion with .NET Framework 4.x). Modern .NET is open source and cross-platform."
+  },
+  {
+    "id": "getting-started-03",
+    "topic": "getting-started",
+    "lesson": "dotnet-platform-and-csharp",
+    "type": "ordering",
+    "prompt": "Order the stages a typical C# program goes through from source code to terminal output.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Write C# source code in Program.cs"
+      },
+      {
+        "id": "s2",
+        "text": "C# compiler validates types and emits IL into a .dll assembly"
+      },
+      {
+        "id": "s3",
+        "text": "CLR loads the assembly and JIT-compiles IL to native machine code"
+      },
+      {
+        "id": "s4",
+        "text": "CPU runs the native code and prints output"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "The C# compiler turns source files into IL assemblies; at runtime the CLR JIT-compiles methods to native CPU instructions."
+  },
+  {
+    "id": "methods-basics-01",
+    "topic": "methods-basics",
+    "lesson": "method-parameters",
+    "type": "single-choice",
+    "prompt": "Which parameter modifier requires the caller to initialize the variable first, while allowing the method to read and modify it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "out"
+      },
+      {
+        "id": "b",
+        "text": "params"
+      },
+      {
+        "id": "c",
+        "text": "ref"
+      },
+      {
+        "id": "d",
+        "text": "in"
+      }
+    ],
+    "answer": "c",
+    "explanation": "A ref parameter passes a reference to an already-initialized variable so the method can both read and modify it. An out parameter does not require prior initialization, and in is read-only."
+  },
+  {
+    "id": "methods-basics-02",
+    "topic": "methods-basics",
+    "lesson": "method-parameters",
+    "type": "single-choice",
+    "prompt": "What compiler error occurs if a method omits assigning a value to an out parameter before returning?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CS1002: ; expected"
+      },
+      {
+        "id": "b",
+        "text": "CS1737: Optional parameters must appear after all required parameters"
+      },
+      {
+        "id": "c",
+        "text": "CS0165: Use of unassigned local variable"
+      },
+      {
+        "id": "d",
+        "text": "CS0177: The out parameter must be assigned to before control leaves the current method"
+      }
+    ],
+    "answer": "d",
+    "explanation": "C# guarantees every out parameter is assigned on all return paths; forgetting to assign one raises error CS0177."
+  }
+]
