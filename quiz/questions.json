@@ -3071,5 +3071,236 @@
     ],
     "answer": "c",
     "explanation": "Overriding TimeProvider in a test double lets tests verify happy-hour or expiration rules deterministically at any time of day."
+  },
+  {
+    "id": "testing-01",
+    "topic": "testing",
+    "lesson": "xunit-testing",
+    "type": "single-choice",
+    "prompt": "In xUnit's Assert.Equal(a, b), which argument comes first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The actual result returned by your method"
+      },
+      {
+        "id": "b",
+        "text": "The expected value"
+      },
+      {
+        "id": "c",
+        "text": "The test method name"
+      },
+      {
+        "id": "d",
+        "text": "Either order produces identical failure messages"
+      }
+    ],
+    "answer": "b",
+    "explanation": "xUnit expects Assert.Equal(expected, actual); swapping them reverses Expected and Actual in failure reports."
+  },
+  {
+    "id": "testing-02",
+    "topic": "testing",
+    "lesson": "xunit-testing",
+    "type": "single-choice",
+    "prompt": "Which xUnit attribute pair runs one test method multiple times with different inline inputs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "[Fact] and [TestCase]"
+      },
+      {
+        "id": "b",
+        "text": "[Theory] and [Fact]"
+      },
+      {
+        "id": "c",
+        "text": "[Theory] and [InlineData]"
+      },
+      {
+        "id": "d",
+        "text": "[Fact] and [InlineData]"
+      }
+    ],
+    "answer": "c",
+    "explanation": "[Theory] marks a parameterized test, and each [InlineData(...)] attribute supplies one test case."
+  },
+  {
+    "id": "testing-03",
+    "topic": "testing",
+    "lesson": "xunit-testing",
+    "type": "single-choice",
+    "prompt": "Why do xUnit test classes avoid storing mutable state in static fields shared across tests?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Static fields cannot hold decimal values"
+      },
+      {
+        "id": "b",
+        "text": "xUnit forbids static classes inside test projects"
+      },
+      {
+        "id": "c",
+        "text": "Static fields skip Assert checks"
+      },
+      {
+        "id": "d",
+        "text": "Tests can run in parallel or any order, so shared static state causes flaky cross-test interference"
+      }
+    ],
+    "answer": "d",
+    "explanation": "xUnit creates a fresh class instance per test method for isolation; static state leaks across tests."
+  },
+  {
+    "id": "testing-04",
+    "topic": "testing",
+    "lesson": "test-doubles-and-coverage",
+    "type": "single-choice",
+    "prompt": "Which CLI command runs xUnit tests and generates a Cobertura code coverage report?",
+    "options": [
+      {
+        "id": "a",
+        "text": "dotnet test --collect:\"XPlat Code Coverage\""
+      },
+      {
+        "id": "b",
+        "text": "dotnet build --coverage"
+      },
+      {
+        "id": "c",
+        "text": "dotnet run --xunit-report"
+      },
+      {
+        "id": "d",
+        "text": "dotnet publish --test"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The xUnit template includes coverlet.collector, invoked via dotnet test --collect:\"XPlat Code Coverage\"."
+  },
+  {
+    "id": "testing-05",
+    "topic": "testing",
+    "lesson": "test-doubles-and-coverage",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about test doubles and code coverage? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "A fake implements an interface in memory with working behavior such as recording notifications"
+      },
+      {
+        "id": "b",
+        "text": "100% line coverage guarantees there are zero logic bugs"
+      },
+      {
+        "id": "c",
+        "text": "Small interfaces often work cleanly with hand-written fake classes instead of mocking frameworks"
+      },
+      {
+        "id": "d",
+        "text": "Injecting interfaces and TimeProvider makes tests faster and deterministic"
+      }
+    ],
+    "answer": [
+      "a",
+      "c",
+      "d"
+    ],
+    "explanation": "Hand-written fakes and TimeProvider keep tests fast and deterministic; coverage alone only shows executed lines, not assertion quality."
+  },
+  {
+    "id": "testing-06",
+    "topic": "testing",
+    "lesson": "test-doubles-and-coverage",
+    "type": "fill-blank",
+    "prompt": "Which type of test double provides a working lightweight in-memory implementation of an interface, such as FakeNotifier recording messages in a List?",
+    "answer": [
+      "fake",
+      "Fake"
+    ],
+    "explanation": "A fake provides a real working (usually in-memory) implementation of a dependency suitable for fast automated tests."
+  },
+  {
+    "id": "testing-07",
+    "topic": "testing",
+    "lesson": "project-cafe-order-manager",
+    "type": "single-choice",
+    "prompt": "In CafeOrders.Tests, how did OrderManagerTests test the 2:00 PM - 5:00 PM happy-hour discount reliably at any time of day?",
+    "options": [
+      {
+        "id": "a",
+        "text": "By passing FakeClock(15) as a TimeProvider double to OrderManager"
+      },
+      {
+        "id": "b",
+        "text": "By changing the Windows system clock during the test"
+      },
+      {
+        "id": "c",
+        "text": "By waiting with Thread.Sleep until 15:00"
+      },
+      {
+        "id": "d",
+        "text": "By disabling the discount check in Release mode"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Injecting TimeProvider lets FakeClock return a deterministic 15:00 UTC timestamp during the test."
+  },
+  {
+    "id": "testing-08",
+    "topic": "testing",
+    "lesson": "project-cafe-order-manager",
+    "type": "match-pair",
+    "prompt": "Match each CafeOrders test component to its role.",
+    "pairs": [
+      {
+        "left": "dotnet add reference",
+        "right": "Links CafeOrders.Tests to the CafeOrders library"
+      },
+      {
+        "left": "FakeNotifier",
+        "right": "Captures notification strings in memory for Assert.Equal"
+      },
+      {
+        "left": "FakeClock",
+        "right": "Fixes GetUtcNow() to a deterministic hour"
+      },
+      {
+        "left": "[Theory] + [InlineData(0)]",
+        "right": "Verifies Add throws on invalid quantities"
+      }
+    ],
+    "explanation": "Combining project references, lightweight test doubles, and xUnit attributes creates a clean test suite."
+  },
+  {
+    "id": "testing-09",
+    "topic": "testing",
+    "lesson": "project-cafe-order-manager",
+    "type": "single-choice",
+    "prompt": "In OrderManagerTests, why did Assert.Throws<ArgumentOutOfRangeException>(() => mgr.Add(\"Espresso\", 3.00m, badQty)); wrap mgr.Add in a lambda?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because xUnit needs to execute the call itself inside a try/catch to verify the thrown exception"
+      },
+      {
+        "id": "b",
+        "text": "Because Add returns a decimal"
+      },
+      {
+        "id": "c",
+        "text": "Because InlineData requires lambdas"
+      },
+      {
+        "id": "d",
+        "text": "Because C# cannot call void methods in tests"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Passing a lambda lets Assert.Throws invoke the method under test and catch the expected exception."
   }
 ]

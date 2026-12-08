@@ -458,5 +458,21 @@
     "aliases": [],
     "definition": "A built-in .NET 8+ clock abstraction that lets production code read real time while unit tests supply a fake clock.",
     "definedIn": "dates-and-timeprovider"
+  },
+  {
+    "term": "unit test",
+    "aliases": [
+      "unit tests"
+    ],
+    "definition": "An automated test that checks one small behavior in isolation using an Arrange, Act, Assert structure.",
+    "definedIn": "xunit-testing"
+  },
+  {
+    "term": "test double",
+    "aliases": [
+      "test doubles"
+    ],
+    "definition": "Any substitute object passed into code under test in place of a real external dependency.",
+    "definedIn": "test-doubles-and-coverage"
   }
 ]
