@@ -2380,5 +2380,235 @@
     ],
     "answer": "b",
     "explanation": "Declaring a delegate member as an event encapsulates invocation and assignment inside the owning class."
+  },
+  {
+    "id": "linq-queries-01",
+    "topic": "linq-queries",
+    "lesson": "linq-filtering-and-projection",
+    "type": "single-choice",
+    "prompt": "Which LINQ operator keeps only elements matching a boolean condition without changing the element type?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Select"
+      },
+      {
+        "id": "b",
+        "text": "OrderBy"
+      },
+      {
+        "id": "c",
+        "text": "Where"
+      },
+      {
+        "id": "d",
+        "text": "CountBy"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Where filters a sequence by a predicate while preserving each matching item's original type; Select transforms elements."
+  },
+  {
+    "id": "linq-queries-02",
+    "topic": "linq-queries",
+    "lesson": "linq-filtering-and-projection",
+    "type": "single-choice",
+    "prompt": "Why should you call Where(m => m.Price >= 4.00m) before Select(m => m.Name)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Where cannot run after Select returns strings that no longer have a Price property"
+      },
+      {
+        "id": "b",
+        "text": "Because Select executes synchronously while Where is async"
+      },
+      {
+        "id": "c",
+        "text": "Because Select mutates the source array"
+      },
+      {
+        "id": "d",
+        "text": "Because Where is only valid in query syntax"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Once Select projects MenuItem objects into strings, Price is no longer available on the stream."
+  },
+  {
+    "id": "linq-queries-03",
+    "topic": "linq-queries",
+    "lesson": "linq-filtering-and-projection",
+    "type": "single-choice",
+    "prompt": "Which method safely returns null or default(T) instead of throwing InvalidOperationException when a LINQ sequence is empty?",
+    "options": [
+      {
+        "id": "a",
+        "text": "First()"
+      },
+      {
+        "id": "b",
+        "text": "Single()"
+      },
+      {
+        "id": "c",
+        "text": "Last()"
+      },
+      {
+        "id": "d",
+        "text": "FirstOrDefault()"
+      }
+    ],
+    "answer": "d",
+    "explanation": "First() throws on empty sequences, whereas FirstOrDefault() returns default(T) (null for reference types)."
+  },
+  {
+    "id": "linq-queries-04",
+    "topic": "linq-queries",
+    "lesson": "linq-ordering-and-aggregation",
+    "type": "single-choice",
+    "prompt": "How do you sort Corner Café sales by Price descending and then break ties alphabetically by Drink name?",
+    "options": [
+      {
+        "id": "a",
+        "text": "sales.OrderByDescending(s => s.Price).ThenBy(s => s.Drink)"
+      },
+      {
+        "id": "b",
+        "text": "sales.OrderByDescending(s => s.Price).OrderBy(s => s.Drink)"
+      },
+      {
+        "id": "c",
+        "text": "sales.Where(s => s.Price).Sort(s => s.Drink)"
+      },
+      {
+        "id": "d",
+        "text": "sales.GroupBy(s => s.Price, s => s.Drink)"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Chaining ThenBy breaks ties within the primary sort; calling OrderBy a second time discards the first sort."
+  },
+  {
+    "id": "linq-queries-05",
+    "topic": "linq-queries",
+    "lesson": "linq-ordering-and-aggregation",
+    "type": "single-choice",
+    "prompt": "Why is sales.Any() preferred over sales.Count() > 0 when testing if an IEnumerable<T> contains at least one item?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Count() throws on empty lists"
+      },
+      {
+        "id": "b",
+        "text": "Any() stops as soon as it sees the first item, while Count() may iterate the entire sequence"
+      },
+      {
+        "id": "c",
+        "text": "Any() sorts the sequence first"
+      },
+      {
+        "id": "d",
+        "text": "Count() only works on arrays"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Any() short-circuits on the first element instead of enumerating the entire sequence."
+  },
+  {
+    "id": "linq-queries-06",
+    "topic": "linq-queries",
+    "lesson": "linq-ordering-and-aggregation",
+    "type": "fill-blank",
+    "prompt": "Which .NET 9+ LINQ method counts occurrences per key directly without allocating full GroupBy lists: sales.____(s => s.Drink)?",
+    "answer": [
+      "CountBy"
+    ],
+    "explanation": "CountBy returns (Key, Count) pairs per key with minimal allocations compared to GroupBy."
+  },
+  {
+    "id": "linq-queries-07",
+    "topic": "linq-queries",
+    "lesson": "linq-deferred-execution",
+    "type": "single-choice",
+    "prompt": "You define var longNames = queue.Where(d => d.Length > 5); then call queue.Add(\"Cappuccino\"); and finally print longNames. Does Cappuccino appear?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, because Where copies matching elements immediately"
+      },
+      {
+        "id": "b",
+        "text": "No, because modifying queue throws InvalidOperationException on definition"
+      },
+      {
+        "id": "c",
+        "text": "Yes, because Where uses deferred execution and evaluates when iterated"
+      },
+      {
+        "id": "d",
+        "text": "Only if queue is a HashSet"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Where returns a lazy query that reads from queue when enumerated, so additions made before enumeration are included."
+  },
+  {
+    "id": "linq-queries-08",
+    "topic": "linq-queries",
+    "lesson": "linq-deferred-execution",
+    "type": "multiple-choice",
+    "prompt": "Which LINQ operators execute immediately (eagerly) rather than deferring execution? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Where"
+      },
+      {
+        "id": "b",
+        "text": "ToList"
+      },
+      {
+        "id": "c",
+        "text": "Sum"
+      },
+      {
+        "id": "d",
+        "text": "ToArray"
+      }
+    ],
+    "answer": [
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "ToList, Sum, and ToArray trigger immediate evaluation, whereas Where builds a deferred stream."
+  },
+  {
+    "id": "linq-queries-09",
+    "topic": "linq-queries",
+    "lesson": "linq-deferred-execution",
+    "type": "match-pair",
+    "prompt": "Match each LINQ concept or operator to its behavior.",
+    "pairs": [
+      {
+        "left": "Deferred operator",
+        "right": "Builds a lazy recipe evaluated only when iterated"
+      },
+      {
+        "left": "ToList()",
+        "right": "Materializes results once into a concrete List"
+      },
+      {
+        "left": "AggregateBy",
+        "right": "Computes per-key totals directly in .NET 9+"
+      },
+      {
+        "left": "Any()",
+        "right": "Short-circuits on the first matching element"
+      }
+    ],
+    "explanation": "Knowing which operators defer work vs materialize results avoids double enumeration and stale data bugs."
   }
 ]

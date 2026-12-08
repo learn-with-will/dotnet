@@ -381,5 +381,35 @@
     ],
     "definition": "A member declared inside a static class that callers access as if it were defined directly on the target type.",
     "definedIn": "events-and-extensions"
+  },
+  {
+    "term": "LINQ",
+    "aliases": [
+      "Language-Integrated Query"
+    ],
+    "definition": "A set of extension methods (System.Linq) and query keywords that filter, transform, and aggregate sequences uniformly.",
+    "definedIn": "linq-filtering-and-projection"
+  },
+  {
+    "term": "aggregation",
+    "aliases": [
+      "aggregate"
+    ],
+    "definition": "Collapsing many sequence items into summary counts, sums, averages, or per-key totals.",
+    "definedIn": "linq-ordering-and-aggregation"
+  },
+  {
+    "term": "deferred execution",
+    "aliases": [],
+    "definition": "Delaying a LINQ query's evaluation until a caller iterates over it or requests an immediate result.",
+    "definedIn": "linq-deferred-execution"
+  },
+  {
+    "term": "materialization",
+    "aliases": [
+      "materialize"
+    ],
+    "definition": "Forcing a deferred LINQ query to evaluate once and store its results in a concrete collection such as ToList().",
+    "definedIn": "linq-deferred-execution"
   }
 ]
