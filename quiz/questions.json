@@ -8,7 +8,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Intermediate Language (IL) packaged inside an assembly"
+        "text": "Python bytecode cached in __pycache__"
       },
       {
         "id": "b",
@@ -20,10 +20,10 @@
       },
       {
         "id": "d",
-        "text": "Python bytecode cached in __pycache__"
+        "text": "Intermediate Language (IL) packaged inside an assembly"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "The C# compiler emits CPU-independent Intermediate Language (IL) into a .dll assembly, which the CLR JIT-compiles to native machine code at run time."
   },
   {
@@ -39,7 +39,7 @@
       },
       {
         "id": "b",
-        "text": "Modern .NET (.NET 5+) is open source and cross-platform on Windows, macOS, and Linux"
+        "text": ".NET 4 was the first unified cross-platform release"
       },
       {
         "id": "c",
@@ -47,10 +47,10 @@
       },
       {
         "id": "d",
-        "text": ".NET 4 was the first unified cross-platform release"
+        "text": "Modern .NET (.NET 5+) is open source and cross-platform on Windows, macOS, and Linux"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "Microsoft unified .NET Core and other runtimes at .NET 5 in 2020 (skipping 4 to avoid confusion with .NET Framework 4.x). Modern .NET is open source and cross-platform."
   },
   {
@@ -159,7 +159,7 @@
     "options": [
       {
         "id": "a",
-        "text": "C# 14"
+        "text": "C# 8"
       },
       {
         "id": "b",
@@ -171,10 +171,10 @@
       },
       {
         "id": "d",
-        "text": "C# 8"
+        "text": "C# 14"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "The default C# language version follows the target framework: net10.0 selects C# 14."
   },
   {
@@ -300,7 +300,7 @@
       },
       {
         "id": "b",
-        "text": "decimal with an m suffix, because it represents base-10 fractions accurately"
+        "text": "int, because prices never use cents"
       },
       {
         "id": "c",
@@ -308,10 +308,10 @@
       },
       {
         "id": "d",
-        "text": "int, because prices never use cents"
+        "text": "decimal with an m suffix, because it represents base-10 fractions accurately"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "explanation": "decimal stores base-10 numbers accurately without binary floating-point rounding drift such as 0.1 + 0.2 = 0.30000000000000004."
   },
   {
@@ -419,7 +419,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Because storage location is an implementation detail and value-type fields inside a class live on the heap"
+        "text": "Because the garbage collector only tracks value types"
       },
       {
         "id": "b",
@@ -431,10 +431,10 @@
       },
       {
         "id": "d",
-        "text": "Because the garbage collector only tracks value types"
+        "text": "Because storage location is an implementation detail and value-type fields inside a class live on the heap"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "An int or struct field stored inside a class lives inside that heap object. Copy-by-value vs shared-reference semantics is the accurate distinction."
   },
   {
@@ -553,7 +553,7 @@
     "options": [
       {
         "id": "a",
-        "text": "StringComparison.OrdinalIgnoreCase"
+        "text": "a[0] = 'E'"
       },
       {
         "id": "b",
@@ -565,10 +565,10 @@
       },
       {
         "id": "d",
-        "text": "a[0] = 'E'"
+        "text": "StringComparison.OrdinalIgnoreCase"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Passing StringComparison.OrdinalIgnoreCase to string.Equals or Contains compares characters case-insensitively without allocating temporary lowercase strings or hitting locale bugs."
   },
   {
@@ -701,7 +701,7 @@
     "options": [
       {
         "id": "a",
-        "text": "So half-cent amounts round away from zero rather than banker's rounding to even"
+        "text": "To right-align the tax column"
       },
       {
         "id": "b",
@@ -713,10 +713,10 @@
       },
       {
         "id": "d",
-        "text": "To right-align the tax column"
+        "text": "So half-cent amounts round away from zero rather than banker's rounding to even"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Math.Round defaults to MidpointRounding.ToEven (banker's rounding); passing AwayFromZero ensures half-cents like .005 round predictably up on customer receipts."
   },
   {
@@ -809,7 +809,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The && operator short-circuits and skips evaluating drink.Length when the left side is false"
+        "text": "The compiler rewrites && into a switch statement"
       },
       {
         "id": "b",
@@ -821,10 +821,10 @@
       },
       {
         "id": "d",
-        "text": "The compiler rewrites && into a switch statement"
+        "text": "The && operator short-circuits and skips evaluating drink.Length when the left side is false"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "Logical && short-circuits: once drink != null evaluates to false, C# never evaluates the right operand."
   },
   {
@@ -863,7 +863,7 @@
     "options": [
       {
         "id": "a",
-        "text": "It throws SwitchExpressionException"
+        "text": "It converts the value to string"
       },
       {
         "id": "b",
@@ -875,10 +875,10 @@
       },
       {
         "id": "d",
-        "text": "It converts the value to string"
+        "text": "It throws SwitchExpressionException"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "The compiler emits warning CS8509 for non-exhaustive switch expressions, and an unmatched value throws SwitchExpressionException at runtime."
   },
   {
@@ -985,7 +985,7 @@
     "options": [
       {
         "id": "a",
-        "text": "sizes[^1]"
+        "text": "sizes.LastIndex"
       },
       {
         "id": "b",
@@ -997,10 +997,10 @@
       },
       {
         "id": "d",
-        "text": "sizes.LastIndex"
+        "text": "sizes[^1]"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "explanation": "C# uses the index-from-end operator ^1 to access the final element, whereas -1 throws IndexOutOfRangeException."
   },
   {
@@ -1161,7 +1161,7 @@
     "options": [
       {
         "id": "a",
-        "text": "So keys like \"espresso\" and \"Espresso\" match the same menu entry"
+        "text": "So values can be null without warnings"
       },
       {
         "id": "b",
@@ -1169,14 +1169,14 @@
       },
       {
         "id": "c",
-        "text": "So values can be null without warnings"
+        "text": "So keys like \"espresso\" and \"Espresso\" match the same menu entry"
       },
       {
         "id": "d",
         "text": "Because Dictionary<string, decimal> rejects lowercase keys otherwise"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "OrdinalIgnoreCase makes key lookups case-insensitive so user input matches menu entries regardless of capitalization."
   },
   {
@@ -1241,7 +1241,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Compilation fails with CS0128 because local functions cannot be overloaded"
+        "text": "The second function overwrites the first"
       },
       {
         "id": "b",
@@ -1249,14 +1249,14 @@
       },
       {
         "id": "c",
-        "text": "The second function overwrites the first"
+        "text": "Compilation fails with CS0128 because local functions cannot be overloaded"
       },
       {
         "id": "d",
         "text": "Both run one after another"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Method overloading works inside a class or struct, not among local functions in the same scope."
   },
   {
@@ -1268,7 +1268,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Different parameter counts or parameter types"
+        "text": "Different parameter names with identical types"
       },
       {
         "id": "b",
@@ -1276,14 +1276,14 @@
       },
       {
         "id": "c",
-        "text": "Different parameter names with identical types"
+        "text": "Different parameter counts or parameter types"
       },
       {
         "id": "d",
         "text": "Putting one static and one expression-bodied with identical parameters"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "explanation": "Overloaded methods share a name but must differ in the number or types of parameters, not solely in return type or parameter names."
   },
   {
@@ -4430,5 +4430,235 @@
       }
     ],
     "explanation": "Recognizing these four classic patterns resolves most recurring .NET runtime bugs quickly."
+  },
+  {
+    "id": "publishing-and-shipping-01",
+    "topic": "publishing-and-shipping",
+    "lesson": "publishing-and-aot",
+    "type": "single-choice",
+    "prompt": "Which publish mode produces the smallest deployment output when the target server already has the .NET 10 runtime installed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Framework-dependent publish (dotnet publish -c Release)"
+      },
+      {
+        "id": "b",
+        "text": "Self-contained un-trimmed publish"
+      },
+      {
+        "id": "c",
+        "text": "Debug build in bin/Debug"
+      },
+      {
+        "id": "d",
+        "text": "PublishReadyToRun with full SDK bundled"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Framework-dependent publishing ships only your app and its NuGet libraries, relying on the shared .NET 10 runtime on the host."
+  },
+  {
+    "id": "publishing-and-shipping-02",
+    "topic": "publishing-and-shipping",
+    "lesson": "publishing-and-aot",
+    "type": "single-choice",
+    "prompt": "What happens if an app published with <PublishAot>true</PublishAot> relies on runtime reflection-based JsonSerializer.Serialize(obj)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Native AOT embeds the full Roslyn compiler automatically"
+      },
+      {
+        "id": "b",
+        "text": "It emits trim/AOT warnings (IL2026/IL3050) and can fail at run time unless you use a source-generated JsonSerializerContext"
+      },
+      {
+        "id": "c",
+        "text": "It automatically switches back to Debug mode"
+      },
+      {
+        "id": "d",
+        "text": "System.Text.Json converts JSON into XML instead"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Native AOT removes unused metadata and disallows runtime code generation; source-generated JsonSerializerContext resolves IL2026/IL3050."
+  },
+  {
+    "id": "publishing-and-shipping-03",
+    "topic": "publishing-and-shipping",
+    "lesson": "publishing-and-aot",
+    "type": "match-pair",
+    "prompt": "Match each .NET publish option to its main benefit.",
+    "pairs": [
+      {
+        "left": "Framework-dependent",
+        "right": "Smallest binary when host has .NET 10 runtime"
+      },
+      {
+        "left": "Self-contained",
+        "right": "Runs on machines without .NET installed"
+      },
+      {
+        "left": "PublishReadyToRun",
+        "right": "Pre-JITs IL for faster cold startup while keeping JIT"
+      },
+      {
+        "left": "PublishAot",
+        "right": "Compiles to native machine code with no JIT"
+      }
+    ],
+    "explanation": "Each publish option trades off target runtime assumptions, startup speed, and binary size."
+  },
+  {
+    "id": "publishing-and-shipping-04",
+    "topic": "publishing-and-shipping",
+    "lesson": "containerizing-dotnet",
+    "type": "single-choice",
+    "prompt": "In a multi-stage Dockerfile, why should you copy .csproj and run dotnet restore before COPY . .?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Docker requires .csproj files to be copied separately"
+      },
+      {
+        "id": "b",
+        "text": "dotnet restore fails if Program.cs exists in the folder"
+      },
+      {
+        "id": "c",
+        "text": "So Docker caches the NuGet restore layer whenever only .cs source files change"
+      },
+      {
+        "id": "d",
+        "text": "To switch the runtime image from Linux to Windows"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Restoring NuGet packages before copying source files lets Docker reuse the cached package layer on code-only edits."
+  },
+  {
+    "id": "publishing-and-shipping-05",
+    "topic": "publishing-and-shipping",
+    "lesson": "containerizing-dotnet",
+    "type": "single-choice",
+    "prompt": "Which HTTP port do modern .NET 8/10 ASP.NET Core container images listen on by default so non-root users can bind without elevated privileges?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Port 80"
+      },
+      {
+        "id": "b",
+        "text": "Port 22"
+      },
+      {
+        "id": "c",
+        "text": "Port 3000"
+      },
+      {
+        "id": "d",
+        "text": "Port 8080"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Modern .NET ASP.NET Core images set ASPNETCORE_HTTP_PORTS=8080 so non-root $APP_UID processes can listen cleanly."
+  },
+  {
+    "id": "publishing-and-shipping-06",
+    "topic": "publishing-and-shipping",
+    "lesson": "containerizing-dotnet",
+    "type": "fill-blank",
+    "prompt": "Which .NET SDK publish target builds an OCI container image directly without needing a Dockerfile: dotnet publish -c Release /t:____?",
+    "answer": [
+      "PublishContainer"
+    ],
+    "explanation": "The built-in PublishContainer target lets the .NET SDK build and tag OCI container images directly."
+  },
+  {
+    "id": "publishing-and-shipping-07",
+    "topic": "publishing-and-shipping",
+    "lesson": "project-cafe-web-api",
+    "type": "single-choice",
+    "prompt": "In CornerCafeApi, what happens when a client sends POST /api/drinks with an empty Name and negative Price?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AddValidation() automatically rejects the DTO with HTTP 400 Bad Request and ProblemDetails validation errors"
+      },
+      {
+        "id": "b",
+        "text": "EF Core inserts the invalid row and deletes it afterward"
+      },
+      {
+        "id": "c",
+        "text": "The endpoint returns HTTP 201 with Price set to 0"
+      },
+      {
+        "id": "d",
+        "text": "Kestrel drops the TCP connection with no response"
+      }
+    ],
+    "answer": "a",
+    "explanation": "ASP.NET Core 10's AddValidation() checks DataAnnotations on CreateDrink and returns a 400 ProblemDetails response before the handler runs."
+  },
+  {
+    "id": "publishing-and-shipping-08",
+    "topic": "publishing-and-shipping",
+    "lesson": "project-cafe-web-api",
+    "type": "multiple-choice",
+    "prompt": "Which production practices are used in the CornerCafeApi capstone? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "AsNoTracking() on read-only GET queries"
+      },
+      {
+        "id": "b",
+        "text": "HasPrecision(10, 2) on decimal Price properties"
+      },
+      {
+        "id": "c",
+        "text": "CancellationToken forwarded to EF Core async calls"
+      },
+      {
+        "id": "d",
+        "text": "Calling .Result on SaveChangesAsync inside endpoints"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "CornerCafeApi combines AsNoTracking, explicit decimal precision, and CancellationToken propagation while keeping all database calls async."
+  },
+  {
+    "id": "publishing-and-shipping-09",
+    "topic": "publishing-and-shipping",
+    "lesson": "project-cafe-web-api",
+    "type": "single-choice",
+    "prompt": "Why does the GET /api/drinks endpoint return TypedResults.Ok(...) instead of returning raw List<DrinkItem>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "List<DrinkItem> cannot serialize to JSON"
+      },
+      {
+        "id": "b",
+        "text": "TypedResults exposes explicit status codes and schema types cleanly for OpenAPI and endpoint unit tests"
+      },
+      {
+        "id": "c",
+        "text": "EF Core requires TypedResults to open SQLite"
+      },
+      {
+        "id": "d",
+        "text": "TypedResults disables change tracking automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "TypedResults gives endpoints strongly typed HTTP result contracts compatible with OpenAPI metadata and direct unit testing."
   }
 ]

@@ -564,5 +564,11 @@
     ],
     "definition": "A report listing the exception and active call chain from the failing frame down to the entry point.",
     "definedIn": "debugging-dotnet-apps"
+  },
+  {
+    "term": "Native AOT",
+    "aliases": [],
+    "definition": "Ahead-of-time compilation that builds a .NET app directly into native machine code with no JIT compiler at run time.",
+    "definedIn": "publishing-and-aot"
   }
 ]
