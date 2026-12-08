@@ -286,5 +286,235 @@
     ],
     "answer": "d",
     "explanation": "C# guarantees every out parameter is assigned on all return paths; forgetting to assign one raises error CS0177."
+  },
+  {
+    "id": "types-and-variables-01",
+    "topic": "types-and-variables",
+    "lesson": "built-in-types",
+    "type": "single-choice",
+    "prompt": "Which C# numeric type should you use for Corner Café drink prices and tax totals?",
+    "options": [
+      {
+        "id": "a",
+        "text": "double, because it handles exact base-10 fractions"
+      },
+      {
+        "id": "b",
+        "text": "decimal with an m suffix, because it represents base-10 fractions accurately"
+      },
+      {
+        "id": "c",
+        "text": "float, because 32 bits is enough for cents"
+      },
+      {
+        "id": "d",
+        "text": "int, because prices never use cents"
+      }
+    ],
+    "answer": "b",
+    "explanation": "decimal stores base-10 numbers accurately without binary floating-point rounding drift such as 0.1 + 0.2 = 0.30000000000000004."
+  },
+  {
+    "id": "types-and-variables-02",
+    "topic": "types-and-variables",
+    "lesson": "built-in-types",
+    "type": "single-choice",
+    "prompt": "What does writing var name = \"Latte\"; do in C#?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Makes name dynamically typed so it can hold an int later"
+      },
+      {
+        "id": "b",
+        "text": "Skips compile-time type checking for that variable"
+      },
+      {
+        "id": "c",
+        "text": "Infers the static type string at compile time"
+      },
+      {
+        "id": "d",
+        "text": "Allocates the variable without an initial value"
+      }
+    ],
+    "answer": "c",
+    "explanation": "var performs compile-time type inference from the initializer expression. The variable still has a fixed static type."
+  },
+  {
+    "id": "types-and-variables-03",
+    "topic": "types-and-variables",
+    "lesson": "built-in-types",
+    "type": "fill-blank",
+    "prompt": "Which single-letter suffix turns 4.75 into a decimal literal instead of a double?",
+    "answer": [
+      "m",
+      "M"
+    ],
+    "explanation": "Appending m or M creates a decimal literal. Without it, 4.75 is a double and fails to assign to decimal with CS0664."
+  },
+  {
+    "id": "types-and-variables-04",
+    "topic": "types-and-variables",
+    "lesson": "value-and-reference-types",
+    "type": "single-choice",
+    "prompt": "Suppose order1 is a string[] array containing [\"Espresso\", \"Latte\"]. You write string[] order2 = order1; and set order2[0] = \"Mocha\";. What is order1[0]?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Espresso"
+      },
+      {
+        "id": "b",
+        "text": "null"
+      },
+      {
+        "id": "c",
+        "text": "Latte"
+      },
+      {
+        "id": "d",
+        "text": "Mocha"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Arrays are reference types, so assigning order2 = order1 copies the reference. Both variables point to the same array."
+  },
+  {
+    "id": "types-and-variables-05",
+    "topic": "types-and-variables",
+    "lesson": "value-and-reference-types",
+    "type": "multiple-choice",
+    "prompt": "Which types in C# are value types with copy-by-value semantics? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "int"
+      },
+      {
+        "id": "b",
+        "text": "string"
+      },
+      {
+        "id": "c",
+        "text": "decimal"
+      },
+      {
+        "id": "d",
+        "text": "string[]"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "int and decimal are value types (structs). string and arrays (string[]) are reference types."
+  },
+  {
+    "id": "types-and-variables-06",
+    "topic": "types-and-variables",
+    "lesson": "value-and-reference-types",
+    "type": "single-choice",
+    "prompt": "Why do Microsoft docs advise against explaining value types simply as 'types that always live on the stack'?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because storage location is an implementation detail and value-type fields inside a class live on the heap"
+      },
+      {
+        "id": "b",
+        "text": "Because C# does not have a call stack"
+      },
+      {
+        "id": "c",
+        "text": "Because every struct is automatically boxed into a string"
+      },
+      {
+        "id": "d",
+        "text": "Because the garbage collector only tracks value types"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An int or struct field stored inside a class lives inside that heap object. Copy-by-value vs shared-reference semantics is the accurate distinction."
+  },
+  {
+    "id": "types-and-variables-07",
+    "topic": "types-and-variables",
+    "lesson": "conversions-and-parsing",
+    "type": "single-choice",
+    "prompt": "What value does int cups = (int)4.95; assign to cups?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "4.95"
+      },
+      {
+        "id": "d",
+        "text": "0"
+      }
+    ],
+    "answer": "b",
+    "explanation": "An explicit cast to int truncates toward zero, dropping the fractional .95 and leaving 4."
+  },
+  {
+    "id": "types-and-variables-08",
+    "topic": "types-and-variables",
+    "lesson": "conversions-and-parsing",
+    "type": "single-choice",
+    "prompt": "Which method converts user-entered price text safely without throwing FormatException on typos?",
+    "options": [
+      {
+        "id": "a",
+        "text": "(decimal)input"
+      },
+      {
+        "id": "b",
+        "text": "decimal.Parse(input)"
+      },
+      {
+        "id": "c",
+        "text": "decimal.TryParse(input, CultureInfo.InvariantCulture, out decimal price)"
+      },
+      {
+        "id": "d",
+        "text": "Convert.ToDecimal(input)"
+      }
+    ],
+    "answer": "c",
+    "explanation": "TryParse returns a bool indicating success or failure instead of throwing a FormatException on invalid text."
+  },
+  {
+    "id": "types-and-variables-09",
+    "topic": "types-and-variables",
+    "lesson": "conversions-and-parsing",
+    "type": "match-pair",
+    "prompt": "Match each conversion approach to what it produces for valid or invalid inputs.",
+    "pairs": [
+      {
+        "left": "int to decimal",
+        "right": "Implicit widening conversion with no data loss"
+      },
+      {
+        "left": "(int)4.95",
+        "right": "Explicit cast that truncates to 4"
+      },
+      {
+        "left": "Convert.ToInt32(4.95)",
+        "right": "Helper method that rounds to 5"
+      },
+      {
+        "left": "int.Parse(\"latte\")",
+        "right": "Throws FormatException at runtime"
+      }
+    ],
+    "explanation": "Widening happens implicitly, explicit casts truncate, Convert rounds, and Parse throws on invalid strings."
   }
 ]

@@ -82,5 +82,47 @@
     ],
     "definition": "The actual value passed into a method when you call it.",
     "definedIn": "method-parameters"
+  },
+  {
+    "term": "static typing",
+    "aliases": [],
+    "definition": "Checking every variable's type at compile time so mismatched operations fail before the program runs.",
+    "definedIn": "built-in-types"
+  },
+  {
+    "term": "type inference",
+    "aliases": [],
+    "definition": "Letting the C# compiler figure out a variable's exact static type from its initial value.",
+    "definedIn": "built-in-types"
+  },
+  {
+    "term": "value type",
+    "aliases": [
+      "value types"
+    ],
+    "definition": "A type (struct or enum) whose variable holds its data directly and copies that data on assignment.",
+    "definedIn": "value-and-reference-types"
+  },
+  {
+    "term": "reference type",
+    "aliases": [
+      "reference types"
+    ],
+    "definition": "A type (class, record class, interface, array, or string) whose variable holds a reference pointing to an object in memory.",
+    "definedIn": "value-and-reference-types"
+  },
+  {
+    "term": "cast",
+    "aliases": [
+      "casting"
+    ],
+    "definition": "An explicit conversion syntax (TargetType)value that tells the compiler you accept potential precision loss or truncation.",
+    "definedIn": "conversions-and-parsing"
+  },
+  {
+    "term": "parsing",
+    "aliases": [],
+    "definition": "Converting a text string into a typed value such as int or decimal.",
+    "definedIn": "conversions-and-parsing"
   }
 ]
