@@ -124,5 +124,33 @@
     "aliases": [],
     "definition": "Converting a text string into a typed value such as int or decimal.",
     "definedIn": "conversions-and-parsing"
+  },
+  {
+    "term": "immutability",
+    "aliases": [
+      "immutable"
+    ],
+    "definition": "A property of an object whose contents cannot change after it is created.",
+    "definedIn": "strings-and-comparison"
+  },
+  {
+    "term": "string interpolation",
+    "aliases": [
+      "interpolation"
+    ],
+    "definition": "Embedding expressions inside $\"...\" so C# formats and joins them into one string.",
+    "definedIn": "string-formatting-and-builder"
+  },
+  {
+    "term": "raw string literal",
+    "aliases": [],
+    "definition": "A string bounded by three or more quotes (\"\"\") that keeps line breaks and ignores escape sequences.",
+    "definedIn": "string-formatting-and-builder"
+  },
+  {
+    "term": "StringBuilder",
+    "aliases": [],
+    "definition": "A mutable buffer class in System.Text that appends characters efficiently before producing one final string.",
+    "definedIn": "string-formatting-and-builder"
   }
 ]

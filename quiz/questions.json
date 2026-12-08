@@ -516,5 +516,234 @@
       }
     ],
     "explanation": "Widening happens implicitly, explicit casts truncate, Convert rounds, and Parse throws on invalid strings."
+  },
+  {
+    "id": "strings-and-text-01",
+    "topic": "strings-and-text",
+    "lesson": "strings-and-comparison",
+    "type": "single-choice",
+    "prompt": "You run string drink = \"  latte  \"; drink.Trim(); Console.WriteLine(drink);. What prints?",
+    "options": [
+      {
+        "id": "a",
+        "text": "latte without spaces"
+      },
+      {
+        "id": "b",
+        "text": "  latte   with the original spaces still present"
+      },
+      {
+        "id": "c",
+        "text": "An empty string"
+      },
+      {
+        "id": "d",
+        "text": "A compiler error CS0200"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Because C# strings are immutable, Trim() returns a new string and leaves the original variable untouched unless you reassign it."
+  },
+  {
+    "id": "strings-and-text-02",
+    "topic": "strings-and-text",
+    "lesson": "strings-and-comparison",
+    "type": "single-choice",
+    "prompt": "Which comparison option safely matches user-typed menu names regardless of letter case without allocating new strings?",
+    "options": [
+      {
+        "id": "a",
+        "text": "StringComparison.OrdinalIgnoreCase"
+      },
+      {
+        "id": "b",
+        "text": "a.ToLower() == b.ToLower()"
+      },
+      {
+        "id": "c",
+        "text": "StringComparison.Ordinal"
+      },
+      {
+        "id": "d",
+        "text": "a[0] = 'E'"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Passing StringComparison.OrdinalIgnoreCase to string.Equals or Contains compares characters case-insensitively without allocating temporary lowercase strings or hitting locale bugs."
+  },
+  {
+    "id": "strings-and-text-03",
+    "topic": "strings-and-text",
+    "lesson": "strings-and-comparison",
+    "type": "single-choice",
+    "prompt": "What happens if you write s[0] = 'M'; on a C# string variable s?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The first character changes to M in place"
+      },
+      {
+        "id": "b",
+        "text": "A new string is automatically assigned to s"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with CS0200 because the string indexer is read-only"
+      },
+      {
+        "id": "d",
+        "text": "The runtime throws a FormatException"
+      }
+    ],
+    "answer": "c",
+    "explanation": "C# strings are immutable, so the character indexer is read-only and cannot be assigned."
+  },
+  {
+    "id": "strings-and-text-04",
+    "topic": "strings-and-text",
+    "lesson": "string-formatting-and-builder",
+    "type": "single-choice",
+    "prompt": "In an interpolated string $\"{item,-15}\", what does -15 specify?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Round item to 15 decimal places"
+      },
+      {
+        "id": "b",
+        "text": "Right-align item in a 15-character field"
+      },
+      {
+        "id": "c",
+        "text": "Truncate item after 15 characters"
+      },
+      {
+        "id": "d",
+        "text": "Left-align item inside a 15-character field"
+      }
+    ],
+    "answer": "d",
+    "explanation": "A negative alignment width in string interpolation left-aligns the value within a column of that width."
+  },
+  {
+    "id": "strings-and-text-05",
+    "topic": "strings-and-text",
+    "lesson": "string-formatting-and-builder",
+    "type": "fill-blank",
+    "prompt": "Which class in System.Text should you use to append text efficiently inside a loop?",
+    "answer": [
+      "StringBuilder"
+    ],
+    "explanation": "StringBuilder uses a mutable buffer so appending inside loops avoids allocating a new string on every iteration."
+  },
+  {
+    "id": "strings-and-text-06",
+    "topic": "strings-and-text",
+    "lesson": "string-formatting-and-builder",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about C# 11 raw string literals? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "They start and end with at least three double-quote characters"
+      },
+      {
+        "id": "b",
+        "text": "The closing quote line controls how shared leading indentation is stripped"
+      },
+      {
+        "id": "c",
+        "text": "Every double quote inside must be escaped with a backslash"
+      },
+      {
+        "id": "d",
+        "text": "They require using System.Text;"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Raw string literals use triple quotes (\"\"\") so inner quotes do not need escaping, and the closing delimiter sets the shared indentation baseline."
+  },
+  {
+    "id": "strings-and-text-07",
+    "topic": "strings-and-text",
+    "lesson": "string-formatting-and-builder",
+    "type": "match-pair",
+    "prompt": "Match each string feature to what it produces.",
+    "pairs": [
+      {
+        "left": "$\"{price,8:F2}\"",
+        "right": "Right-aligned number with 2 decimal places"
+      },
+      {
+        "left": "\"\"\"...\"\"\"",
+        "right": "Multi-line text without quote escaping"
+      },
+      {
+        "left": "StringBuilder.AppendLine()",
+        "right": "Adds text plus a newline to a mutable buffer"
+      },
+      {
+        "left": "new string('=', 30)",
+        "right": "A string of 30 equals signs"
+      }
+    ],
+    "explanation": "Interpolation handles alignment and decimal precision, triple quotes handle raw multi-line text, and StringBuilder handles loop accumulation."
+  },
+  {
+    "id": "strings-and-text-08",
+    "topic": "strings-and-text",
+    "lesson": "project-receipt-formatter",
+    "type": "single-choice",
+    "prompt": "In the café receipt project, why did we pass MidpointRounding.AwayFromZero to Math.Round(subtotal * taxRate, 2, ...)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So half-cent amounts round away from zero rather than banker's rounding to even"
+      },
+      {
+        "id": "b",
+        "text": "Because Math.Round does not accept decimal without it"
+      },
+      {
+        "id": "c",
+        "text": "To convert decimal into double automatically"
+      },
+      {
+        "id": "d",
+        "text": "To right-align the tax column"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Math.Round defaults to MidpointRounding.ToEven (banker's rounding); passing AwayFromZero ensures half-cents like .005 round predictably up on customer receipts."
+  },
+  {
+    "id": "strings-and-text-09",
+    "topic": "strings-and-text",
+    "lesson": "project-receipt-formatter",
+    "type": "single-choice",
+    "prompt": "With Espresso at $3.00 x 3, Oat Latte at $4.75 x 1, Mocha at $5.25 x 1, and 8% tax, what is the receipt subtotal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$16.00"
+      },
+      {
+        "id": "b",
+        "text": "$17.28"
+      },
+      {
+        "id": "c",
+        "text": "$19.00"
+      },
+      {
+        "id": "d",
+        "text": "$20.52"
+      }
+    ],
+    "answer": "c",
+    "explanation": "3 * 3.00 + 4.75 + 5.25 = 19.00 before adding 8% tax ($1.52) for a $20.52 total."
   }
 ]
