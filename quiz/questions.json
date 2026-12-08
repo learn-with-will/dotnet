@@ -975,5 +975,234 @@
     ],
     "answer": "b",
     "explanation": "Modifying a collection while a foreach enumerator is active invalidates the enumerator and throws InvalidOperationException."
+  },
+  {
+    "id": "collections-01",
+    "topic": "collections",
+    "lesson": "arrays-and-lists",
+    "type": "single-choice",
+    "prompt": "Which expression accesses the last element of a non-empty array or List<T> named sizes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "sizes[^1]"
+      },
+      {
+        "id": "b",
+        "text": "sizes[-1]"
+      },
+      {
+        "id": "c",
+        "text": "sizes[sizes.Count + 1]"
+      },
+      {
+        "id": "d",
+        "text": "sizes.LastIndex"
+      }
+    ],
+    "answer": "a",
+    "explanation": "C# uses the index-from-end operator ^1 to access the final element, whereas -1 throws IndexOutOfRangeException."
+  },
+  {
+    "id": "collections-02",
+    "topic": "collections",
+    "lesson": "arrays-and-lists",
+    "type": "single-choice",
+    "prompt": "Which property gives the number of elements currently stored in a List<string>?",
+    "options": [
+      {
+        "id": "a",
+        "text": ".Length"
+      },
+      {
+        "id": "b",
+        "text": ".Size"
+      },
+      {
+        "id": "c",
+        "text": ".Count"
+      },
+      {
+        "id": "d",
+        "text": ".Capacity()"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Arrays use .Length while List<T> and other generic collections use .Count."
+  },
+  {
+    "id": "collections-03",
+    "topic": "collections",
+    "lesson": "arrays-and-lists",
+    "type": "single-choice",
+    "prompt": "When should you choose string[] instead of List<string>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "When you frequently insert and remove elements"
+      },
+      {
+        "id": "b",
+        "text": "When the number of elements is fixed and never grows or shrinks"
+      },
+      {
+        "id": "c",
+        "text": "When you need key-value lookups by name"
+      },
+      {
+        "id": "d",
+        "text": "When you want duplicate entries removed automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Arrays are fixed-size sequences ideal for known constant lengths such as cup sizes [\"S\", \"M\", \"L\"]."
+  },
+  {
+    "id": "collections-04",
+    "topic": "collections",
+    "lesson": "dictionaries-and-sets",
+    "type": "single-choice",
+    "prompt": "What happens if you read prices[\"Matcha\"] on a Dictionary that does not contain \"Matcha\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It returns 0m"
+      },
+      {
+        "id": "b",
+        "text": "It returns null"
+      },
+      {
+        "id": "c",
+        "text": "It adds \"Matcha\" automatically"
+      },
+      {
+        "id": "d",
+        "text": "It throws KeyNotFoundException"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Indexing a missing key throws KeyNotFoundException; use TryGetValue when a key might not exist."
+  },
+  {
+    "id": "collections-05",
+    "topic": "collections",
+    "lesson": "dictionaries-and-sets",
+    "type": "fill-blank",
+    "prompt": "Which Dictionary method checks whether a key exists and reads its value safely in one call without throwing?",
+    "answer": [
+      "TryGetValue"
+    ],
+    "explanation": "TryGetValue returns true and populates an out variable if the key exists, or returns false cleanly."
+  },
+  {
+    "id": "collections-06",
+    "topic": "collections",
+    "lesson": "dictionaries-and-sets",
+    "type": "multiple-choice",
+    "prompt": "Which facts are true about HashSet<string>? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It automatically ignores duplicate values"
+      },
+      {
+        "id": "b",
+        "text": "Adding an existing element throws an exception"
+      },
+      {
+        "id": "c",
+        "text": "It provides fast membership checks with Contains"
+      },
+      {
+        "id": "d",
+        "text": "It keeps items sorted alphabetically by default"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "HashSet<T> stores unique elements with fast Contains lookups; Add returns false on duplicates rather than throwing."
+  },
+  {
+    "id": "collections-07",
+    "topic": "collections",
+    "lesson": "dictionaries-and-sets",
+    "type": "single-choice",
+    "prompt": "In a C# 12 collection expression [..morning, ..afternoon, \"Water\"], what does .. do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Creates a numeric range"
+      },
+      {
+        "id": "b",
+        "text": "Spreads the elements of an existing collection into the new one"
+      },
+      {
+        "id": "c",
+        "text": "Slices only the first two elements"
+      },
+      {
+        "id": "d",
+        "text": "Sorts the combined array alphabetically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The spread element .. unpacks every item from an existing collection directly into the new collection expression."
+  },
+  {
+    "id": "collections-08",
+    "topic": "collections",
+    "lesson": "project-menu-tracker",
+    "type": "single-choice",
+    "prompt": "Why did the Menu Tracker project pass StringComparer.OrdinalIgnoreCase to new Dictionary<string, decimal>(cmp)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So keys like \"espresso\" and \"Espresso\" match the same menu entry"
+      },
+      {
+        "id": "b",
+        "text": "So the dictionary sorts drinks alphabetically"
+      },
+      {
+        "id": "c",
+        "text": "So values can be null without warnings"
+      },
+      {
+        "id": "d",
+        "text": "Because Dictionary<string, decimal> rejects lowercase keys otherwise"
+      }
+    ],
+    "answer": "a",
+    "explanation": "OrdinalIgnoreCase makes key lookups case-insensitive so user input matches menu entries regardless of capitalization."
+  },
+  {
+    "id": "collections-09",
+    "topic": "collections",
+    "lesson": "project-menu-tracker",
+    "type": "match-pair",
+    "prompt": "Match each collection type to its Corner Café job.",
+    "pairs": [
+      {
+        "left": "string[]",
+        "right": "Fixed cup sizes S, M, and L"
+      },
+      {
+        "left": "List<string>",
+        "right": "Dynamic log of drinks sold during a shift"
+      },
+      {
+        "left": "Dictionary<string, decimal>",
+        "right": "Fast lookup from drink name to price"
+      },
+      {
+        "left": "HashSet<string>",
+        "right": "Unique set of allergens without duplicates"
+      }
+    ],
+    "explanation": "Pick fixed arrays for constants, List for dynamic sequences, Dictionary for key-value maps, and HashSet for unique membership."
   }
 ]

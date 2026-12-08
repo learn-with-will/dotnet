@@ -170,5 +170,41 @@
     "aliases": [],
     "definition": "Repeating a block of code once for each item in a sequence or while a condition stays true.",
     "definedIn": "loops-and-iteration-guide"
+  },
+  {
+    "term": "array",
+    "aliases": [
+      "arrays"
+    ],
+    "definition": "A fixed-length sequence of elements of the same type, indexed starting at zero.",
+    "definedIn": "arrays-and-lists"
+  },
+  {
+    "term": "List<T>",
+    "aliases": [],
+    "definition": "A generic, resizable collection in System.Collections.Generic that grows automatically as you add items.",
+    "definedIn": "arrays-and-lists"
+  },
+  {
+    "term": "dictionary",
+    "aliases": [
+      "dictionaries"
+    ],
+    "definition": "A collection of unique keys mapped to values for fast lookup by key.",
+    "definedIn": "dictionaries-and-sets"
+  },
+  {
+    "term": "HashSet<T>",
+    "aliases": [],
+    "definition": "An unordered collection that stores each distinct value at most once.",
+    "definedIn": "dictionaries-and-sets"
+  },
+  {
+    "term": "collection expression",
+    "aliases": [
+      "collection expressions"
+    ],
+    "definition": "C# 12 syntax ([a, b, ..rest]) that builds arrays, lists, or spans with a single [...] literal.",
+    "definedIn": "dictionaries-and-sets"
   }
 ]
