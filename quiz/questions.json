@@ -1609,5 +1609,234 @@
     ],
     "answer": "c",
     "explanation": "Encapsulation protects class invariants by hiding raw fields and funneling changes through validated methods or properties."
+  },
+  {
+    "id": "inheritance-and-interfaces-01",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "inheritance-and-polymorphism-guide",
+    "type": "single-choice",
+    "prompt": "Which keyword pair enables polymorphic method overriding between a base class and a derived class?",
+    "options": [
+      {
+        "id": "a",
+        "text": "static on the base, new on the subclass"
+      },
+      {
+        "id": "b",
+        "text": "virtual on the base, override on the subclass"
+      },
+      {
+        "id": "c",
+        "text": "sealed on the base, base on the subclass"
+      },
+      {
+        "id": "d",
+        "text": "private on the base, public on the subclass"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Marking a base method virtual allows subclasses to customize it with override so calls through a base reference dispatch to the runtime type."
+  },
+  {
+    "id": "inheritance-and-interfaces-02",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "inheritance-and-polymorphism-guide",
+    "type": "single-choice",
+    "prompt": "How many direct base classes can a C# class inherit from at once?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At most one direct base class, plus any number of interfaces"
+      },
+      {
+        "id": "b",
+        "text": "Up to three base classes"
+      },
+      {
+        "id": "c",
+        "text": "Unlimited base classes if they are all abstract"
+      },
+      {
+        "id": "d",
+        "text": "None unless the class is marked sealed"
+      }
+    ],
+    "answer": "a",
+    "explanation": "C# supports single class inheritance only, while allowing a class to implement multiple interfaces."
+  },
+  {
+    "id": "inheritance-and-interfaces-03",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "inheritance-and-polymorphism-guide",
+    "type": "fill-blank",
+    "prompt": "Which keyword calls the base class implementation from inside an overridden method, as in ____.Describe()?",
+    "answer": [
+      "base"
+    ],
+    "explanation": "The base keyword accesses the parent class's constructor or overridden method implementation."
+  },
+  {
+    "id": "inheritance-and-interfaces-04",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "abstract-and-sealed",
+    "type": "single-choice",
+    "prompt": "What happens if you try to write new RewardRule(\"10% off\") when RewardRule is an abstract class?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It returns null at run time"
+      },
+      {
+        "id": "b",
+        "text": "It creates an instance with empty methods"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with error CS0144 because abstract types cannot be instantiated directly"
+      },
+      {
+        "id": "d",
+        "text": "It automatically instantiates the first subclass"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Abstract classes are incomplete templates; you must instantiate a concrete non-abstract subclass."
+  },
+  {
+    "id": "inheritance-and-interfaces-05",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "abstract-and-sealed",
+    "type": "multiple-choice",
+    "prompt": "Why do .NET engineers mark finished leaf classes sealed? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "To prevent unintended inheritance that could break invariants"
+      },
+      {
+        "id": "b",
+        "text": "To allow the CLR JIT compiler to devirtualize calls"
+      },
+      {
+        "id": "c",
+        "text": "Because sealed classes cannot have properties"
+      },
+      {
+        "id": "d",
+        "text": "Because C# requires every concrete class to be sealed"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "explanation": "Sealing concrete leaf classes expresses design intent and lets the JIT devirtualize calls into direct calls."
+  },
+  {
+    "id": "inheritance-and-interfaces-06",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "abstract-and-sealed",
+    "type": "single-choice",
+    "prompt": "What compiler error happens if you write class Sub : FlatDiscount when FlatDiscount is sealed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CS0509: cannot derive from sealed type"
+      },
+      {
+        "id": "b",
+        "text": "CS0122: inaccessible due to protection level"
+      },
+      {
+        "id": "c",
+        "text": "CS8852: init-only property"
+      },
+      {
+        "id": "d",
+        "text": "CS0161: not all code paths return a value"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Deriving from a sealed class is forbidden and triggers CS0509."
+  },
+  {
+    "id": "inheritance-and-interfaces-07",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "interfaces-and-contracts",
+    "type": "single-choice",
+    "prompt": "Which BCL interface lets List<CafeItem>.Sort() order your items automatically?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IDisposable"
+      },
+      {
+        "id": "b",
+        "text": "IEquatable<CafeItem>"
+      },
+      {
+        "id": "c",
+        "text": "IReceiptPrinter"
+      },
+      {
+        "id": "d",
+        "text": "IComparable<CafeItem>"
+      }
+    ],
+    "answer": "d",
+    "explanation": "IComparable<T> defines CompareTo(T? other), which List<T>.Sort() uses to order elements."
+  },
+  {
+    "id": "inheritance-and-interfaces-08",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "interfaces-and-contracts",
+    "type": "match-pair",
+    "prompt": "Match each BCL interface to the C# capability it unlocks.",
+    "pairs": [
+      {
+        "left": "IComparable<T>",
+        "right": "Sorting items with List<T>.Sort()"
+      },
+      {
+        "left": "IEquatable<T>",
+        "right": "Typed equality checks without boxing"
+      },
+      {
+        "left": "IEnumerable<T>",
+        "right": "Iterating with foreach and LINQ"
+      },
+      {
+        "left": "IDisposable",
+        "right": "Deterministic cleanup with using"
+      }
+    ],
+    "explanation": "Implementing standard BCL interfaces integrates custom types directly with core .NET APIs and language statements."
+  },
+  {
+    "id": "inheritance-and-interfaces-09",
+    "topic": "inheritance-and-interfaces",
+    "lesson": "interfaces-and-contracts",
+    "type": "single-choice",
+    "prompt": "Why does accepting IReceiptPrinter instead of ConsolePrinter in an order service make testing easier?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tests can pass an in-memory MemoryPrinter implementation without touching the console or hardware"
+      },
+      {
+        "id": "b",
+        "text": "Interfaces automatically skip assertions in xUnit"
+      },
+      {
+        "id": "c",
+        "text": "Interfaces store mutable instance fields globally"
+      },
+      {
+        "id": "d",
+        "text": "ConsolePrinter cannot be used in unit test projects"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Depending on abstractions lets tests swap real I/O implementations for fast, deterministic in-memory fakes."
   }
 ]

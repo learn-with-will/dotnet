@@ -260,5 +260,39 @@
     "aliases": [],
     "definition": "Bundling data with the methods that protect it while hiding raw internal fields from outside code.",
     "definedIn": "access-modifiers"
+  },
+  {
+    "term": "inheritance",
+    "aliases": [],
+    "definition": "A class-level mechanism where a derived class reuses and extends a single base class.",
+    "definedIn": "inheritance-and-polymorphism-guide"
+  },
+  {
+    "term": "polymorphism",
+    "aliases": [
+      "polymorphic"
+    ],
+    "definition": "Treating different subclasses through a shared base type or interface while each instance runs its own overridden behavior.",
+    "definedIn": "inheritance-and-polymorphism-guide"
+  },
+  {
+    "term": "abstract class",
+    "aliases": [],
+    "definition": "A class marked abstract that cannot be instantiated directly and serves as a base for concrete subclasses.",
+    "definedIn": "abstract-and-sealed"
+  },
+  {
+    "term": "sealed class",
+    "aliases": [],
+    "definition": "A class marked sealed that no other class can inherit from.",
+    "definedIn": "abstract-and-sealed"
+  },
+  {
+    "term": "interface",
+    "aliases": [
+      "interfaces"
+    ],
+    "definition": "A capability contract specifying members a class or struct must implement.",
+    "definedIn": "interfaces-and-contracts"
   }
 ]
