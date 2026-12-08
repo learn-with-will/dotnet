@@ -4,11 +4,7 @@
     "slug": "what-is-dotnet-and-csharp",
     "title": "What Is .NET and C#?",
     "lessons": [
-      "dotnet-platform-and-csharp",
-      "clr-il-and-jit",
-      "managed-code-and-gc",
-      "modern-dotnet-vs-framework",
-      "releases-lts-and-sts"
+      "dotnet-platform-and-csharp"
     ]
   },
   {
@@ -16,10 +12,8 @@
     "slug": "setup-and-your-first-app",
     "title": "Setup and Your First App",
     "lessons": [
-      "dotnet-sdk-and-cli",
-      "anatomy-of-a-project-file",
-      "top-level-statements",
-      "nuget-package-management"
+      "dotnet-sdk-and-first-app",
+      "projects-and-nuget"
     ]
   },
   {
@@ -27,10 +21,9 @@
     "slug": "variables-and-types",
     "title": "Variables and Types",
     "lessons": [
-      "value-vs-reference-types",
-      "built-in-types-and-decimal",
-      "type-inference-with-var",
-      "type-conversions-and-casting"
+      "built-in-types",
+      "value-and-reference-types",
+      "conversions-and-parsing"
     ]
   },
   {
@@ -38,10 +31,9 @@
     "slug": "operators-and-control-flow",
     "title": "Operators and Control Flow",
     "lessons": [
-      "arithmetic-and-logical-operators",
-      "if-else-and-ternary",
-      "switch-statements-and-expressions",
-      "loops-and-iteration"
+      "operators-and-conditionals",
+      "switch-expressions",
+      "loops-and-iteration-guide"
     ]
   },
   {
@@ -49,10 +41,8 @@
     "slug": "methods",
     "title": "Methods",
     "lessons": [
-      "method-declaration-and-returns",
-      "optional-and-named-arguments",
-      "passing-by-reference",
-      "method-overloading-and-expression-bodied"
+      "declaring-methods",
+      "method-parameters"
     ]
   },
   {
@@ -60,10 +50,8 @@
     "slug": "strings",
     "title": "Strings",
     "lessons": [
-      "string-immutability",
-      "string-interpolation-and-literals",
-      "string-comparison-and-searching",
-      "stringbuilder-for-loops"
+      "strings-and-comparison",
+      "string-formatting-and-builder"
     ]
   },
   {
@@ -71,10 +59,8 @@
     "slug": "arrays-and-collections",
     "title": "Arrays and Collections",
     "lessons": [
-      "fixed-size-arrays",
-      "generic-list",
-      "dictionaries-and-hashsets",
-      "collection-expressions"
+      "arrays-and-lists",
+      "dictionaries-and-sets"
     ]
   },
   {
@@ -82,10 +68,9 @@
     "slug": "classes-and-objects",
     "title": "Classes and Objects",
     "lessons": [
-      "classes-fields-and-properties",
-      "constructors-and-initializers",
-      "static-members-and-classes",
-      "access-modifiers-and-scope"
+      "classes-and-properties",
+      "constructors-and-static",
+      "access-modifiers"
     ]
   },
   {
@@ -93,10 +78,8 @@
     "slug": "inheritance-and-polymorphism",
     "title": "Inheritance and Polymorphism",
     "lessons": [
-      "class-inheritance-basics",
-      "virtual-and-override",
-      "abstract-classes-and-members",
-      "sealed-classes-and-methods"
+      "inheritance-and-polymorphism-guide",
+      "abstract-and-sealed"
     ]
   },
   {
@@ -104,10 +87,7 @@
     "slug": "interfaces",
     "title": "Interfaces",
     "lessons": [
-      "defining-and-implementing-interfaces",
-      "multiple-interface-implementation",
-      "common-bcl-interfaces",
-      "dependency-abstraction-with-interfaces"
+      "interfaces-and-contracts"
     ]
   },
   {
@@ -115,10 +95,8 @@
     "slug": "structs-and-records",
     "title": "Structs and Records",
     "lessons": [
-      "structs-and-value-semantics",
-      "records-and-value-equality",
-      "record-structs-and-with-expressions",
-      "reference-vs-value-equality"
+      "structs-and-readonly",
+      "records-and-with"
     ]
   },
   {
@@ -126,10 +104,8 @@
     "slug": "enums-and-pattern-matching",
     "title": "Enums and Pattern Matching",
     "lessons": [
-      "enums-and-flags",
-      "type-and-declaration-patterns",
-      "property-and-relational-patterns",
-      "switch-expressions-and-when-guards"
+      "enums-and-flags-guide",
+      "pattern-matching-guide"
     ]
   },
   {
@@ -137,10 +113,7 @@
     "slug": "generics",
     "title": "Generics",
     "lessons": [
-      "generic-classes-and-methods",
-      "generic-constraints-where",
-      "default-values-in-generics",
-      "variance-in-generics"
+      "generics-and-constraints"
     ]
   },
   {
@@ -148,10 +121,8 @@
     "slug": "delegates-lambdas-and-events",
     "title": "Delegates, Lambdas, and Events",
     "lessons": [
-      "delegates-as-type-safe-pointers",
-      "built-in-action-and-func",
-      "lambda-expressions-and-closures",
-      "events-and-eventhandlers"
+      "delegates-and-lambdas",
+      "events-and-extensions"
     ]
   },
   {
@@ -159,11 +130,9 @@
     "slug": "linq",
     "title": "LINQ",
     "lessons": [
-      "linq-method-and-query-syntax",
-      "filtering-and-projecting",
-      "ordering-and-grouping",
-      "deferred-execution-and-materialization",
-      "aggregation-and-quantifiers"
+      "linq-filtering-and-projection",
+      "linq-ordering-and-aggregation",
+      "linq-deferred-execution"
     ]
   },
   {
@@ -171,10 +140,8 @@
     "slug": "exceptions-and-resource-management",
     "title": "Exceptions and Resource Management",
     "lessons": [
-      "try-catch-and-finally",
-      "standard-exceptions-and-custom-types",
-      "idisposable-and-using-statements",
-      "garbage-collector-suppression"
+      "exceptions-and-error-handling",
+      "disposable-and-using"
     ]
   },
   {
@@ -182,10 +149,7 @@
     "slug": "nullable-reference-types",
     "title": "Nullable Reference Types",
     "lessons": [
-      "nullable-context-and-annotations",
-      "null-forgiving-and-null-coalescing",
-      "null-conditional-navigation",
-      "compiler-flow-analysis-attributes"
+      "nullable-reference-types-guide"
     ]
   },
   {
@@ -193,11 +157,9 @@
     "slug": "asynchronous-programming",
     "title": "Asynchronous Programming",
     "lessons": [
-      "async-and-await-mechanics",
-      "task-vs-thread",
-      "avoiding-async-void-and-deadlocks",
-      "cancellation-tokens",
-      "coordinating-tasks"
+      "async-await-mechanics",
+      "tasks-and-cancellation",
+      "async-pitfalls-and-fixes"
     ]
   },
   {
@@ -205,10 +167,8 @@
     "slug": "files-streams-and-json",
     "title": "Files, Streams, and JSON",
     "lessons": [
-      "file-and-directory-apis",
-      "streams-and-readers",
-      "json-serialization-system-text-json",
-      "json-attributes-and-source-generation"
+      "files-and-streams",
+      "system-text-json"
     ]
   },
   {
@@ -216,10 +176,8 @@
     "slug": "dependency-injection-and-configuration",
     "title": "Dependency Injection and Configuration",
     "lessons": [
-      "service-lifetimes-transient-scoped-singleton",
-      "service-collection-and-provider",
-      "configuration-providers-and-appsettings",
-      "options-pattern-and-binding"
+      "dependency-injection-guide",
+      "configuration-and-options"
     ]
   },
   {
@@ -227,10 +185,9 @@
     "slug": "web-api-with-aspnet-core",
     "title": "Build a Web API with ASP.NET Core",
     "lessons": [
-      "minimal-api-fundamentals",
-      "route-parameters-and-model-binding",
-      "typed-results-and-status-codes",
-      "openapi-and-endpoint-metadata"
+      "minimal-apis-and-routing",
+      "typed-results-and-middleware",
+      "openapi-and-metadata"
     ]
   },
   {
@@ -238,10 +195,9 @@
     "slug": "data-access-with-ef-core",
     "title": "Data Access with EF Core",
     "lessons": [
-      "efcore-dbcontext-and-dbset",
-      "configuring-entities-and-relationships",
-      "migrations-and-database-updates",
-      "querying-and-tracking-with-efcore"
+      "efcore-models-and-dbcontext",
+      "efcore-migrations",
+      "efcore-querying-and-tracking"
     ]
   },
   {
@@ -249,10 +205,8 @@
     "slug": "testing-with-xunit",
     "title": "Testing with xUnit",
     "lessons": [
-      "xunit-facts-and-theories",
-      "assertions-and-fluent-assertions",
-      "test-doubles-and-mocking",
-      "dotnet-test-cli-and-coverage"
+      "xunit-testing",
+      "test-doubles-and-coverage"
     ]
   },
   {
@@ -260,11 +214,9 @@
     "slug": "publishing-and-deployment",
     "title": "Publishing and Deployment",
     "lessons": [
-      "dotnet-publish-framework-dependent",
-      "ready-to-run-and-trimming",
-      "native-aot-compilation",
-      "containerizing-dotnet-apps",
-      "capstone-complete-aspnet-service"
+      "publishing-and-aot",
+      "containerizing-dotnet",
+      "project-cafe-web-api"
     ]
   }
 ]

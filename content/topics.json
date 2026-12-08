@@ -1,74 +1,242 @@
 [
   {
-    "id": "runtime-and-cli",
-    "title": "Runtime and Tooling",
-    "blurb": "The .NET architecture, CLR runtime, JIT compilation, dotnet CLI commands, SDK-style projects, and NuGet packages.",
-    "order": 1
+    "id": "getting-started",
+    "title": ".NET and your setup",
+    "blurb": "What .NET and C# are, how the CLR compiles and runs code, and how to create projects and add NuGet packages.",
+    "order": 1,
+    "track": "foundations",
+    "lessons": [
+      "dotnet-platform-and-csharp",
+      "dotnet-sdk-and-first-app",
+      "projects-and-nuget"
+    ]
   },
   {
-    "id": "syntax-and-types",
-    "title": "Types and Control Flow",
-    "blurb": "Value types versus reference types, type conversions, operators, conditional branching, switch expressions, and loops.",
-    "order": 2
+    "id": "types-and-variables",
+    "title": "Variables and types",
+    "blurb": "Built-in C# types, exact decimal money math, value versus reference semantics, and safe conversions.",
+    "order": 2,
+    "track": "foundations",
+    "lessons": [
+      "built-in-types",
+      "value-and-reference-types",
+      "conversions-and-parsing"
+    ]
   },
   {
-    "id": "methods-and-strings",
-    "title": "Methods and Strings",
-    "blurb": "Method parameters, ref/out modifiers, overloading, string immutability, interpolation, and StringBuilder efficiency.",
-    "order": 3
+    "id": "strings-and-text",
+    "title": "Strings and text",
+    "blurb": "Immutable UTF-16 strings, safe comparisons, interpolation, StringBuilder, and a receipt formatter project.",
+    "order": 3,
+    "track": "foundations",
+    "lessons": [
+      "strings-and-comparison",
+      "string-formatting-and-builder",
+      "project-receipt-formatter"
+    ]
   },
   {
-    "id": "collections-and-classes",
-    "title": "Collections and Object-Oriented Basics",
-    "blurb": "Arrays, generic lists and dictionaries, collection expressions, class members, constructors, and encapsulation.",
-    "order": 4
+    "id": "control-flow",
+    "title": "Operators and control flow",
+    "blurb": "Arithmetic and logic operators, conditionals, switch expressions, and loops in C#.",
+    "order": 4,
+    "track": "foundations",
+    "lessons": [
+      "operators-and-conditionals",
+      "switch-expressions",
+      "loops-and-iteration-guide"
+    ]
+  },
+  {
+    "id": "collections",
+    "title": "Collections",
+    "blurb": "Fixed-size arrays, growable Lists, key-value Dictionaries, HashSets, and C# collection expressions.",
+    "order": 5,
+    "track": "foundations",
+    "lessons": [
+      "arrays-and-lists",
+      "dictionaries-and-sets",
+      "project-menu-tracker"
+    ]
+  },
+  {
+    "id": "methods-basics",
+    "title": "Methods",
+    "blurb": "Method signatures, overloading, optional and named arguments, ref/out/in, params collections, and an order CLI.",
+    "order": 6,
+    "track": "foundations",
+    "lessons": [
+      "declaring-methods",
+      "method-parameters",
+      "project-cafe-order-cli"
+    ]
+  },
+  {
+    "id": "classes-and-oop",
+    "title": "Classes and objects",
+    "blurb": "Fields, properties with the C# 14 field keyword, constructors, static members, and access modifiers.",
+    "order": 7,
+    "track": "foundations",
+    "lessons": [
+      "classes-and-properties",
+      "constructors-and-static",
+      "access-modifiers"
+    ]
   },
   {
     "id": "inheritance-and-interfaces",
-    "title": "Inheritance and Interfaces",
-    "blurb": "Base classes, virtual and override methods, abstract classes, interface contracts, and polymorphism.",
-    "order": 5
+    "title": "Inheritance and interfaces",
+    "blurb": "Class inheritance, virtual dispatch, abstract and sealed types, and interface contracts.",
+    "order": 8,
+    "track": "real-programs",
+    "lessons": [
+      "inheritance-and-polymorphism-guide",
+      "abstract-and-sealed",
+      "interfaces-and-contracts"
+    ]
   },
   {
-    "id": "structs-records-patterns",
-    "title": "Structs, Records, and Pattern Matching",
-    "blurb": "Value type structs, immutable records with value equality, enum flags, and expressive C# pattern matching.",
-    "order": 6
+    "id": "data-modeling-and-patterns",
+    "title": "Structs, records and pattern matching",
+    "blurb": "Value structs, immutable records with non-destructive mutation, enum flags, and deep pattern matching.",
+    "order": 9,
+    "track": "real-programs",
+    "lessons": [
+      "structs-and-readonly",
+      "records-and-with",
+      "enums-and-flags-guide",
+      "pattern-matching-guide"
+    ]
   },
   {
     "id": "generics-and-delegates",
-    "title": "Generics, Lambdas, and Events",
-    "blurb": "Generic type parameters and constraints, delegates, Action/Func types, lambda expressions, closures, and events.",
-    "order": 7
+    "title": "Generics, delegates and extensions",
+    "blurb": "Generic types with constraints and variance, delegates and lambdas, events, and C# 14 extension members.",
+    "order": 10,
+    "track": "real-programs",
+    "lessons": [
+      "generics-and-constraints",
+      "delegates-and-lambdas",
+      "events-and-extensions"
+    ]
   },
   {
-    "id": "linq-and-exceptions",
-    "title": "LINQ and Resource Management",
-    "blurb": "Declarative LINQ queries, deferred execution, try/catch/finally exception handling, and deterministic IDisposable cleanup.",
-    "order": 8
+    "id": "linq-queries",
+    "title": "LINQ",
+    "blurb": "Querying, filtering, projecting, grouping, aggregating, and understanding deferred execution.",
+    "order": 11,
+    "track": "real-programs",
+    "lessons": [
+      "linq-filtering-and-projection",
+      "linq-ordering-and-aggregation",
+      "linq-deferred-execution"
+    ]
   },
   {
-    "id": "nullability-and-async",
-    "title": "Null Safety and Asynchronous Code",
-    "blurb": "Compile-time nullable reference types, null-forgiving operator, async/await mechanics, Task concurrency, and cancellation.",
-    "order": 9
+    "id": "null-safety-and-exceptions",
+    "title": "Null safety and exceptions",
+    "blurb": "Nullable reference types, C# 14 null-conditional assignment, exception handling, and IDisposable.",
+    "order": 12,
+    "track": "real-programs",
+    "lessons": [
+      "nullable-reference-types-guide",
+      "exceptions-and-error-handling",
+      "disposable-and-using"
+    ]
   },
   {
-    "id": "files-and-di",
-    "title": "Files, Serialization, and Dependency Injection",
-    "blurb": "Stream I/O, System.Text.Json serialization, Microsoft.Extensions dependency injection lifetimes, and configuration options.",
-    "order": 10
+    "id": "files-json-and-dates",
+    "title": "Files, JSON and dates",
+    "blurb": "Working with files, streams, System.Text.Json source generation, and DateOnly/TimeOnly/TimeProvider.",
+    "order": 13,
+    "track": "real-programs",
+    "lessons": [
+      "files-and-streams",
+      "system-text-json",
+      "dates-and-timeprovider"
+    ]
   },
   {
-    "id": "web-api-and-efcore",
-    "title": "ASP.NET Core and Entity Framework Core",
-    "blurb": "ASP.NET Core minimal APIs, route handling, model binding, EF Core DbContext, migrations, and database querying.",
-    "order": 11
+    "id": "testing",
+    "title": "Testing with xUnit",
+    "blurb": "Testing .NET code with xUnit Facts and Theories, fakes, coverage, and a café order manager project.",
+    "order": 14,
+    "track": "real-programs",
+    "lessons": [
+      "xunit-testing",
+      "test-doubles-and-coverage",
+      "project-cafe-order-manager"
+    ]
   },
   {
-    "id": "testing-and-deployment",
-    "title": "Testing and Publishing",
-    "blurb": "Unit testing with xUnit, FluentAssertions, dotnet publish modes, self-contained binaries, Native AOT, and containers.",
-    "order": 12
+    "id": "async-programming",
+    "title": "Asynchronous programming",
+    "blurb": "Non-blocking I/O with async/await, coordinating Tasks with cancellation, and fixing deadlocks.",
+    "order": 15,
+    "track": "production",
+    "lessons": [
+      "async-await-mechanics",
+      "tasks-and-cancellation",
+      "async-pitfalls-and-fixes"
+    ]
+  },
+  {
+    "id": "di-and-config",
+    "title": "Dependency injection, config and logging",
+    "blurb": "Service lifetimes, configuration binding with Options, structured ILogger, and IHttpClientFactory.",
+    "order": 16,
+    "track": "production",
+    "lessons": [
+      "dependency-injection-guide",
+      "configuration-and-options",
+      "logging-and-httpclient"
+    ]
+  },
+  {
+    "id": "aspnet-core-apis",
+    "title": "Web APIs with ASP.NET Core",
+    "blurb": "Minimal APIs, parameter binding, TypedResults, middleware, ProblemDetails, and OpenAPI.",
+    "order": 17,
+    "track": "production",
+    "lessons": [
+      "minimal-apis-and-routing",
+      "typed-results-and-middleware",
+      "openapi-and-metadata"
+    ]
+  },
+  {
+    "id": "ef-core",
+    "title": "Data access with EF Core",
+    "blurb": "DbContext models, Fluent API relationships, EF Core migrations, and AsNoTracking queries.",
+    "order": 18,
+    "track": "production",
+    "lessons": [
+      "efcore-models-and-dbcontext",
+      "efcore-migrations",
+      "efcore-querying-and-tracking"
+    ]
+  },
+  {
+    "id": "performance-and-diagnostics",
+    "title": "Performance and diagnostics",
+    "blurb": "Low-allocation slicing with Span and ReadOnlySpan in C# 14, and diagnosing runtime errors.",
+    "order": 19,
+    "track": "production",
+    "lessons": [
+      "span-and-memory",
+      "debugging-dotnet-apps"
+    ]
+  },
+  {
+    "id": "publishing-and-shipping",
+    "title": "Publishing and shipping",
+    "blurb": "Publish modes, Native AOT, container images, and the Corner Café Web API capstone project.",
+    "order": 20,
+    "track": "production",
+    "lessons": [
+      "publishing-and-aot",
+      "containerizing-dotnet",
+      "project-cafe-web-api"
+    ]
   }
 ]

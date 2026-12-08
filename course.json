@@ -3,7 +3,54 @@
   "id": "dotnet",
   "name": ".NET Learn",
   "subject": ".NET 10 & C# 14",
-  "description": "Learn modern .NET 10 and C# 14 in five-minute bites: syntax, object-oriented design, LINQ, async/await, ASP.NET Core minimal APIs, EF Core, and testing.",
+  "format": "guided",
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "blurb": "From the dotnet CLI to C# types, strings, collections, methods and classes for an order calculator.",
+      "level": "beginner"
+    },
+    {
+      "id": "real-programs",
+      "title": "Building real programs",
+      "blurb": "Inheritance, records, pattern matching, generics, C# 14 extensions, LINQ, null safety, files and xUnit.",
+      "level": "intermediate"
+    },
+    {
+      "id": "production",
+      "title": "Production .NET",
+      "blurb": "Async/await, dependency injection, ASP.NET Core Minimal APIs, EF Core, Span and Native AOT shipping.",
+      "level": "advanced"
+    }
+  ],
+  "kinds": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "hint": "What something is and why it exists",
+      "tone": "violet"
+    },
+    {
+      "id": "task",
+      "label": "How-to",
+      "hint": "Steps to get one job done",
+      "tone": "emerald"
+    },
+    {
+      "id": "build",
+      "label": "Project",
+      "hint": "Put a chapter together in a small project",
+      "tone": "orange"
+    },
+    {
+      "id": "troubleshoot",
+      "label": "Fix it",
+      "hint": "A symptom, its cause and the fix",
+      "tone": "blue"
+    }
+  ],
+  "description": "Learn modern .NET 10 and C# 14 step by step: clear lessons in a sensible order, projects, quizzes and progress tracking.",
   "brand": {
     "color": "#4826bb",
     "scale": {
@@ -23,29 +70,30 @@
       "#8462e5",
       "#512bd4",
       "#9333ea"
+    ],
+    "gradientDark": [
+      "#ab97f0",
+      "#8462e5",
+      "#c084fc"
     ]
   },
   "home": {
-    "headline": [
-      "Master .NET and C# in ",
-      "five-minute bites",
-      "."
-    ],
+    "badge": "Rebuilt for .NET 10 & C# 14: a clear path for beginners",
     "searchExamples": [
       "linq",
-      "minimal api",
-      "records"
+      "records",
+      "minimal api"
     ],
     "featuredLesson": "dotnet-platform-and-csharp",
     "featuredCode": {
       "lang": "csharp",
-      "code": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\n\napp.MapGet(\"/\", () => \"Hello from modern .NET!\");\n\napp.Run();"
+      "code": "var menu = new Dictionary<string, decimal> { [\"Espresso\"] = 3.00m, [\"Latte\"] = 4.50m };\nstring[] order = [\"Espresso\", \"Latte\", \"Latte\"];\ndecimal total = order.Sum(item => menu[item]);\nConsole.WriteLine($\"Total: {total:C}\");"
     },
     "quizPreview": {
-      "topic": "Runtime and Tooling",
+      "topic": ".NET and your setup",
       "prompt": "When you compile a C# program, what does the compiler produce?",
       "options": [
-        "Native CPU machine code directly",
+        "Native CPU machine code directly on every build",
         "Intermediate Language (IL) packaged in an assembly",
         "A JavaScript bundle executed by Node.js"
       ],
@@ -58,7 +106,6 @@
     "json",
     "xml",
     "docker",
-    "markup",
-    "text"
+    "sql"
   ]
 }
