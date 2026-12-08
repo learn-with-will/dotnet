@@ -3302,5 +3302,235 @@
     ],
     "answer": "a",
     "explanation": "Passing a lambda lets Assert.Throws invoke the method under test and catch the expected exception."
+  },
+  {
+    "id": "async-programming-01",
+    "topic": "async-programming",
+    "lesson": "async-await-mechanics",
+    "type": "single-choice",
+    "prompt": "When an ASP.NET Core endpoint executes await db.Orders.ToListAsync(ct);, what happens to the request thread while waiting on the database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The thread sleeps idle until SQL returns"
+      },
+      {
+        "id": "b",
+        "text": "C# creates two brand-new OS threads"
+      },
+      {
+        "id": "c",
+        "text": "The thread returns to the thread pool to serve other incoming requests until I/O completes"
+      },
+      {
+        "id": "d",
+        "text": "The garbage collector pauses the thread"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Async I/O does not hold a thread while waiting; await yields the worker thread back to the pool until the OS signals I/O completion."
+  },
+  {
+    "id": "async-programming-02",
+    "topic": "async-programming",
+    "lesson": "async-await-mechanics",
+    "type": "single-choice",
+    "prompt": "When does an async method first yield control back to its caller?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Before executing line 1 of the method"
+      },
+      {
+        "id": "b",
+        "text": "Only when it finishes returning a value"
+      },
+      {
+        "id": "c",
+        "text": "Whenever it hits a foreach loop"
+      },
+      {
+        "id": "d",
+        "text": "At the first await on an incomplete Task (until then it runs synchronously)"
+      }
+    ],
+    "answer": "d",
+    "explanation": "An async method runs synchronously on the calling thread up to the first await whose Task has not yet completed."
+  },
+  {
+    "id": "async-programming-03",
+    "topic": "async-programming",
+    "lesson": "async-await-mechanics",
+    "type": "single-choice",
+    "prompt": "Which tool offloads heavy CPU-bound work (such as image processing off a UI thread) onto a thread-pool thread?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Task.Run(() => ...)"
+      },
+      {
+        "id": "b",
+        "text": "async void"
+      },
+      {
+        "id": "c",
+        "text": "ValueTask<int>"
+      },
+      {
+        "id": "d",
+        "text": "ConfigureAwait(false)"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Task.Run queues CPU-bound delegates onto the thread pool; for I/O work, call native async APIs directly without Task.Run."
+  },
+  {
+    "id": "async-programming-04",
+    "topic": "async-programming",
+    "lesson": "tasks-and-cancellation",
+    "type": "single-choice",
+    "prompt": "You need to fetch quotes from two independent supplier APIs in parallel. Which call waits for both concurrently?",
+    "options": [
+      {
+        "id": "a",
+        "text": "await QuoteA(); await QuoteB();"
+      },
+      {
+        "id": "b",
+        "text": "await Task.WhenAll(QuoteA(), QuoteB());"
+      },
+      {
+        "id": "c",
+        "text": "Task.WaitAll(QuoteA(), QuoteB());"
+      },
+      {
+        "id": "d",
+        "text": "QuoteA().Wait(); QuoteB().Wait();"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Starting both tasks first and awaiting Task.WhenAll runs them concurrently without blocking threads."
+  },
+  {
+    "id": "async-programming-05",
+    "topic": "async-programming",
+    "lesson": "tasks-and-cancellation",
+    "type": "fill-blank",
+    "prompt": "Which interface lets an async method yield items one by one to await foreach callers: ____<string>?",
+    "answer": [
+      "IAsyncEnumerable"
+    ],
+    "explanation": "IAsyncEnumerable<T> pairs with async yield return and await foreach for asynchronous streaming."
+  },
+  {
+    "id": "async-programming-06",
+    "topic": "async-programming",
+    "lesson": "tasks-and-cancellation",
+    "type": "multiple-choice",
+    "prompt": "Which best practices apply to CancellationToken in .NET? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept CancellationToken ct = default on async methods"
+      },
+      {
+        "id": "b",
+        "text": "Pass the token down to Task.Delay, HttpClient, and EF Core queries"
+      },
+      {
+        "id": "c",
+        "text": "Use CancellationTokenSource(timeout) for automatic timeouts"
+      },
+      {
+        "id": "d",
+        "text": "Ignore OperationCanceledException everywhere by returning null inside low-level helpers"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Propagate CancellationToken through async layers and let OperationCanceledException bubble up to the boundary handling cancellation."
+  },
+  {
+    "id": "async-programming-07",
+    "topic": "async-programming",
+    "lesson": "async-pitfalls-and-fixes",
+    "type": "single-choice",
+    "prompt": "Why does calling FetchMenuAsync().Result inside a UI or single-threaded SynchronizationContext frequently deadlock?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because .Result compiles to an infinite while loop"
+      },
+      {
+        "id": "b",
+        "text": "Because FetchMenuAsync tries to resume on the captured context thread while .Result blocks that exact thread"
+      },
+      {
+        "id": "c",
+        "text": "Because Task.Delay ignores .Result"
+      },
+      {
+        "id": "d",
+        "text": "Because .Result only works on ValueTask"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Blocking the context thread with .Result or .Wait() prevents the awaited continuation from ever running on that context, causing a deadlock."
+  },
+  {
+    "id": "async-programming-08",
+    "topic": "async-programming",
+    "lesson": "async-pitfalls-and-fixes",
+    "type": "single-choice",
+    "prompt": "Why should you avoid writing async void methods outside top-level event handlers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Callers cannot await completion, and unhandled exceptions crash the process rather than returning a faulted Task"
+      },
+      {
+        "id": "b",
+        "text": "async void methods cannot use await"
+      },
+      {
+        "id": "c",
+        "text": "async void always runs synchronously"
+      },
+      {
+        "id": "d",
+        "text": "C# 14 removed support for async void"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Without a returned Task, callers cannot await the work or catch thrown exceptions via try/catch."
+  },
+  {
+    "id": "async-programming-09",
+    "topic": "async-programming",
+    "lesson": "async-pitfalls-and-fixes",
+    "type": "match-pair",
+    "prompt": "Match each async problem to its recommended fix.",
+    "pairs": [
+      {
+        "left": "task.Result deadlock",
+        "right": "Use await task and make callers async Task"
+      },
+      {
+        "left": "Uncatchable async void crash",
+        "right": "Return Task from async methods"
+      },
+      {
+        "left": "Sequential await inside foreach",
+        "right": "Start tasks and await Task.WhenAll"
+      },
+      {
+        "left": "Library coupling to UI context",
+        "right": "Add .ConfigureAwait(false) inside reusable libraries"
+      }
+    ],
+    "explanation": "Going async all the way, returning Task, batching with Task.WhenAll, and using ConfigureAwait(false) in libraries prevent async bugs."
   }
 ]

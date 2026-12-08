@@ -474,5 +474,19 @@
     ],
     "definition": "Any substitute object passed into code under test in place of a real external dependency.",
     "definedIn": "test-doubles-and-coverage"
+  },
+  {
+    "term": "Task<T>",
+    "aliases": [
+      "Task"
+    ],
+    "definition": "An object representing an ongoing asynchronous operation that will eventually produce a T result.",
+    "definedIn": "async-await-mechanics"
+  },
+  {
+    "term": "CancellationToken",
+    "aliases": [],
+    "definition": "A lightweight cooperative signal passed into async methods so callers or timeouts can cancel pending work cleanly.",
+    "definedIn": "tasks-and-cancellation"
   }
 ]
