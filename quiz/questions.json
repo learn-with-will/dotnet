@@ -2840,5 +2840,236 @@
       }
     ],
     "explanation": "C# pairs deterministic cleanup patterns (using / await using) with static nullability analysis."
+  },
+  {
+    "id": "files-json-and-dates-01",
+    "topic": "files-json-and-dates",
+    "lesson": "files-and-streams",
+    "type": "single-choice",
+    "prompt": "How should you join a folder path and filename so it works on Windows, macOS, and Linux?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Path.Combine(folder, \"shift.txt\")"
+      },
+      {
+        "id": "b",
+        "text": "folder + \"\\\\\" + \"shift.txt\""
+      },
+      {
+        "id": "c",
+        "text": "Directory.Join(folder, \"shift.txt\")"
+      },
+      {
+        "id": "d",
+        "text": "File.Concat(folder, \"shift.txt\")"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Path.Combine automatically inserts the current operating system's directory separator."
+  },
+  {
+    "id": "files-json-and-dates-02",
+    "topic": "files-json-and-dates",
+    "lesson": "files-and-streams",
+    "type": "single-choice",
+    "prompt": "Why can Directory.Delete(folder, true) throw IOException if placed right after using var reader = new StreamReader(logPath); in the same method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because StreamReader never closes files in Dispose()"
+      },
+      {
+        "id": "b",
+        "text": "Because using var waits until the end of the enclosing method to dispose reader, keeping the file open"
+      },
+      {
+        "id": "c",
+        "text": "Because Directory.Delete cannot remove .txt files"
+      },
+      {
+        "id": "d",
+        "text": "Because Path.GetTempPath() is read-only"
+      }
+    ],
+    "answer": "b",
+    "explanation": "using var stays in scope until the end of the method; wrap reader in an explicit using (...) { ... } block when deleting immediately afterward."
+  },
+  {
+    "id": "files-json-and-dates-03",
+    "topic": "files-json-and-dates",
+    "lesson": "files-and-streams",
+    "type": "single-choice",
+    "prompt": "Which method reads a huge multi-gigabyte text log lazily line by line without loading the entire file into memory?",
+    "options": [
+      {
+        "id": "a",
+        "text": "File.ReadAllText(path)"
+      },
+      {
+        "id": "b",
+        "text": "File.ReadAllBytes(path)"
+      },
+      {
+        "id": "c",
+        "text": "File.ReadAllLines(path)"
+      },
+      {
+        "id": "d",
+        "text": "File.ReadLines(path) or StreamReader.ReadLine()"
+      }
+    ],
+    "answer": "d",
+    "explanation": "File.ReadLines returns an IEnumerable<string> that streams lines lazily, whereas ReadAllLines and ReadAllText load everything at once."
+  },
+  {
+    "id": "files-json-and-dates-04",
+    "topic": "files-json-and-dates",
+    "lesson": "system-text-json",
+    "type": "single-choice",
+    "prompt": "Why should you define a partial class : JsonSerializerContext with [JsonSerializable] when using System.Text.Json in Native AOT or .NET 10 file-based apps?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It generates serialization code at compile time so reflection is not needed at run time"
+      },
+      {
+        "id": "b",
+        "text": "It converts JSON into XML automatically"
+      },
+      {
+        "id": "c",
+        "text": "It allows serializing private fields without attributes"
+      },
+      {
+        "id": "d",
+        "text": "It automatically writes JSON files to disk"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Source-generated JsonSerializerContext eliminates runtime reflection, which is disabled by default in Native AOT and .NET 10 file-based apps."
+  },
+  {
+    "id": "files-json-and-dates-05",
+    "topic": "files-json-and-dates",
+    "lesson": "system-text-json",
+    "type": "fill-blank",
+    "prompt": "Which System.Text.Json attribute excludes a property such as InternalNote from serialized JSON output?",
+    "answer": [
+      "JsonIgnore",
+      "[JsonIgnore]"
+    ],
+    "explanation": "Applying [JsonIgnore] (or [property: JsonIgnore] on positional records) omits that property from JSON serialization and deserialization."
+  },
+  {
+    "id": "files-json-and-dates-06",
+    "topic": "files-json-and-dates",
+    "lesson": "system-text-json",
+    "type": "multiple-choice",
+    "prompt": "Which facts apply to System.Text.Json on a positional C# record? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Default naming keeps C# PascalCase property names unless a camelCase policy is configured"
+      },
+      {
+        "id": "b",
+        "text": "Use [property: JsonPropertyName(...)] to target the generated record property"
+      },
+      {
+        "id": "c",
+        "text": "Invalid JSON throws JsonException during deserialization"
+      },
+      {
+        "id": "d",
+        "text": "JsonSerializer.Serialize automatically formats dates in local time without UTC offsets"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "System.Text.Json preserves PascalCase by default, uses property: on positional record parameters, and throws JsonException on malformed JSON."
+  },
+  {
+    "id": "files-json-and-dates-07",
+    "topic": "files-json-and-dates",
+    "lesson": "dates-and-timeprovider",
+    "type": "match-pair",
+    "prompt": "Match each .NET date/time type to what it represents.",
+    "pairs": [
+      {
+        "left": "DateOnly",
+        "right": "Calendar date without time or time zone"
+      },
+      {
+        "left": "TimeOnly",
+        "right": "Daily opening or closing time without a date"
+      },
+      {
+        "left": "DateTimeOffset",
+        "right": "Exact point in time with a UTC offset"
+      },
+      {
+        "left": "TimeProvider",
+        "right": "Injectable clock abstraction for testable time logic"
+      }
+    ],
+    "explanation": "Modern .NET separates pure calendar dates (DateOnly), times of day (TimeOnly), exact moments (DateTimeOffset), and testable clocks (TimeProvider)."
+  },
+  {
+    "id": "files-json-and-dates-08",
+    "topic": "files-json-and-dates",
+    "lesson": "dates-and-timeprovider",
+    "type": "single-choice",
+    "prompt": "Why is DateTime.Now discouraged for storing order timestamps in a backend service?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DateTime.Now throws on Linux"
+      },
+      {
+        "id": "b",
+        "text": "DateTime.Now depends on the host server's local time zone and daylight saving shifts; store UTC DateTimeOffset instead"
+      },
+      {
+        "id": "c",
+        "text": "DateTime.Now cannot represent hours after noon"
+      },
+      {
+        "id": "d",
+        "text": "DateTime.Now requires NuGet"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Server local time zones vary between developer laptops and cloud containers; store UTC DateTimeOffset and convert with TimeZoneInfo for display."
+  },
+  {
+    "id": "files-json-and-dates-09",
+    "topic": "files-json-and-dates",
+    "lesson": "dates-and-timeprovider",
+    "type": "single-choice",
+    "prompt": "How does injecting TimeProvider help unit tests?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It speeds up Thread.Sleep automatically"
+      },
+      {
+        "id": "b",
+        "text": "It converts TimeOnly into string"
+      },
+      {
+        "id": "c",
+        "text": "Tests can pass a fake TimeProvider returning a fixed timestamp instead of waiting on the real clock"
+      },
+      {
+        "id": "d",
+        "text": "It disables daylight saving time globally on Windows"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Overriding TimeProvider in a test double lets tests verify happy-hour or expiration rules deterministically at any time of day."
   }
 ]

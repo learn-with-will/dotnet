@@ -434,5 +434,29 @@
     "aliases": [],
     "definition": "A standard .NET interface with a Dispose() method for deterministically releasing unmanaged or external resources.",
     "definedIn": "disposable-and-using"
+  },
+  {
+    "term": "stream",
+    "aliases": [
+      "streams"
+    ],
+    "definition": "A sequence of bytes flowing from or to a backing store without loading everything into memory at once.",
+    "definedIn": "files-and-streams"
+  },
+  {
+    "term": "serialization",
+    "aliases": [
+      "serialize",
+      "deserialization",
+      "deserialize"
+    ],
+    "definition": "Converting in-memory objects into a text or byte format such as JSON for storage or network transfer.",
+    "definedIn": "system-text-json"
+  },
+  {
+    "term": "TimeProvider",
+    "aliases": [],
+    "definition": "A built-in .NET 8+ clock abstraction that lets production code read real time while unit tests supply a fake clock.",
+    "definedIn": "dates-and-timeprovider"
   }
 ]
