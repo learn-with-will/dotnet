@@ -3532,5 +3532,235 @@
       }
     ],
     "explanation": "Going async all the way, returning Task, batching with Task.WhenAll, and using ConfigureAwait(false) in libraries prevent async bugs."
+  },
+  {
+    "id": "di-and-config-01",
+    "topic": "di-and-config",
+    "lesson": "dependency-injection-guide",
+    "type": "single-choice",
+    "prompt": "Which DI lifetime creates one instance per incoming HTTP request (or manual CreateScope block)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Singleton"
+      },
+      {
+        "id": "b",
+        "text": "Scoped"
+      },
+      {
+        "id": "c",
+        "text": "Transient"
+      },
+      {
+        "id": "d",
+        "text": "Static"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Scoped services are created once per request scope and disposed automatically when that scope ends."
+  },
+  {
+    "id": "di-and-config-02",
+    "topic": "di-and-config",
+    "lesson": "dependency-injection-guide",
+    "type": "single-choice",
+    "prompt": "What happens in Development when ValidateScopes is enabled and a Singleton service takes a Scoped service in its constructor?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DI automatically promotes the Scoped service to Singleton"
+      },
+      {
+        "id": "b",
+        "text": "DI creates a new scope per method call"
+      },
+      {
+        "id": "c",
+        "text": "DI throws InvalidOperationException warning that a singleton cannot consume a scoped service"
+      },
+      {
+        "id": "d",
+        "text": "The Scoped service turns into null"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Scope validation catches captive dependency bugs at startup/resolution so scoped services are not trapped inside singletons."
+  },
+  {
+    "id": "di-and-config-03",
+    "topic": "di-and-config",
+    "lesson": "dependency-injection-guide",
+    "type": "match-pair",
+    "prompt": "Match each DI lifetime to its ideal service role.",
+    "pairs": [
+      {
+        "left": "Singleton",
+        "right": "One shared instance for the entire application lifetime"
+      },
+      {
+        "left": "Scoped",
+        "right": "One instance per HTTP request, such as EF Core DbContext"
+      },
+      {
+        "left": "Transient",
+        "right": "Fresh instance created every time a service is injected"
+      },
+      {
+        "left": "CreateScope()",
+        "right": "Manually creates a scoped lifetime in a console app or worker"
+      }
+    ],
+    "explanation": "Choosing the matching DI lifetime ensures safe concurrency and timely resource disposal."
+  },
+  {
+    "id": "di-and-config-04",
+    "topic": "di-and-config",
+    "lesson": "configuration-and-options",
+    "type": "single-choice",
+    "prompt": "In Linux container environment variables, how do you override the nested JSON key Cafe:TaxRate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cafe.TaxRate"
+      },
+      {
+        "id": "b",
+        "text": "Cafe_TaxRate"
+      },
+      {
+        "id": "c",
+        "text": "Cafe/TaxRate"
+      },
+      {
+        "id": "d",
+        "text": "Cafe__TaxRate (double underscore)"
+      }
+    ],
+    "answer": "d",
+    "explanation": ".NET's environment variable configuration provider maps double underscores (__) to section colons (:)."
+  },
+  {
+    "id": "di-and-config-05",
+    "topic": "di-and-config",
+    "lesson": "configuration-and-options",
+    "type": "single-choice",
+    "prompt": "Which Options interface is safe to inject into a Singleton service when you still need live config updates on file changes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IOptionsMonitor<T>"
+      },
+      {
+        "id": "b",
+        "text": "IOptionsSnapshot<T>"
+      },
+      {
+        "id": "c",
+        "text": "IOptionsFactory<T>"
+      },
+      {
+        "id": "d",
+        "text": "IServiceScope"
+      }
+    ],
+    "answer": "a",
+    "explanation": "IOptionsSnapshot<T> is Scoped and causes a captive dependency inside Singletons; IOptionsMonitor<T> is Singleton and supports live updates."
+  },
+  {
+    "id": "di-and-config-06",
+    "topic": "di-and-config",
+    "lesson": "configuration-and-options",
+    "type": "fill-blank",
+    "prompt": "Which method chains onto AddOptions<CafeOptions>().ValidateDataAnnotations() so invalid config fails immediately when the app boots: .____()?",
+    "answer": [
+      "ValidateOnStart"
+    ],
+    "explanation": "ValidateOnStart() runs Options validation during host startup instead of waiting until a service reads .Value."
+  },
+  {
+    "id": "di-and-config-07",
+    "topic": "di-and-config",
+    "lesson": "logging-and-httpclient",
+    "type": "single-choice",
+    "prompt": "Why should you write logger.LogInformation(\"Accepted {Drink}\", drink) instead of logger.LogInformation($\"Accepted {drink}\")?",
+    "options": [
+      {
+        "id": "a",
+        "text": "String interpolation throws on Linux"
+      },
+      {
+        "id": "b",
+        "text": "Structured templates preserve named fields for querying and skip formatting work when the log level is disabled"
+      },
+      {
+        "id": "c",
+        "text": "LogInformation does not accept a single string argument"
+      },
+      {
+        "id": "d",
+        "text": "Templates automatically encrypt sensitive data"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Message templates keep properties structured for log aggregators and avoid string allocations if that log level is off."
+  },
+  {
+    "id": "di-and-config-08",
+    "topic": "di-and-config",
+    "lesson": "logging-and-httpclient",
+    "type": "multiple-choice",
+    "prompt": "Which problems does registering typed HTTP clients via AddHttpClient<TClient>() solve? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Socket exhaustion caused by creating and disposing new HttpClient instances per request"
+      },
+      {
+        "id": "b",
+        "text": "Stale DNS caching from holding one static HttpClient forever"
+      },
+      {
+        "id": "c",
+        "text": "Automatic retry of non-idempotent POST payments without configuration"
+      },
+      {
+        "id": "d",
+        "text": "Clean dependency injection of configured BaseAddress and headers"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "IHttpClientFactory pools and rotates underlying HttpMessageHandlers to prevent socket exhaustion and stale DNS while supporting typed DI."
+  },
+  {
+    "id": "di-and-config-09",
+    "topic": "di-and-config",
+    "lesson": "logging-and-httpclient",
+    "type": "single-choice",
+    "prompt": "What does applying [LoggerMessage(Level = LogLevel.Information, Message = \"...\")] to a partial method generate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An HTTP endpoint route"
+      },
+      {
+        "id": "b",
+        "text": "A JSON configuration file"
+      },
+      {
+        "id": "c",
+        "text": "Compile-time high-performance, low-allocation logging code"
+      },
+      {
+        "id": "d",
+        "text": "A SQLite log table"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The [LoggerMessage] source generator emits fast, allocation-friendly logging code at compile time."
   }
 ]

@@ -488,5 +488,25 @@
     "aliases": [],
     "definition": "A lightweight cooperative signal passed into async methods so callers or timeouts can cancel pending work cleanly.",
     "definedIn": "tasks-and-cancellation"
+  },
+  {
+    "term": "dependency injection",
+    "aliases": [
+      "DI"
+    ],
+    "definition": "A pattern where an external container supplies a class's dependencies instead of the class calling new.",
+    "definedIn": "dependency-injection-guide"
+  },
+  {
+    "term": "Options pattern",
+    "aliases": [],
+    "definition": "Binding a named configuration section into a strongly typed C# settings class and injecting it via IOptions<T>.",
+    "definedIn": "configuration-and-options"
+  },
+  {
+    "term": "structured logging",
+    "aliases": [],
+    "definition": "Logging a message template with named placeholders so log sinks can index and query individual fields.",
+    "definedIn": "logging-and-httpclient"
   }
 ]
