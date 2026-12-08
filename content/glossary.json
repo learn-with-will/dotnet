@@ -36,6 +36,38 @@
     "definedIn": "dotnet-platform-and-csharp"
   },
   {
+    "term": ".NET SDK",
+    "aliases": [],
+    "definition": "The developer toolkit containing the C# compiler, MSBuild engine, project templates, and the dotnet CLI.",
+    "definedIn": "dotnet-sdk-and-first-app"
+  },
+  {
+    "term": "terminal",
+    "aliases": [],
+    "definition": "A text window where you type commands and press Enter to run them.",
+    "definedIn": "dotnet-sdk-and-first-app"
+  },
+  {
+    "term": "top-level statements",
+    "aliases": [],
+    "definition": "C# code written directly at the top of Program.cs without wrapping it inside a class Program and Main method.",
+    "definedIn": "dotnet-sdk-and-first-app"
+  },
+  {
+    "term": "project file",
+    "aliases": [
+      ".csproj"
+    ],
+    "definition": "An XML configuration file that defines a C# project's SDK, target framework, compiler defaults, and external package dependencies.",
+    "definedIn": "projects-and-nuget"
+  },
+  {
+    "term": "NuGet",
+    "aliases": [],
+    "definition": "The official package manager and registry (nuget.org) for .NET libraries.",
+    "definedIn": "projects-and-nuget"
+  },
+  {
     "term": "parameter",
     "aliases": [
       "parameters"

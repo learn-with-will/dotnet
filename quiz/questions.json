@@ -86,6 +86,154 @@
     "explanation": "The C# compiler turns source files into IL assemblies; at runtime the CLR JIT-compiles methods to native CPU instructions."
   },
   {
+    "id": "getting-started-04",
+    "topic": "getting-started",
+    "lesson": "dotnet-platform-and-csharp",
+    "type": "single-choice",
+    "prompt": "In Microsoft's annual November .NET release schedule, which releases receive Long-Term Support (LTS) for 3 years?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only odd-numbered releases such as .NET 9"
+      },
+      {
+        "id": "b",
+        "text": "Only .NET Framework 4.x releases"
+      },
+      {
+        "id": "c",
+        "text": "Even-numbered releases such as .NET 8 and .NET 10"
+      },
+      {
+        "id": "d",
+        "text": "Every release receives 3 years of support"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Even-numbered .NET releases (such as .NET 8 and .NET 10) are LTS with 3 years of support, while odd-numbered releases are STS."
+  },
+  {
+    "id": "getting-started-05",
+    "topic": "getting-started",
+    "lesson": "dotnet-sdk-and-first-app",
+    "type": "single-choice",
+    "prompt": "In .NET 10, how can you run a single standalone C# file named MenuApp.cs without creating a .csproj file?",
+    "options": [
+      {
+        "id": "a",
+        "text": "dotnet new MenuApp.cs"
+      },
+      {
+        "id": "b",
+        "text": "dotnet exec MenuApp.cs"
+      },
+      {
+        "id": "c",
+        "text": "dotnet restore MenuApp.cs"
+      },
+      {
+        "id": "d",
+        "text": "dotnet run MenuApp.cs"
+      }
+    ],
+    "answer": "d",
+    "explanation": ".NET 10 added file-based app support so dotnet run MenuApp.cs compiles and executes a single .cs file directly."
+  },
+  {
+    "id": "getting-started-06",
+    "topic": "getting-started",
+    "lesson": "dotnet-sdk-and-first-app",
+    "type": "fill-blank",
+    "prompt": "What CLI command creates a new console project in a folder named CafeConsole: dotnet ____ console -o CafeConsole",
+    "answer": [
+      "new"
+    ],
+    "explanation": "dotnet new scaffolds a project from a built-in template, such as console, webapi, or xunit."
+  },
+  {
+    "id": "getting-started-07",
+    "topic": "getting-started",
+    "lesson": "projects-and-nuget",
+    "type": "single-choice",
+    "prompt": "When a .csproj sets TargetFramework to net10.0 without specifying LangVersion, which C# version does the SDK use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "C# 14"
+      },
+      {
+        "id": "b",
+        "text": "C# 10"
+      },
+      {
+        "id": "c",
+        "text": "C# 12"
+      },
+      {
+        "id": "d",
+        "text": "C# 8"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The default C# language version follows the target framework: net10.0 selects C# 14."
+  },
+  {
+    "id": "getting-started-08",
+    "topic": "getting-started",
+    "lesson": "projects-and-nuget",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about SDK-style .csproj project files? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "They automatically include .cs files in the project folder"
+      },
+      {
+        "id": "b",
+        "text": "You must manually list every new .cs file in XML before it compiles"
+      },
+      {
+        "id": "c",
+        "text": "Nullable and ImplicitUsings are enabled by default in new templates"
+      },
+      {
+        "id": "d",
+        "text": "bin and obj folders should be committed to Git"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "SDK-style projects auto-include .cs files and enable Nullable and ImplicitUsings by default. bin and obj are generated build outputs that belong in .gitignore."
+  },
+  {
+    "id": "getting-started-09",
+    "topic": "getting-started",
+    "lesson": "projects-and-nuget",
+    "type": "match-pair",
+    "prompt": "Match each .csproj element or CLI command to its role.",
+    "pairs": [
+      {
+        "left": "TargetFramework",
+        "right": "Selects .NET 10 (net10.0) and default C# 14"
+      },
+      {
+        "left": "ImplicitUsings",
+        "right": "Auto-imports common namespaces like System"
+      },
+      {
+        "left": "Nullable",
+        "right": "Enables compile-time null flow analysis warnings"
+      },
+      {
+        "left": "dotnet add package",
+        "right": "Installs a NuGet library as a PackageReference"
+      }
+    ],
+    "explanation": "SDK-style .csproj properties configure the target framework and compiler defaults, while dotnet add package registers NuGet dependencies."
+  },
+  {
     "id": "methods-basics-01",
     "topic": "methods-basics",
     "lesson": "method-parameters",
