@@ -1380,5 +1380,234 @@
       }
     ],
     "explanation": "Optional defaults, named arguments, out flags, and expression bodies work together to keep callers concise."
+  },
+  {
+    "id": "classes-and-oop-01",
+    "topic": "classes-and-oop",
+    "lesson": "classes-and-properties",
+    "type": "single-choice",
+    "prompt": "In C# 14, what does the contextual field keyword inside a property setter allow you to do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Expose a private field publicly without a property"
+      },
+      {
+        "id": "b",
+        "text": "Reference the compiler-generated backing field directly without declaring one manually"
+      },
+      {
+        "id": "c",
+        "text": "Bypass init-only restrictions after construction"
+      },
+      {
+        "id": "d",
+        "text": "Make a class behave like a value type"
+      }
+    ],
+    "answer": "b",
+    "explanation": "C# 14's field keyword lets get or set accessors read and write the compiler-synthesized backing field directly without writing a separate private field."
+  },
+  {
+    "id": "classes-and-oop-02",
+    "topic": "classes-and-oop",
+    "lesson": "classes-and-properties",
+    "type": "single-choice",
+    "prompt": "What happens if you omit a required property when calling new DrinkItem()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It silently sets the property to an empty string"
+      },
+      {
+        "id": "b",
+        "text": "It throws NullReferenceException at run time"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with error CS9035 requiring the member in the object initializer"
+      },
+      {
+        "id": "d",
+        "text": "The property automatically switches from init to set"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The required modifier tells the C# compiler to reject object creation unless that member is initialized (CS9035)."
+  },
+  {
+    "id": "classes-and-oop-03",
+    "topic": "classes-and-oop",
+    "lesson": "classes-and-properties",
+    "type": "single-choice",
+    "prompt": "How does an init-only property differ from a standard { get; set; } property?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It can only be assigned inside an object initializer or constructor, not modified later"
+      },
+      {
+        "id": "b",
+        "text": "It is shared across every instance of the class"
+      },
+      {
+        "id": "c",
+        "text": "It can only hold integer values"
+      },
+      {
+        "id": "d",
+        "text": "It prevents reading the property outside the class"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An init accessor lets callers populate the property during object construction while keeping it immutable afterward."
+  },
+  {
+    "id": "classes-and-oop-04",
+    "topic": "classes-and-oop",
+    "lesson": "constructors-and-static",
+    "type": "single-choice",
+    "prompt": "In C# 12+, what happens when you add primary constructor parameters to a standard class, like class MenuDrink(string name, decimal price)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Public Name and Price properties are generated automatically"
+      },
+      {
+        "id": "b",
+        "text": "The class becomes a static helper class"
+      },
+      {
+        "id": "c",
+        "text": "You can no longer add any other constructors"
+      },
+      {
+        "id": "d",
+        "text": "The parameters are in scope inside the class body, and you expose public properties yourself if needed"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Unlike records, primary constructor parameters on a class do not auto-generate public properties; you assign properties like public string Name { get; } = name; explicitly."
+  },
+  {
+    "id": "classes-and-oop-05",
+    "topic": "classes-and-oop",
+    "lesson": "constructors-and-static",
+    "type": "fill-blank",
+    "prompt": "Which keyword marks a utility class like CafeMath so callers cannot instantiate it with new?",
+    "answer": [
+      "static"
+    ],
+    "explanation": "A static class can only hold static members and cannot be instantiated with new."
+  },
+  {
+    "id": "classes-and-oop-06",
+    "topic": "classes-and-oop",
+    "lesson": "constructors-and-static",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about static members in C#? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are called on the type name rather than an instance"
+      },
+      {
+        "id": "b",
+        "text": "They can read instance fields directly via this"
+      },
+      {
+        "id": "c",
+        "text": "They work well for shared constants and pure utility functions"
+      },
+      {
+        "id": "d",
+        "text": "Every object instance gets its own separate copy of a static method"
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "explanation": "Static members belong to the type itself, have no this instance reference, and are called on the class name."
+  },
+  {
+    "id": "classes-and-oop-07",
+    "topic": "classes-and-oop",
+    "lesson": "access-modifiers",
+    "type": "single-choice",
+    "prompt": "If you write class OrderHelper { decimal _total; } without any access modifiers, what is the default visibility of OrderHelper and _total?",
+    "options": [
+      {
+        "id": "a",
+        "text": "OrderHelper is public, _total is internal"
+      },
+      {
+        "id": "b",
+        "text": "OrderHelper is internal, _total is private"
+      },
+      {
+        "id": "c",
+        "text": "Both are public"
+      },
+      {
+        "id": "d",
+        "text": "Both are private"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Top-level types default to internal (visible within the same assembly), and members inside a class default to private."
+  },
+  {
+    "id": "classes-and-oop-08",
+    "topic": "classes-and-oop",
+    "lesson": "access-modifiers",
+    "type": "match-pair",
+    "prompt": "Match each C# access modifier to its visibility scope.",
+    "pairs": [
+      {
+        "left": "public",
+        "right": "Accessible from any code in any project"
+      },
+      {
+        "left": "private",
+        "right": "Accessible only inside the containing type"
+      },
+      {
+        "left": "internal",
+        "right": "Accessible anywhere inside the same assembly"
+      },
+      {
+        "left": "file",
+        "right": "Accessible only inside the current .cs source file"
+      }
+    ],
+    "explanation": "C# provides public, private, internal, protected, and C# 11 file modifiers to keep visibility as narrow as possible."
+  },
+  {
+    "id": "classes-and-oop-09",
+    "topic": "classes-and-oop",
+    "lesson": "access-modifiers",
+    "type": "single-choice",
+    "prompt": "Why should CashRegister keep _balance private and expose AddSale(decimal amount) instead of making _balance public?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Private fields compile faster than public fields"
+      },
+      {
+        "id": "b",
+        "text": "Public fields cannot hold decimal values"
+      },
+      {
+        "id": "c",
+        "text": "Encapsulation guarantees every balance change passes through AddSale validation"
+      },
+      {
+        "id": "d",
+        "text": "The garbage collector only frees private fields"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Encapsulation protects class invariants by hiding raw fields and funneling changes through validated methods or properties."
   }
 ]

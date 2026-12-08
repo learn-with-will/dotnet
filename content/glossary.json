@@ -222,5 +222,43 @@
     ],
     "definition": "Defining two or more methods on the same type with the same name but different parameter lists.",
     "definedIn": "declaring-methods"
+  },
+  {
+    "term": "class",
+    "aliases": [
+      "classes"
+    ],
+    "definition": "A reference-type blueprint that bundles data (fields and properties) with behavior (methods).",
+    "definedIn": "classes-and-properties"
+  },
+  {
+    "term": "property",
+    "aliases": [
+      "properties"
+    ],
+    "definition": "A member that looks like a variable to callers while running get and set logic behind the scenes.",
+    "definedIn": "classes-and-properties"
+  },
+  {
+    "term": "constructor",
+    "aliases": [
+      "constructors"
+    ],
+    "definition": "A special method that runs automatically when new creates an instance of a type.",
+    "definedIn": "constructors-and-static"
+  },
+  {
+    "term": "static member",
+    "aliases": [
+      "static"
+    ],
+    "definition": "A field, property, or method that belongs to the class itself rather than to any single object instance.",
+    "definedIn": "constructors-and-static"
+  },
+  {
+    "term": "encapsulation",
+    "aliases": [],
+    "definition": "Bundling data with the methods that protect it while hiding raw internal fields from outside code.",
+    "definedIn": "access-modifiers"
   }
 ]
