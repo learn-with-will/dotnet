@@ -206,5 +206,21 @@
     ],
     "definition": "C# 12 syntax ([a, b, ..rest]) that builds arrays, lists, or spans with a single [...] literal.",
     "definedIn": "dictionaries-and-sets"
+  },
+  {
+    "term": "method",
+    "aliases": [
+      "methods"
+    ],
+    "definition": "A named block of code inside a type or top-level file that accepts typed inputs and optionally returns a value.",
+    "definedIn": "declaring-methods"
+  },
+  {
+    "term": "method overloading",
+    "aliases": [
+      "overloading"
+    ],
+    "definition": "Defining two or more methods on the same type with the same name but different parameter lists.",
+    "definedIn": "declaring-methods"
   }
 ]

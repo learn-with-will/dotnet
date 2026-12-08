@@ -1204,5 +1204,181 @@
       }
     ],
     "explanation": "Pick fixed arrays for constants, List for dynamic sequences, Dictionary for key-value maps, and HashSet for unique membership."
+  },
+  {
+    "id": "methods-basics-03",
+    "topic": "methods-basics",
+    "lesson": "declaring-methods",
+    "type": "single-choice",
+    "prompt": "Which return type must you use for a method that prints a café receipt line and returns no value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "null"
+      },
+      {
+        "id": "b",
+        "text": "void"
+      },
+      {
+        "id": "c",
+        "text": "empty"
+      },
+      {
+        "id": "d",
+        "text": "none"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Methods that perform an action without returning a value specify void as their return type."
+  },
+  {
+    "id": "methods-basics-04",
+    "topic": "methods-basics",
+    "lesson": "declaring-methods",
+    "type": "single-choice",
+    "prompt": "What happens if you declare two top-level local functions with the same name and different parameters in Program.cs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compilation fails with CS0128 because local functions cannot be overloaded"
+      },
+      {
+        "id": "b",
+        "text": "C# picks the best overload automatically"
+      },
+      {
+        "id": "c",
+        "text": "The second function overwrites the first"
+      },
+      {
+        "id": "d",
+        "text": "Both run one after another"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Method overloading works inside a class or struct, not among local functions in the same scope."
+  },
+  {
+    "id": "methods-basics-05",
+    "topic": "methods-basics",
+    "lesson": "declaring-methods",
+    "type": "single-choice",
+    "prompt": "What distinguishes valid method overloads inside a class?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Different parameter counts or parameter types"
+      },
+      {
+        "id": "b",
+        "text": "Different return types with identical parameter lists"
+      },
+      {
+        "id": "c",
+        "text": "Different parameter names with identical types"
+      },
+      {
+        "id": "d",
+        "text": "Putting one static and one expression-bodied with identical parameters"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Overloaded methods share a name but must differ in the number or types of parameters, not solely in return type or parameter names."
+  },
+  {
+    "id": "methods-basics-06",
+    "topic": "methods-basics",
+    "lesson": "method-parameters",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about C# 13+ params parameters? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "params must be the last parameter in the method signature"
+      },
+      {
+        "id": "b",
+        "text": "C# 13 lets you write params ReadOnlySpan<decimal> in addition to arrays"
+      },
+      {
+        "id": "c",
+        "text": "A method can have three separate params parameters"
+      },
+      {
+        "id": "d",
+        "text": "Callers can pass comma-separated arguments directly"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Only one params parameter is allowed and it must come last. Since C# 13, params supports ReadOnlySpan<T> and other collection types as well as arrays."
+  },
+  {
+    "id": "methods-basics-07",
+    "topic": "methods-basics",
+    "lesson": "method-parameters",
+    "type": "fill-blank",
+    "prompt": "Which keyword lets a method accept an uninitialized variable from the caller and guarantees it assigns a value before returning?",
+    "answer": [
+      "out"
+    ],
+    "explanation": "The out modifier is used for output parameters such as TryGetValue or TryParse."
+  },
+  {
+    "id": "methods-basics-08",
+    "topic": "methods-basics",
+    "lesson": "project-cafe-order-cli",
+    "type": "single-choice",
+    "prompt": "In OrderCalc.cs, why does AddDrink return 0m when TryGetValue returns false?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So an unknown drink logs a message and does not crash or corrupt the order subtotal"
+      },
+      {
+        "id": "b",
+        "text": "Because decimal methods cannot throw exceptions"
+      },
+      {
+        "id": "c",
+        "text": "To apply the 10% CAFE10 promo code automatically"
+      },
+      {
+        "id": "d",
+        "text": "Because TryGetValue always sets basePrice to 1m"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Returning 0m after printing Unknown: lets the rest of the order continue cleanly without throwing KeyNotFoundException."
+  },
+  {
+    "id": "methods-basics-09",
+    "topic": "methods-basics",
+    "lesson": "project-cafe-order-cli",
+    "type": "match-pair",
+    "prompt": "Match each method signature feature in OrderCalc.cs to what it achieves.",
+    "pairs": [
+      {
+        "left": "string size = \"M\"",
+        "right": "Uses medium as the default when callers omit size"
+      },
+      {
+        "left": "size: \"L\"",
+        "right": "Overrides an optional parameter cleanly by name"
+      },
+      {
+        "left": "out bool applied",
+        "right": "Reports whether the promo code matched alongside the returned total"
+      },
+      {
+        "left": "=> expression body",
+        "right": "Writes a one-line method without braces or return"
+      }
+    ],
+    "explanation": "Optional defaults, named arguments, out flags, and expression bodies work together to keep callers concise."
   }
 ]
