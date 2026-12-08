@@ -2150,5 +2150,235 @@
       }
     ],
     "explanation": "C# patterns compose cleanly across types, properties, numeric comparisons, and sequence elements."
+  },
+  {
+    "id": "generics-and-delegates-01",
+    "topic": "generics-and-delegates",
+    "lesson": "generics-and-constraints",
+    "type": "single-choice",
+    "prompt": "Why does C# reject passing List<Drink> to a parameter expecting List<MenuItem>, even when Drink inherits from MenuItem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because List<T> is invariant to prevent inserting a Pastry into a List<Drink>"
+      },
+      {
+        "id": "b",
+        "text": "Because List<T> only accepts value types"
+      },
+      {
+        "id": "c",
+        "text": "Because Drink is a sealed record"
+      },
+      {
+        "id": "d",
+        "text": "Because generics do not support inheritance"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Mutable collections like List<T> must be invariant for type safety; use covariant IEnumerable<MenuItem> or IReadOnlyList<MenuItem> when only reading."
+  },
+  {
+    "id": "generics-and-delegates-02",
+    "topic": "generics-and-delegates",
+    "lesson": "generics-and-constraints",
+    "type": "single-choice",
+    "prompt": "In an unconstrained generic method T? FirstOrDefault(), which expression returns null for reference types and 0 for int?",
+    "options": [
+      {
+        "id": "a",
+        "text": "null"
+      },
+      {
+        "id": "b",
+        "text": "new T()"
+      },
+      {
+        "id": "c",
+        "text": "default"
+      },
+      {
+        "id": "d",
+        "text": "0"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The default keyword yields null for reference types and zero-initialized memory for value types."
+  },
+  {
+    "id": "generics-and-delegates-03",
+    "topic": "generics-and-delegates",
+    "lesson": "generics-and-constraints",
+    "type": "fill-blank",
+    "prompt": "Which keyword adds a generic type constraint such as static T Max<T>(T a, T b) ____ T : IPriceable?",
+    "answer": [
+      "where"
+    ],
+    "explanation": "The where clause restricts generic type parameters so the method can safely use interface or base-class members."
+  },
+  {
+    "id": "generics-and-delegates-04",
+    "topic": "generics-and-delegates",
+    "lesson": "delegates-and-lambdas",
+    "type": "single-choice",
+    "prompt": "In the delegate type Func<string, int, decimal>, what is the return type?",
+    "options": [
+      {
+        "id": "a",
+        "text": "string"
+      },
+      {
+        "id": "b",
+        "text": "decimal"
+      },
+      {
+        "id": "c",
+        "text": "int"
+      },
+      {
+        "id": "d",
+        "text": "void"
+      }
+    ],
+    "answer": "b",
+    "explanation": "In Func<...>, the final type argument is always the return type; earlier type arguments are the input parameters."
+  },
+  {
+    "id": "generics-and-delegates-05",
+    "topic": "generics-and-delegates",
+    "lesson": "delegates-and-lambdas",
+    "type": "single-choice",
+    "prompt": "Why do three lambdas created inside a for (int i = 1; i <= 3; i++) loop all return 4 if they capture i directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because C# evaluates lambdas when they are defined"
+      },
+      {
+        "id": "b",
+        "text": "Because Action and Func cannot read integers"
+      },
+      {
+        "id": "c",
+        "text": "Because for loops run backwards after finishing"
+      },
+      {
+        "id": "d",
+        "text": "Because all three closures capture the same i variable, which equals 4 after the loop finishes"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Closures capture the variable itself rather than its snapshot value; copying i into a loop-local variable gives each lambda its own variable."
+  },
+  {
+    "id": "generics-and-delegates-06",
+    "topic": "generics-and-delegates",
+    "lesson": "delegates-and-lambdas",
+    "type": "match-pair",
+    "prompt": "Match each built-in delegate type to its signature.",
+    "pairs": [
+      {
+        "left": "Action<string>",
+        "right": "Accepts a string and returns void"
+      },
+      {
+        "left": "Func<decimal, decimal>",
+        "right": "Accepts a decimal and returns a decimal"
+      },
+      {
+        "left": "Predicate<Drink>",
+        "right": "Accepts a Drink and returns a bool"
+      },
+      {
+        "left": "Action",
+        "right": "Takes no arguments and returns void"
+      }
+    ],
+    "explanation": "Action variants return void, Func variants return their final type parameter, and Predicate<T> returns bool."
+  },
+  {
+    "id": "generics-and-delegates-07",
+    "topic": "generics-and-delegates",
+    "lesson": "events-and-extensions",
+    "type": "single-choice",
+    "prompt": "Why should you invoke a C# event using OrderPlaced?.Invoke(this, args);?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It safely does nothing instead of throwing NullReferenceException when no subscribers are attached"
+      },
+      {
+        "id": "b",
+        "text": "It runs every subscriber on a separate background thread"
+      },
+      {
+        "id": "c",
+        "text": "It unsubscribes all listeners automatically after firing"
+      },
+      {
+        "id": "d",
+        "text": "It converts EventHandler into a Func delegate"
+      }
+    ],
+    "answer": "a",
+    "explanation": "An event with zero subscribers has a null delegate reference; ?.Invoke checks for null safely."
+  },
+  {
+    "id": "generics-and-delegates-08",
+    "topic": "generics-and-delegates",
+    "lesson": "events-and-extensions",
+    "type": "multiple-choice",
+    "prompt": "What new capabilities do C# 14 extension(...) blocks add compared to classic C# extension methods? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extension properties such as price.AsCurrency"
+      },
+      {
+        "id": "b",
+        "text": "Static extension members accessed via the type name like decimal.CafeTaxRate"
+      },
+      {
+        "id": "c",
+        "text": "Direct access to private fields inside System.Decimal"
+      },
+      {
+        "id": "d",
+        "text": "Grouping multiple instance extensions under one extension(decimal price) header"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "C# 14 extension blocks support extension properties, static extension members, and shared receiver declarations, while still only accessing public members."
+  },
+  {
+    "id": "generics-and-delegates-09",
+    "topic": "generics-and-delegates",
+    "lesson": "events-and-extensions",
+    "type": "single-choice",
+    "prompt": "What prevents external callers from writing tracker.OrderPlaced = null; when OrderPlaced is declared with the event keyword?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The garbage collector locks the field"
+      },
+      {
+        "id": "b",
+        "text": "The event modifier restricts outside code to += subscribe and -= unsubscribe"
+      },
+      {
+        "id": "c",
+        "text": "EventHandler<T> is a value type"
+      },
+      {
+        "id": "d",
+        "text": "C# treats = null as a no-op on delegates"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Declaring a delegate member as an event encapsulates invocation and assignment inside the owning class."
   }
 ]

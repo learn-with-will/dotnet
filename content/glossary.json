@@ -324,5 +324,62 @@
     "aliases": [],
     "definition": "Testing whether an expression matches a specific type, property shape, or condition while binding matched values to variables.",
     "definedIn": "pattern-matching-guide"
+  },
+  {
+    "term": "generics",
+    "aliases": [
+      "generic"
+    ],
+    "definition": "Types and methods parameterized by one or more type placeholders (<T>) supplied when the caller uses them.",
+    "definedIn": "generics-and-constraints"
+  },
+  {
+    "term": "covariance",
+    "aliases": [
+      "covariant"
+    ],
+    "definition": "Allowing a read-only generic interface like IReadOnlyBox<Drink> to be used where IReadOnlyBox<MenuItem> is expected (out T).",
+    "definedIn": "generics-and-constraints"
+  },
+  {
+    "term": "delegate",
+    "aliases": [
+      "delegates"
+    ],
+    "definition": "A type-safe object that holds a reference to a method with a matching parameter list and return type.",
+    "definedIn": "delegates-and-lambdas"
+  },
+  {
+    "term": "lambda expression",
+    "aliases": [
+      "lambda",
+      "lambdas"
+    ],
+    "definition": "An inline anonymous function written with => that binds to a delegate or expression tree.",
+    "definedIn": "delegates-and-lambdas"
+  },
+  {
+    "term": "closure",
+    "aliases": [
+      "closures"
+    ],
+    "definition": "A lambda that captures and remembers variables from its enclosing scope.",
+    "definedIn": "delegates-and-lambdas"
+  },
+  {
+    "term": "event",
+    "aliases": [
+      "events"
+    ],
+    "definition": "A delegate member restricted so external code can only subscribe (+=) or unsubscribe (-=) safely.",
+    "definedIn": "events-and-extensions"
+  },
+  {
+    "term": "extension member",
+    "aliases": [
+      "extension members"
+    ],
+    "definition": "A member declared inside a static class that callers access as if it were defined directly on the target type.",
+    "definedIn": "events-and-extensions"
   }
 ]
