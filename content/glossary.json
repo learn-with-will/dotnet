@@ -508,5 +508,25 @@
     "aliases": [],
     "definition": "Logging a message template with named placeholders so log sinks can index and query individual fields.",
     "definedIn": "logging-and-httpclient"
+  },
+  {
+    "term": "Minimal API",
+    "aliases": [
+      "Minimal APIs"
+    ],
+    "definition": "ASP.NET Core's lightweight style for defining HTTP endpoints directly on WebApplication or MapGroup using route lambdas.",
+    "definedIn": "minimal-apis-and-routing"
+  },
+  {
+    "term": "middleware",
+    "aliases": [],
+    "definition": "A component plugged into the ASP.NET Core request pipeline that inspects or transforms requests and responses.",
+    "definedIn": "typed-results-and-middleware"
+  },
+  {
+    "term": "OpenAPI",
+    "aliases": [],
+    "definition": "A language-neutral JSON or YAML specification describing an HTTP API's routes, parameters, request bodies, and status codes.",
+    "definedIn": "openapi-and-metadata"
   }
 ]

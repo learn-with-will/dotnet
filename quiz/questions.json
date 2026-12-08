@@ -3762,5 +3762,240 @@
     ],
     "answer": "c",
     "explanation": "The [LoggerMessage] source generator emits fast, allocation-friendly logging code at compile time."
+  },
+  {
+    "id": "aspnet-core-apis-01",
+    "topic": "aspnet-core-apis",
+    "lesson": "minimal-apis-and-routing",
+    "type": "single-choice",
+    "prompt": "In a Minimal API endpoint MapGet(\"/{id:int}\", (int id, MenuStore store, decimal? maxPrice) => ...), where does ASP.NET Core bind maxPrice from?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The URL query string (such as ?maxPrice=4.50)"
+      },
+      {
+        "id": "b",
+        "text": "The Dependency Injection container"
+      },
+      {
+        "id": "c",
+        "text": "The JSON request body"
+      },
+      {
+        "id": "d",
+        "text": "The HTTP Authorization header"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Simple parameters not matching route placeholders bind from the query string, while registered services bind from DI."
+  },
+  {
+    "id": "aspnet-core-apis-02",
+    "topic": "aspnet-core-apis",
+    "lesson": "minimal-apis-and-routing",
+    "type": "single-choice",
+    "prompt": "What does registering builder.Services.AddValidation() in ASP.NET Core 10 enable for Minimal APIs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Automatic HTTPS redirection"
+      },
+      {
+        "id": "b",
+        "text": "Automatic DataAnnotations validation on request parameters and DTOs returning HTTP 400 ProblemDetails on failure"
+      },
+      {
+        "id": "c",
+        "text": "Automatic EF Core database migrations"
+      },
+      {
+        "id": "d",
+        "text": "Automatic JWT token signing"
+      }
+    ],
+    "answer": "b",
+    "explanation": "ASP.NET Core 10 introduced AddValidation() so DataAnnotations like [Required] and [Range] are validated automatically on Minimal API endpoints."
+  },
+  {
+    "id": "aspnet-core-apis-03",
+    "topic": "aspnet-core-apis",
+    "lesson": "minimal-apis-and-routing",
+    "type": "fill-blank",
+    "prompt": "Which method groups Minimal API routes under a shared URL prefix such as /api/drinks: app.____(\"/api/drinks\")?",
+    "answer": [
+      "MapGroup"
+    ],
+    "explanation": "MapGroup returns a RouteGroupBuilder so nested routes share a path prefix, OpenAPI tags, and endpoint filters."
+  },
+  {
+    "id": "aspnet-core-apis-04",
+    "topic": "aspnet-core-apis",
+    "lesson": "typed-results-and-middleware",
+    "type": "single-choice",
+    "prompt": "Why is returning Results<Ok<Drink>, NotFound> with TypedResults preferred over Results.Ok / Results.NotFound?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Results.Ok does not work over HTTPS"
+      },
+      {
+        "id": "b",
+        "text": "TypedResults skips JSON serialization"
+      },
+      {
+        "id": "c",
+        "text": "TypedResults preserves concrete result types for compile-time checks, unit testing, and automatic OpenAPI metadata"
+      },
+      {
+        "id": "d",
+        "text": "TypedResults disables middleware"
+      }
+    ],
+    "answer": "c",
+    "explanation": "TypedResults returns strongly typed HttpResults types (Ok<T>, NotFound) rather than untyped IResult."
+  },
+  {
+    "id": "aspnet-core-apis-05",
+    "topic": "aspnet-core-apis",
+    "lesson": "typed-results-and-middleware",
+    "type": "ordering",
+    "prompt": "Order how a request travels through an ASP.NET Core pipeline with UseExceptionHandler and an endpoint.",
+    "items": [
+      {
+        "id": "s1",
+        "text": "Client sends an HTTP request to Kestrel"
+      },
+      {
+        "id": "s2",
+        "text": "UseExceptionHandler middleware passes the request inward"
+      },
+      {
+        "id": "s3",
+        "text": "Matched Minimal API endpoint executes and returns TypedResults"
+      },
+      {
+        "id": "s4",
+        "text": "Response flows back out (or unhandled exception turns into ProblemDetails JSON)"
+      }
+    ],
+    "answer": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "explanation": "Middleware executes in registration order on the way in and unwinds in reverse order on the way out."
+  },
+  {
+    "id": "aspnet-core-apis-06",
+    "topic": "aspnet-core-apis",
+    "lesson": "typed-results-and-middleware",
+    "type": "single-choice",
+    "prompt": "Which services/middleware pair converts unhandled exceptions into standard RFC 9110 JSON error responses?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AddOpenApi() and MapOpenApi()"
+      },
+      {
+        "id": "b",
+        "text": "AddValidation() and MapGroup()"
+      },
+      {
+        "id": "c",
+        "text": "AddHttpClient() and UseRouting()"
+      },
+      {
+        "id": "d",
+        "text": "AddProblemDetails() and UseExceptionHandler()"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Registering AddProblemDetails() and placing app.UseExceptionHandler() early in the pipeline emits ProblemDetails JSON on unhandled exceptions."
+  },
+  {
+    "id": "aspnet-core-apis-07",
+    "topic": "aspnet-core-apis",
+    "lesson": "openapi-and-metadata",
+    "type": "single-choice",
+    "prompt": "In ASP.NET Core 10, which built-in call maps the generated OpenAPI specification at /openapi/v1.json?",
+    "options": [
+      {
+        "id": "a",
+        "text": "app.MapOpenApi()"
+      },
+      {
+        "id": "b",
+        "text": "app.UseSwaggerUI()"
+      },
+      {
+        "id": "c",
+        "text": "app.MapProblemDetails()"
+      },
+      {
+        "id": "d",
+        "text": "app.AddValidation()"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Microsoft.AspNetCore.OpenApi registers services via AddOpenApi() and exposes /openapi/v1.json via MapOpenApi()."
+  },
+  {
+    "id": "aspnet-core-apis-08",
+    "topic": "aspnet-core-apis",
+    "lesson": "openapi-and-metadata",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about OpenAPI metadata in Minimal APIs? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "WithTags groups related endpoints in the generated OpenAPI document"
+      },
+      {
+        "id": "b",
+        "text": "WithName sets the OpenAPI operationId"
+      },
+      {
+        "id": "c",
+        "text": "MapOpenApi() is commonly wrapped in if (app.Environment.IsDevelopment()) for internal APIs"
+      },
+      {
+        "id": "d",
+        "text": "AddOpenApi() replaces HTTP routing"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "WithTags, WithName, and WithSummary enrich OpenAPI documents, and internal APIs typically guard MapOpenApi() to Development."
+  },
+  {
+    "id": "aspnet-core-apis-09",
+    "topic": "aspnet-core-apis",
+    "lesson": "openapi-and-metadata",
+    "type": "match-pair",
+    "prompt": "Match each ASP.NET Core Minimal API helper to its purpose.",
+    "pairs": [
+      {
+        "left": "MapGroup(\"/api/drinks\")",
+        "right": "Shares route prefix and tags across endpoints"
+      },
+      {
+        "left": "TypedResults.Created(...)",
+        "right": "Returns HTTP 201 with Location header and typed body"
+      },
+      {
+        "left": "AddValidation()",
+        "right": "Validates DataAnnotations automatically in .NET 10"
+      },
+      {
+        "left": "MapOpenApi()",
+        "right": "Serves the generated OpenAPI JSON document"
+      }
+    ],
+    "explanation": "Minimal APIs combine MapGroup, TypedResults, .NET 10 AddValidation, and MapOpenApi cleanly."
   }
 ]
