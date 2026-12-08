@@ -745,5 +745,235 @@
     ],
     "answer": "c",
     "explanation": "3 * 3.00 + 4.75 + 5.25 = 19.00 before adding 8% tax ($1.52) for a $20.52 total."
+  },
+  {
+    "id": "control-flow-01",
+    "topic": "control-flow",
+    "lesson": "operators-and-conditionals",
+    "type": "single-choice",
+    "prompt": "What is the result of 5 / 2 in C# when both operands are int?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.5"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "2"
+      },
+      {
+        "id": "d",
+        "text": "2.0m"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Dividing two int values performs integer division, truncating the fractional remainder to produce 2."
+  },
+  {
+    "id": "control-flow-02",
+    "topic": "control-flow",
+    "lesson": "operators-and-conditionals",
+    "type": "single-choice",
+    "prompt": "What happens when you write if (cups) in C# where cups is an int?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs the block whenever cups is non-zero"
+      },
+      {
+        "id": "b",
+        "text": "Compilation fails with error CS0029 because int does not convert to bool"
+      },
+      {
+        "id": "c",
+        "text": "It checks whether cups is null"
+      },
+      {
+        "id": "d",
+        "text": "It automatically runs cups > 0"
+      }
+    ],
+    "answer": "b",
+    "explanation": "C# has no implicit truthiness for numbers or strings; an if condition must evaluate strictly to bool."
+  },
+  {
+    "id": "control-flow-03",
+    "topic": "control-flow",
+    "lesson": "operators-and-conditionals",
+    "type": "single-choice",
+    "prompt": "Why is drink != null && drink.Length > 0 safe when drink is null?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The && operator short-circuits and skips evaluating drink.Length when the left side is false"
+      },
+      {
+        "id": "b",
+        "text": "Null strings always have Length equal to 0"
+      },
+      {
+        "id": "c",
+        "text": "The CLR ignores NullReferenceException inside if headers"
+      },
+      {
+        "id": "d",
+        "text": "The compiler rewrites && into a switch statement"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Logical && short-circuits: once drink != null evaluates to false, C# never evaluates the right operand."
+  },
+  {
+    "id": "control-flow-04",
+    "topic": "control-flow",
+    "lesson": "switch-expressions",
+    "type": "single-choice",
+    "prompt": "In a C# switch expression, which pattern acts as the catch-all default arm?",
+    "options": [
+      {
+        "id": "a",
+        "text": "default:"
+      },
+      {
+        "id": "b",
+        "text": "else =>"
+      },
+      {
+        "id": "c",
+        "text": "*"
+      },
+      {
+        "id": "d",
+        "text": "_ =>"
+      }
+    ],
+    "answer": "d",
+    "explanation": "The discard pattern _ matches any remaining value as the final arm of a switch expression."
+  },
+  {
+    "id": "control-flow-05",
+    "topic": "control-flow",
+    "lesson": "switch-expressions",
+    "type": "single-choice",
+    "prompt": "What happens if a switch expression omits a catch-all arm and receives an unmatched value at run time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It throws SwitchExpressionException"
+      },
+      {
+        "id": "b",
+        "text": "It silently returns default(T)"
+      },
+      {
+        "id": "c",
+        "text": "It jumps to the previous arm"
+      },
+      {
+        "id": "d",
+        "text": "It converts the value to string"
+      }
+    ],
+    "answer": "a",
+    "explanation": "The compiler emits warning CS8509 for non-exhaustive switch expressions, and an unmatched value throws SwitchExpressionException at runtime."
+  },
+  {
+    "id": "control-flow-06",
+    "topic": "control-flow",
+    "lesson": "switch-expressions",
+    "type": "fill-blank",
+    "prompt": "Which keyword combines two relational patterns in a switch expression arm such as >= 6 ____ < 12?",
+    "answer": [
+      "and"
+    ],
+    "explanation": "C# pattern combinators use English keywords: and, or, and not."
+  },
+  {
+    "id": "control-flow-07",
+    "topic": "control-flow",
+    "lesson": "loops-and-iteration-guide",
+    "type": "multiple-choice",
+    "prompt": "Which loop statements in C# check their condition or sequence before executing the body the first time? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "do...while"
+      },
+      {
+        "id": "b",
+        "text": "while"
+      },
+      {
+        "id": "c",
+        "text": "for"
+      },
+      {
+        "id": "d",
+        "text": "foreach"
+      }
+    ],
+    "answer": [
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "while, for, and foreach test before entering the loop body; do...while always runs its body once before checking the condition."
+  },
+  {
+    "id": "control-flow-08",
+    "topic": "control-flow",
+    "lesson": "loops-and-iteration-guide",
+    "type": "match-pair",
+    "prompt": "Match each loop construct or keyword to its best use.",
+    "pairs": [
+      {
+        "left": "foreach",
+        "right": "Visit every element in an array or list"
+      },
+      {
+        "left": "for",
+        "right": "Iterate with an explicit numeric index"
+      },
+      {
+        "left": "continue",
+        "right": "Skip the rest of the current iteration"
+      },
+      {
+        "left": "break",
+        "right": "Exit the enclosing loop immediately"
+      }
+    ],
+    "explanation": "foreach visits items directly, for gives you an index, continue skips one step, and break leaves the loop."
+  },
+  {
+    "id": "control-flow-09",
+    "topic": "control-flow",
+    "lesson": "loops-and-iteration-guide",
+    "type": "single-choice",
+    "prompt": "What happens if you add or remove items in a List while looping over it with foreach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The loop restarts from index 0 automatically"
+      },
+      {
+        "id": "b",
+        "text": "The runtime throws InvalidOperationException"
+      },
+      {
+        "id": "c",
+        "text": "C# makes a hidden copy before starting"
+      },
+      {
+        "id": "d",
+        "text": "The extra items are skipped silently"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Modifying a collection while a foreach enumerator is active invalidates the enumerator and throws InvalidOperationException."
   }
 ]

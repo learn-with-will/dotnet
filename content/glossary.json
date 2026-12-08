@@ -152,5 +152,23 @@
     "aliases": [],
     "definition": "A mutable buffer class in System.Text that appends characters efficiently before producing one final string.",
     "definedIn": "string-formatting-and-builder"
+  },
+  {
+    "term": "short-circuiting",
+    "aliases": [],
+    "definition": "Skipping the right side of && or || when the left side already decides the result.",
+    "definedIn": "operators-and-conditionals"
+  },
+  {
+    "term": "switch expression",
+    "aliases": [],
+    "definition": "An expression (value switch { ... }) that evaluates a matching arm and returns a single result.",
+    "definedIn": "switch-expressions"
+  },
+  {
+    "term": "iteration",
+    "aliases": [],
+    "definition": "Repeating a block of code once for each item in a sequence or while a condition stays true.",
+    "definedIn": "loops-and-iteration-guide"
   }
 ]
