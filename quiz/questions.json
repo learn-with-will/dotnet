@@ -2610,5 +2610,235 @@
       }
     ],
     "explanation": "Knowing which operators defer work vs materialize results avoids double enumeration and stale data bugs."
+  },
+  {
+    "id": "null-safety-and-exceptions-01",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "nullable-reference-types-guide",
+    "type": "single-choice",
+    "prompt": "What happens at run time when you annotate a variable as string? with Nullable enabled?",
+    "options": [
+      {
+        "id": "a",
+        "text": "C# wraps the string inside System.Nullable<string>"
+      },
+      {
+        "id": "b",
+        "text": "The CLR throws a compile-time exception automatically"
+      },
+      {
+        "id": "c",
+        "text": "Nothing changes at run time; nullable reference type annotations produce compile-time warnings only"
+      },
+      {
+        "id": "d",
+        "text": "The variable automatically defaults to an empty string instead of null"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Unlike nullable value types (int? = Nullable<int>), nullable reference type annotations are erased at run time and only drive compiler warnings."
+  },
+  {
+    "id": "null-safety-and-exceptions-02",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "nullable-reference-types-guide",
+    "type": "single-choice",
+    "prompt": "In C# 14, what does order?.CustomerName = \"Maya Patel\"; do if order is null?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It skips evaluating the right-hand side and does nothing without throwing"
+      },
+      {
+        "id": "b",
+        "text": "It creates a new CustomerOrder automatically"
+      },
+      {
+        "id": "c",
+        "text": "It throws NullReferenceException"
+      },
+      {
+        "id": "d",
+        "text": "It emits compiler error CS8602"
+      }
+    ],
+    "answer": "a",
+    "explanation": "C# 14 null-conditional assignment (?.=) only evaluates the right-hand side and assigns the property when the receiver is non-null."
+  },
+  {
+    "id": "null-safety-and-exceptions-03",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "nullable-reference-types-guide",
+    "type": "single-choice",
+    "prompt": "What is the risk of writing order!.CustomerName in C#?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It converts null into an empty string"
+      },
+      {
+        "id": "b",
+        "text": "It adds a slow runtime reflection check"
+      },
+      {
+        "id": "c",
+        "text": "It fails to compile whenever Nullable is enabled"
+      },
+      {
+        "id": "d",
+        "text": "It only silences the compiler warning; if order is actually null at run time, it still throws NullReferenceException"
+      }
+    ],
+    "answer": "d",
+    "explanation": "The ! null-forgiving operator suppresses compiler warnings without inserting any runtime null check."
+  },
+  {
+    "id": "null-safety-and-exceptions-04",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "exceptions-and-error-handling",
+    "type": "single-choice",
+    "prompt": "Inside a catch (Exception ex) block, why should you rethrow with bare throw; instead of throw ex;?",
+    "options": [
+      {
+        "id": "a",
+        "text": "throw ex; resets the stack trace to the catch block, whereas throw; preserves the original failure site"
+      },
+      {
+        "id": "b",
+        "text": "throw ex; converts the exception into a warning"
+      },
+      {
+        "id": "c",
+        "text": "throw; skips running finally blocks"
+      },
+      {
+        "id": "d",
+        "text": "throw ex; does not compile in C# 14"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Bare throw; preserves the original stack trace, whereas throw ex; overwrites the stack trace starting at the rethrow line."
+  },
+  {
+    "id": "null-safety-and-exceptions-05",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "exceptions-and-error-handling",
+    "type": "multiple-choice",
+    "prompt": "Which statements are true about try / catch / finally blocks in C#? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Catch blocks must appear from most specific exception type to most general"
+      },
+      {
+        "id": "b",
+        "text": "The finally block executes whether an exception was thrown or not"
+      },
+      {
+        "id": "c",
+        "text": "Empty catch { } blocks are recommended to hide all errors"
+      },
+      {
+        "id": "d",
+        "text": "when filters let a catch block match only when an extra condition holds"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Specific catch blocks precede general ones, when filters narrow matches cleanly, and finally always executes for cleanup."
+  },
+  {
+    "id": "null-safety-and-exceptions-06",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "exceptions-and-error-handling",
+    "type": "fill-blank",
+    "prompt": "Which static guard method throws immediately when a numeric quantity is zero or negative: ArgumentOutOfRangeException.____(qty)?",
+    "answer": [
+      "ThrowIfNegativeOrZero"
+    ],
+    "explanation": "ArgumentOutOfRangeException.ThrowIfNegativeOrZero(qty) provides a concise, standardized parameter check."
+  },
+  {
+    "id": "null-safety-and-exceptions-07",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "disposable-and-using",
+    "type": "single-choice",
+    "prompt": "Why do FileStream and DbContext implement IDisposable instead of relying solely on the garbage collector?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The GC cannot track reference types"
+      },
+      {
+        "id": "b",
+        "text": "GC timing is non-deterministic, whereas IDisposable with using releases external handles deterministically at scope exit"
+      },
+      {
+        "id": "c",
+        "text": "IDisposable makes objects immutable"
+      },
+      {
+        "id": "d",
+        "text": "Using declarations prevent exceptions from being thrown"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Because GC runs non-deterministically, external resources like file handles and DB connections need deterministic cleanup via using and Dispose()."
+  },
+  {
+    "id": "null-safety-and-exceptions-08",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "disposable-and-using",
+    "type": "single-choice",
+    "prompt": "When does Dispose() run for a variable declared with using var printer = new TicketSession(\"R1\"); inside a method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Immediately on the next line"
+      },
+      {
+        "id": "b",
+        "text": "Only when the garbage collector runs a Gen 2 collection"
+      },
+      {
+        "id": "c",
+        "text": "At the end of the enclosing scope block, even if an exception is thrown"
+      },
+      {
+        "id": "d",
+        "text": "Only if no exception occurs"
+      }
+    ],
+    "answer": "c",
+    "explanation": "The compiler lowers using var into a try/finally block so Dispose() runs deterministically when control leaves the enclosing scope."
+  },
+  {
+    "id": "null-safety-and-exceptions-09",
+    "topic": "null-safety-and-exceptions",
+    "lesson": "disposable-and-using",
+    "type": "match-pair",
+    "prompt": "Match each cleanup or nullability feature to its role.",
+    "pairs": [
+      {
+        "left": "using var",
+        "right": "Disposes IDisposable at the end of the enclosing scope"
+      },
+      {
+        "left": "await using var",
+        "right": "Asynchronously disposes an IAsyncDisposable resource"
+      },
+      {
+        "left": "[NotNullWhen(true)]",
+        "right": "Tells compiler an out parameter is non-null when method returns true"
+      },
+      {
+        "left": "GC.SuppressFinalize(this)",
+        "right": "Skips finalizer execution after manual Dispose() cleanup"
+      }
+    ],
+    "explanation": "C# pairs deterministic cleanup patterns (using / await using) with static nullability analysis."
   }
 ]

@@ -411,5 +411,28 @@
     ],
     "definition": "Forcing a deferred LINQ query to evaluate once and store its results in a concrete collection such as ToList().",
     "definedIn": "linq-deferred-execution"
+  },
+  {
+    "term": "nullable reference type",
+    "aliases": [
+      "nullable reference types",
+      "NRT"
+    ],
+    "definition": "A compile-time annotation (string?) plus static flow analysis that warns when you dereference a possibly null reference.",
+    "definedIn": "nullable-reference-types-guide"
+  },
+  {
+    "term": "exception",
+    "aliases": [
+      "exceptions"
+    ],
+    "definition": "An object derived from System.Exception thrown when a method cannot complete its work normally.",
+    "definedIn": "exceptions-and-error-handling"
+  },
+  {
+    "term": "IDisposable",
+    "aliases": [],
+    "definition": "A standard .NET interface with a Dispose() method for deterministically releasing unmanaged or external resources.",
+    "definedIn": "disposable-and-using"
   }
 ]
