@@ -528,5 +528,25 @@
     "aliases": [],
     "definition": "A language-neutral JSON or YAML specification describing an HTTP API's routes, parameters, request bodies, and status codes.",
     "definedIn": "openapi-and-metadata"
+  },
+  {
+    "term": "DbContext",
+    "aliases": [],
+    "definition": "The EF Core session object representing a database connection, querying tables via DbSet<T> and saving changes via SaveChangesAsync().",
+    "definedIn": "efcore-models-and-dbcontext"
+  },
+  {
+    "term": "migration",
+    "aliases": [
+      "migrations"
+    ],
+    "definition": "A pair of generated C# Up and Down methods capturing an incremental database schema change plus an updated model snapshot.",
+    "definedIn": "efcore-migrations"
+  },
+  {
+    "term": "change tracking",
+    "aliases": [],
+    "definition": "EF Core's internal snapshot mechanism that monitors loaded entities for modifications until SaveChangesAsync() persists SQL updates.",
+    "definedIn": "efcore-querying-and-tracking"
   }
 ]

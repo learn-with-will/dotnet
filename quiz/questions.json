@@ -3997,5 +3997,235 @@
       }
     ],
     "explanation": "Minimal APIs combine MapGroup, TypedResults, .NET 10 AddValidation, and MapOpenApi cleanly."
+  },
+  {
+    "id": "ef-core-01",
+    "topic": "ef-core",
+    "lesson": "efcore-models-and-dbcontext",
+    "type": "single-choice",
+    "prompt": "Which DI lifetime does AddDbContext<CafeDbContext>() register by default, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Singleton, to share one database connection across all requests"
+      },
+      {
+        "id": "b",
+        "text": "Scoped, because DbContext is not thread-safe and represents one unit of work per request"
+      },
+      {
+        "id": "c",
+        "text": "Transient, so every LINQ call opens a separate DbContext"
+      },
+      {
+        "id": "d",
+        "text": "Static, to bypass dependency injection"
+      }
+    ],
+    "answer": "b",
+    "explanation": "DbContext tracks entities for a single unit of work and is not thread-safe, so ASP.NET Core registers it as Scoped."
+  },
+  {
+    "id": "ef-core-02",
+    "topic": "ef-core",
+    "lesson": "efcore-models-and-dbcontext",
+    "type": "single-choice",
+    "prompt": "In OnModelCreating, how do you configure a decimal Price column to store 10 total digits with 2 decimal places?",
+    "options": [
+      {
+        "id": "a",
+        "text": "b.Property(m => m.Price).HasMaxLength(10)"
+      },
+      {
+        "id": "b",
+        "text": "b.Property(m => m.Price).IsRequired()"
+      },
+      {
+        "id": "c",
+        "text": "b.Property(m => m.Price).HasPrecision(10, 2)"
+      },
+      {
+        "id": "d",
+        "text": "b.Property(m => m.Price).HasForeignKey()"
+      }
+    ],
+    "answer": "c",
+    "explanation": "HasPrecision(10, 2) explicitly configures total precision and scale for decimal database columns."
+  },
+  {
+    "id": "ef-core-03",
+    "topic": "ef-core",
+    "lesson": "efcore-models-and-dbcontext",
+    "type": "single-choice",
+    "prompt": "How does Entity Framework Core (EF Core) relate to Entity Framework 6 (EF6)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EF Core is a separate, modern, cross-platform ORM distinct from legacy EF6"
+      },
+      {
+        "id": "b",
+        "text": "EF Core is simply a minor patch of EF6 for Windows only"
+      },
+      {
+        "id": "c",
+        "text": "EF Core requires .NET Framework 4.8.1"
+      },
+      {
+        "id": "d",
+        "text": "EF6 is the .NET 10 replacement for EF Core"
+      }
+    ],
+    "answer": "a",
+    "explanation": "EF Core is Microsoft's modern cross-platform ORM under Microsoft.EntityFrameworkCore.*, separate from legacy EF6."
+  },
+  {
+    "id": "ef-core-04",
+    "topic": "ef-core",
+    "lesson": "efcore-migrations",
+    "type": "single-choice",
+    "prompt": "Why should you avoid mixing Database.EnsureCreatedAsync() with EF Core migrations on the same database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EnsureCreatedAsync only creates SQLite tables"
+      },
+      {
+        "id": "b",
+        "text": "EnsureCreatedAsync deletes existing rows"
+      },
+      {
+        "id": "c",
+        "text": "EnsureCreatedAsync requires AsNoTracking()"
+      },
+      {
+        "id": "d",
+        "text": "EnsureCreatedAsync skips the __EFMigrationsHistory table, causing subsequent migrations to fail"
+      }
+    ],
+    "answer": "d",
+    "explanation": "EnsureCreatedAsync bypasses migration history tracking, so later database update or MigrateAsync calls clash with existing tables."
+  },
+  {
+    "id": "ef-core-05",
+    "topic": "ef-core",
+    "lesson": "efcore-migrations",
+    "type": "fill-blank",
+    "prompt": "Which flag makes dotnet ef migrations script safe to re-run in production pipelines: dotnet ef migrations script ____ -o migrate.sql?",
+    "answer": [
+      "--idempotent"
+    ],
+    "explanation": "The --idempotent flag wraps each migration in checks against __EFMigrationsHistory so already-applied scripts are skipped."
+  },
+  {
+    "id": "ef-core-06",
+    "topic": "ef-core",
+    "lesson": "efcore-migrations",
+    "type": "single-choice",
+    "prompt": "How do you safely undo the most recent unapplied EF Core migration you just generated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run dotnet ef migrations remove"
+      },
+      {
+        "id": "b",
+        "text": "Delete only the .cs file and leave ModelSnapshot unchanged"
+      },
+      {
+        "id": "c",
+        "text": "Delete the SQLite file only"
+      },
+      {
+        "id": "d",
+        "text": "Run dotnet ef database drop --force"
+      }
+    ],
+    "answer": "a",
+    "explanation": "dotnet ef migrations remove cleans up both the migration file and restores ModelSnapshot.cs to the previous state."
+  },
+  {
+    "id": "ef-core-07",
+    "topic": "ef-core",
+    "lesson": "efcore-querying-and-tracking",
+    "type": "single-choice",
+    "prompt": "Why is calling await db.MenuItems.ToListAsync() followed by .Where(m => m.Price > 4m) a performance bug?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It compiles SQL twice"
+      },
+      {
+        "id": "b",
+        "text": "ToListAsync downloads the entire table into C# memory before .Where filters it locally instead of in SQL"
+      },
+      {
+        "id": "c",
+        "text": "Where cannot filter decimal properties in C#"
+      },
+      {
+        "id": "d",
+        "text": "It turns off ChangeTracker automatically"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Keep Where, OrderBy, and Select before ToListAsync so EF Core translates filtering into SQL WHERE clauses."
+  },
+  {
+    "id": "ef-core-08",
+    "topic": "ef-core",
+    "lesson": "efcore-querying-and-tracking",
+    "type": "multiple-choice",
+    "prompt": "Which EF Core techniques speed up database operations? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Adding .AsNoTracking() on read-only queries"
+      },
+      {
+        "id": "b",
+        "text": "Projecting only needed fields with .Select(...) to avoid loading whole entities"
+      },
+      {
+        "id": "c",
+        "text": "Using ExecuteUpdateAsync for bulk updates without loading entities first"
+      },
+      {
+        "id": "d",
+        "text": "Calling SaveChangesAsync inside a loop after every single AsNoTracking read"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "AsNoTracking skips change-tracker snapshots, Select trims transferred columns, and ExecuteUpdateAsync executes set-based SQL directly."
+  },
+  {
+    "id": "ef-core-09",
+    "topic": "ef-core",
+    "lesson": "efcore-querying-and-tracking",
+    "type": "match-pair",
+    "prompt": "Match each EF Core API to what it does.",
+    "pairs": [
+      {
+        "left": "AsNoTracking()",
+        "right": "Skips ChangeTracker snapshots on read-only queries"
+      },
+      {
+        "left": "ExecuteUpdateAsync",
+        "right": "Runs a bulk SQL UPDATE without loading entities"
+      },
+      {
+        "left": "Include()",
+        "right": "Eagerly loads related navigation entities in one query"
+      },
+      {
+        "left": "SaveChangesAsync()",
+        "right": "Persists tracked inserts, updates, and deletes"
+      }
+    ],
+    "explanation": "EF Core distinguishes read-only projections, tracked edits, eager loading, and bulk set-based updates."
   }
 ]
