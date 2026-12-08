@@ -294,5 +294,35 @@
     ],
     "definition": "A capability contract specifying members a class or struct must implement.",
     "definedIn": "interfaces-and-contracts"
+  },
+  {
+    "term": "struct",
+    "aliases": [
+      "structs"
+    ],
+    "definition": "A user-defined value type whose variables copy their full data on assignment rather than sharing a reference.",
+    "definedIn": "structs-and-readonly"
+  },
+  {
+    "term": "record",
+    "aliases": [
+      "records"
+    ],
+    "definition": "A reference type (record) or value type (record struct) with compiler-generated value equality, formatting, and with cloning.",
+    "definedIn": "records-and-with"
+  },
+  {
+    "term": "enum",
+    "aliases": [
+      "enums"
+    ],
+    "definition": "A value type backed by integers that defines a fixed set of named constants.",
+    "definedIn": "enums-and-flags-guide"
+  },
+  {
+    "term": "pattern matching",
+    "aliases": [],
+    "definition": "Testing whether an expression matches a specific type, property shape, or condition while binding matched values to variables.",
+    "definedIn": "pattern-matching-guide"
   }
 ]

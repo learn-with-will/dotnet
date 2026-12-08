@@ -1838,5 +1838,317 @@
     ],
     "answer": "a",
     "explanation": "Depending on abstractions lets tests swap real I/O implementations for fast, deterministic in-memory fakes."
+  },
+  {
+    "id": "data-modeling-and-patterns-01",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "structs-and-readonly",
+    "type": "single-choice",
+    "prompt": "What happens when you compare two separate class instances with the same property values using c1 == c2 (without custom equality)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It returns false because classes default to reference equality"
+      },
+      {
+        "id": "b",
+        "text": "It returns true because C# compares all properties"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with CS0019"
+      },
+      {
+        "id": "d",
+        "text": "It throws InvalidOperationException"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Standard classes inherit reference equality from object, so == returns true only when both variables point to the same instance."
+  },
+  {
+    "id": "data-modeling-and-patterns-02",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "structs-and-readonly",
+    "type": "single-choice",
+    "prompt": "Why should small user-defined structs generally be marked readonly struct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So they can inherit from a base class"
+      },
+      {
+        "id": "b",
+        "text": "To prevent silent copy-mutation bugs and avoid hidden defensive copies"
+      },
+      {
+        "id": "c",
+        "text": "Because non-readonly structs cannot have constructors"
+      },
+      {
+        "id": "d",
+        "text": "To automatically generate == and != operators"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Immutable readonly structs eliminate accidental edits to temporary copies and let the compiler skip defensive copies."
+  },
+  {
+    "id": "data-modeling-and-patterns-03",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "structs-and-readonly",
+    "type": "single-choice",
+    "prompt": "What happens when you write p1 == p2 on a plain readonly struct Money without overloading ==?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It compares every field by value"
+      },
+      {
+        "id": "b",
+        "text": "It falls back to ReferenceEquals"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with error CS0019 because plain structs do not define =="
+      },
+      {
+        "id": "d",
+        "text": "It compares only the first field"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Plain structs implement Equals but do not generate == automatically; use readonly record struct if you want ==."
+  },
+  {
+    "id": "data-modeling-and-patterns-04",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "records-and-with",
+    "type": "single-choice",
+    "prompt": "After running var large = baseDrink with { Size = \"L\" }; on a positional record, what is baseDrink.Size?",
+    "options": [
+      {
+        "id": "a",
+        "text": "L"
+      },
+      {
+        "id": "b",
+        "text": "null"
+      },
+      {
+        "id": "c",
+        "text": "Empty string"
+      },
+      {
+        "id": "d",
+        "text": "Its original value (for example, M), because with creates a new copy"
+      }
+    ],
+    "answer": "d",
+    "explanation": "Non-destructive mutation with the with expression clones the record with the specified changes, leaving the original untouched."
+  },
+  {
+    "id": "data-modeling-and-patterns-05",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "records-and-with",
+    "type": "single-choice",
+    "prompt": "Which declaration creates an immutable value-type record whose positional properties cannot be mutated after creation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "readonly record struct CafePoint(int X, int Y);"
+      },
+      {
+        "id": "b",
+        "text": "record struct CafePoint(int X, int Y);"
+      },
+      {
+        "id": "c",
+        "text": "class CafePoint(int X, int Y);"
+      },
+      {
+        "id": "d",
+        "text": "struct CafePoint(int X, int Y);"
+      }
+    ],
+    "answer": "a",
+    "explanation": "A plain record struct has mutable set properties by default; adding readonly makes its positional properties init-only."
+  },
+  {
+    "id": "data-modeling-and-patterns-06",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "records-and-with",
+    "type": "multiple-choice",
+    "prompt": "Which features does the C# compiler generate automatically for record DrinkOrder(string Name, decimal Price);? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Value-based Equals, GetHashCode, ==, and !="
+      },
+      {
+        "id": "b",
+        "text": "A readable ToString() listing property names and values"
+      },
+      {
+        "id": "c",
+        "text": "Support for non-destructive with expressions"
+      },
+      {
+        "id": "d",
+        "text": "Automatic SQL table creation"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "Records generate value equality, readable ToString(), Deconstruct, and cloning support for with expressions."
+  },
+  {
+    "id": "data-modeling-and-patterns-07",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "enums-and-flags-guide",
+    "type": "single-choice",
+    "prompt": "Which numeric values should you assign to constants inside a [Flags] enum?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0, 1, 2, 3, 4"
+      },
+      {
+        "id": "b",
+        "text": "0 for None, then powers of two such as 1 << 0, 1 << 1, 1 << 2"
+      },
+      {
+        "id": "c",
+        "text": "Negative numbers starting at -1"
+      },
+      {
+        "id": "d",
+        "text": "Prime numbers such as 2, 3, 5, 7"
+      }
+    ],
+    "answer": "b",
+    "explanation": "Powers of two give each flag a distinct bit so bitwise OR (|) combinations never collide."
+  },
+  {
+    "id": "data-modeling-and-patterns-08",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "enums-and-flags-guide",
+    "type": "single-choice",
+    "prompt": "When parsing untrusted text into CupSize, why should you call Enum.IsDefined after Enum.TryParse?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because Enum.TryParse accepts arbitrary numeric strings such as \"99\" that are not named constants"
+      },
+      {
+        "id": "b",
+        "text": "Because Enum.TryParse is case-sensitive without it"
+      },
+      {
+        "id": "c",
+        "text": "Because Enum.TryParse returns an object instead of CupSize"
+      },
+      {
+        "id": "d",
+        "text": "Because [Flags] enums require Enum.IsDefined to compile"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Enum.TryParse succeeds for numeric strings like \"99\" even if 99 is not a defined CupSize member; Enum.IsDefined verifies the value matches a named constant."
+  },
+  {
+    "id": "data-modeling-and-patterns-09",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "enums-and-flags-guide",
+    "type": "fill-blank",
+    "prompt": "Which attribute enables ToString() on a bitwise-combined enum to print \"OatMilk, ExtraShot\" instead of a raw number?",
+    "answer": [
+      "Flags",
+      "[Flags]"
+    ],
+    "explanation": "Applying [Flags] tells .NET to format and parse bitwise combinations of named enum constants."
+  },
+  {
+    "id": "data-modeling-and-patterns-10",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "pattern-matching-guide",
+    "type": "single-choice",
+    "prompt": "In a switch expression, what happens if you place a broad pattern like DrinkOrder d before DrinkOrder { Size: \"L\" } d?",
+    "options": [
+      {
+        "id": "a",
+        "text": "C# automatically picks the most specific pattern regardless of order"
+      },
+      {
+        "id": "b",
+        "text": "Both arms run in sequence"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with CS8510 because the narrower pattern is unreachable"
+      },
+      {
+        "id": "d",
+        "text": "The compiler silently deletes the broad arm"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Switch arms are checked top-to-bottom; putting a catch-all type pattern above a property pattern makes the later arm unreachable (CS8510)."
+  },
+  {
+    "id": "data-modeling-and-patterns-11",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "pattern-matching-guide",
+    "type": "single-choice",
+    "prompt": "Which C# 11 list pattern matches any non-empty array whose first element is 5?",
+    "options": [
+      {
+        "id": "a",
+        "text": "[5, _]"
+      },
+      {
+        "id": "b",
+        "text": "[5, ..]"
+      },
+      {
+        "id": "c",
+        "text": "[.., 5]"
+      },
+      {
+        "id": "d",
+        "text": "[5]"
+      }
+    ],
+    "answer": "b",
+    "explanation": "The slice pattern .. inside [5, ..] matches zero or more remaining elements after an initial 5."
+  },
+  {
+    "id": "data-modeling-and-patterns-12",
+    "topic": "data-modeling-and-patterns",
+    "lesson": "pattern-matching-guide",
+    "type": "match-pair",
+    "prompt": "Match each C# pattern form to an example.",
+    "pairs": [
+      {
+        "left": "Declaration pattern",
+        "right": "DrinkOrder d"
+      },
+      {
+        "left": "Property pattern",
+        "right": "DrinkOrder { Size: \"L\", IsIced: true }"
+      },
+      {
+        "left": "Relational pattern",
+        "right": "PastryOrder { Qty: >= 3 }"
+      },
+      {
+        "left": "List pattern",
+        "right": "[5, ..]"
+      }
+    ],
+    "explanation": "C# patterns compose cleanly across types, properties, numeric comparisons, and sequence elements."
   }
 ]
