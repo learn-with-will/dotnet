@@ -548,5 +548,21 @@
     "aliases": [],
     "definition": "EF Core's internal snapshot mechanism that monitors loaded entities for modifications until SaveChangesAsync() persists SQL updates.",
     "definedIn": "efcore-querying-and-tracking"
+  },
+  {
+    "term": "Span<T>",
+    "aliases": [
+      "ReadOnlySpan<T>"
+    ],
+    "definition": "A stack-only ref struct representing a contiguous slice of memory with zero heap allocation.",
+    "definedIn": "span-and-memory"
+  },
+  {
+    "term": "stack trace",
+    "aliases": [
+      "stack traces"
+    ],
+    "definition": "A report listing the exception and active call chain from the failing frame down to the entry point.",
+    "definedIn": "debugging-dotnet-apps"
   }
 ]

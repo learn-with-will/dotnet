@@ -4227,5 +4227,208 @@
       }
     ],
     "explanation": "EF Core distinguishes read-only projections, tracked edits, eager loading, and bulk set-based updates."
+  },
+  {
+    "id": "performance-and-diagnostics-01",
+    "topic": "performance-and-diagnostics",
+    "lesson": "span-and-memory",
+    "type": "single-choice",
+    "prompt": "Why does slicing a string with ReadOnlySpan<char> avoid heap allocations compared to string.Substring()?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ReadOnlySpan<char> creates a lightweight view pointing into the existing character memory without copying characters"
+      },
+      {
+        "id": "b",
+        "text": "ReadOnlySpan<char> stores strings on SQLite"
+      },
+      {
+        "id": "c",
+        "text": "Substring() compiles to reflection at run time"
+      },
+      {
+        "id": "d",
+        "text": "ReadOnlySpan<char> automatically interns every slice"
+      }
+    ],
+    "answer": "a",
+    "explanation": "ReadOnlySpan<char> wraps a pointer and length into the original string without allocating a new string object."
+  },
+  {
+    "id": "performance-and-diagnostics-02",
+    "topic": "performance-and-diagnostics",
+    "lesson": "span-and-memory",
+    "type": "single-choice",
+    "prompt": "What happens if you try to keep a Span<int> local variable alive across an await call?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The garbage collector pins the span automatically"
+      },
+      {
+        "id": "b",
+        "text": "It runs faster than Memory<int>"
+      },
+      {
+        "id": "c",
+        "text": "Compilation fails with error CS4007 because Span<T> is a ref struct that cannot cross await boundaries"
+      },
+      {
+        "id": "d",
+        "text": "It silently converts to List<int>"
+      }
+    ],
+    "answer": "c",
+    "explanation": "Span<T> is a stack-only ref struct and cannot be stored on the heap inside an async state machine; use Memory<T> across await."
+  },
+  {
+    "id": "performance-and-diagnostics-03",
+    "topic": "performance-and-diagnostics",
+    "lesson": "span-and-memory",
+    "type": "single-choice",
+    "prompt": "What improvement did C# 14 add for Span<T> and ReadOnlySpan<T>?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Span<T> became a reference type stored on the heap"
+      },
+      {
+        "id": "b",
+        "text": "First-class implicit conversions from arrays and strings to Span<T> and ReadOnlySpan<T>"
+      },
+      {
+        "id": "c",
+        "text": "Span<T> can now be serialized directly to SQL tables"
+      },
+      {
+        "id": "d",
+        "text": "Memory<T> was removed in favor of Span<T>"
+      }
+    ],
+    "answer": "b",
+    "explanation": "C# 14 makes conversions from T[] and string to Span<T> / ReadOnlySpan<T> first-class implicit conversions recognized throughout overload resolution and extension inference."
+  },
+  {
+    "id": "performance-and-diagnostics-04",
+    "topic": "performance-and-diagnostics",
+    "lesson": "span-and-memory",
+    "type": "fill-blank",
+    "prompt": "Which heap-safe struct should you pass across await boundaries when slicing buffers in async I/O methods instead of Span<byte>: ____<byte>?",
+    "answer": [
+      "Memory"
+    ],
+    "explanation": "Memory<T> (and ReadOnlyMemory<T>) is a regular struct safe to store in async state machines and class fields, exposing .Span inside synchronous steps."
+  },
+  {
+    "id": "performance-and-diagnostics-05",
+    "topic": "performance-and-diagnostics",
+    "lesson": "debugging-dotnet-apps",
+    "type": "single-choice",
+    "prompt": "In a .NET stack trace, where does the exact exception type and deepest failing frame appear?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At the very bottom after all callers"
+      },
+      {
+        "id": "b",
+        "text": "In the middle of the trace"
+      },
+      {
+        "id": "c",
+        "text": "In a separate XML log file only"
+      },
+      {
+        "id": "d",
+        "text": "At the top of the stack trace, with outer callers listed below it"
+      }
+    ],
+    "answer": "d",
+    "explanation": ".NET prints the exception type and message at the top, followed by the innermost failing frame first and callers beneath it."
+  },
+  {
+    "id": "performance-and-diagnostics-06",
+    "topic": "performance-and-diagnostics",
+    "lesson": "debugging-dotnet-apps",
+    "type": "single-choice",
+    "prompt": "Why is logging only ex.Message often unhelpful for database or HTTP exceptions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It omits the stack trace and any nested ex.InnerException that explains the real root cause"
+      },
+      {
+        "id": "b",
+        "text": "ex.Message is always empty in .NET 10"
+      },
+      {
+        "id": "c",
+        "text": "ex.Message throws NullReferenceException in Release builds"
+      },
+      {
+        "id": "d",
+        "text": "ILogger strips ex.Message automatically"
+      }
+    ],
+    "answer": "a",
+    "explanation": "Logging the full exception (logger.LogError(ex, ...) or ex.ToString()) preserves stack frames and InnerException chains."
+  },
+  {
+    "id": "performance-and-diagnostics-07",
+    "topic": "performance-and-diagnostics",
+    "lesson": "debugging-dotnet-apps",
+    "type": "multiple-choice",
+    "prompt": "Which dotnet CLI diagnostic tools help inspect live .NET runtime metrics such as GC heap size or thread-pool queue length? (Select all that apply.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "dotnet-counters"
+      },
+      {
+        "id": "b",
+        "text": "dotnet-trace"
+      },
+      {
+        "id": "c",
+        "text": "dotnet-dump"
+      },
+      {
+        "id": "d",
+        "text": "dotnet-new"
+      }
+    ],
+    "answer": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "dotnet-counters, dotnet-trace, and dotnet-dump inspect live runtime metrics, CPU/event traces, and memory dumps."
+  },
+  {
+    "id": "performance-and-diagnostics-08",
+    "topic": "performance-and-diagnostics",
+    "lesson": "debugging-dotnet-apps",
+    "type": "match-pair",
+    "prompt": "Match each runtime symptom to its classic .NET root cause.",
+    "pairs": [
+      {
+        "left": "KeyNotFoundException",
+        "right": "Indexing dict[key] instead of TryGetValue"
+      },
+      {
+        "left": "ObjectDisposedException on DbContext",
+        "right": "Scoped service captured inside a Singleton"
+      },
+      {
+        "left": "Loop callbacks print final index",
+        "right": "Closure captured mutable for-loop counter"
+      },
+      {
+        "left": "App hangs with no exception",
+        "right": "Blocking .Result or .Wait() on an async Task"
+      }
+    ],
+    "explanation": "Recognizing these four classic patterns resolves most recurring .NET runtime bugs quickly."
   }
 ]
